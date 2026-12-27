@@ -1,0 +1,7 @@
+#contactDock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(15px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;max-width:calc(100vw - 20px)}
+html.contactOpen{overflow:hidden}
+html.contactOpen #contactDock [data-yz-author]::part(trigger){visibility:hidden}
+body.sideopen #contactDock,body:has(.viewer[open]) #contactDock{display:none}
+body:has(#contactDock) #lookup .credit{padding-bottom:90px}
+@media(max-width:620px){#contactDock{bottom:calc(11px + env(safe-area-inset-bottom,0px))}}
+@media print{#contactDock{display:none}}

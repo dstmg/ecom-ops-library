@@ -1,0 +1,53 @@
+/* 保留面粉页的上方标签和筛选，类目与两列图共用正文宽度。 */
+@media screen and (min-width:981px){
+ #lookup .workspace{display:grid;grid-template-columns:clamp(218px,20vw,284px) minmax(0,1fr);align-items:stretch;gap:clamp(20px,2.2vw,36px)}
+ #lookup #sidebar{display:flex;position:sticky;top:var(--bar-height,100px);align-self:start;height:calc(100dvh - var(--bar-height,100px) - 6px);max-height:920px;min-height:240px;z-index:2;width:100%;border:0;border-right:1px solid var(--line);box-shadow:none;border-radius:0;padding-right:16px}
+ #lookup #sidebar .sidehead{padding:25px 0 15px}
+ #lookup #sidebar .sidehead strong{font-size:16px;line-height:1.75}
+ #lookup #sidebar .sidehead small{font-size:12px}
+ #lookup #sidebar #closeSide{display:none}
+ #lookup #sidebar #collapse{color:var(--blue);font-size:12px;margin-right:0}
+ #lookup #sidebar .common{font-size:12px;justify-content:space-between;gap:4px}
+ #lookup #sidebar #tree{padding:10px 5px 20px 0;scrollbar-color:#dce3f3 transparent}
+ #lookup #sidebar .group{padding:8px;gap:9px;line-height:1.5;border-radius:9px}
+ #lookup #sidebar .activeGroup{background:#f5f7ff}
+ #lookup #sidebar .branch{margin-left:20px;padding-left:8px}
+ #lookup #sidebar .child{font-size:13px;line-height:1.7;padding:7px 9px}
+ #lookup #sidebar .child.selected{color:var(--blue-dark);background:var(--blue-soft)}
+ #lookup #picked>svg{transform:none}
+ #lookup #picked{cursor:pointer}
+ #lookup #gallery{grid-template-columns:minmax(160px,1fr) auto}
+ #lookup .hero h2{line-height:1.52}
+ #lookup #topic{max-width:210px}
+ #lookup .laneheads,#lookup .lanes{gap:20px}
+ #lookup .openimg{aspect-ratio:1.16}
+ #lookup .lookup-bar{padding-block:21px}
+ #lookup .hero{padding-top:25px}
+ #lookup .lanehead{padding-bottom:9px}
+ #lookup .lookup-bar .reader-note{display:block}
+ #lookup .selector .inputbox{width:clamp(330px,27vw,400px)}
+ #lookup .selector{flex:0 1 auto}
+ #lookup #gallery .filters{flex-wrap:wrap;justify-content:flex-end}
+ #lookup #gallery .gline>div:first-child{flex-wrap:wrap;gap:2px 8px}
+ #lookup .gline strong{white-space:nowrap}
+ #lookup .manual{overflow:hidden}
+}
+@media screen and (min-width:981px) and (max-width:1199px){
+ #lookup .lookup-bar .reader-note{font-size:11px}
+ #lookup .selector .inputbox{width:307px}
+ #lookup .selector .inputbox #search{font-size:13px}
+ #lookup .laneheads,#lookup .lanes{gap:13px}
+ #lookup #topic{max-width:165px}
+ #lookup .filters button{padding-inline:8px}
+ #lookup .hero{padding-right:156px}
+}
+@media(max-width:660px){#lookup #topic{max-width:100%}}
+#lookup .sheet:has(#gallery[hidden]) .compare{margin-top:21px;border-top:1px solid var(--line)}
+#lookup .sheet:has(#gallery[hidden]) .hero{padding-right:0}
+#lookup .lookup-bar .selector .inputbox{box-sizing:border-box}
+#lookup #sidebar .match.selected{background:var(--blue-soft);color:var(--blue-dark)}
+#lookup .credit{padding-bottom:12px}
+@media print{#lookup #sidebar{display:none!important}}
+#lookup .openimg:has([aria-busy=true])::after,#lookup .fullimg:has([aria-busy=true])::after{position:absolute;content:"正在读取内嵌图…";background:var(--surface);color:var(--muted);font-size:13px;padding:9px 14px;border-radius:10px;inset:50% auto auto 50%;transform:translate(-50%,-50%);white-space:nowrap}
+#lookup .fullimg{position:relative}
+#lookup .openimg img[aria-busy=true],#lookup .fullimg img[aria-busy=true]{visibility:hidden}

@@ -1,0 +1,17 @@
+<main class="body"><header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">TYPE SIZE / TAOBAO</div><h1>主图营销字号换算</h1><p>用最终导出的主图尺寸换算，单位均为像素。适用于淘宝搜索主图中的营销文字。</p></div><span class="reader-tag">主图文字 · 像素换算</span></div></header>
+<section class="panel"><div class="fields"><label>图片宽度<input id="w" type="number" min="1" step="1" value="1440"></label><label>图片高度<input id="h" type="number" min="1" step="1" value="1440"></label><label>实际营销字号（选填）<input id="size" type="number" min="0.01" step="any" placeholder="例如 44"></label></div>
+<div class="toolbar"><span>常用尺寸</span><button data-n="800,800">800 × 800</button><button data-n="1440,1440">1440 × 1440</button><button data-n="1200,1600">1200 × 1600</button></div>
+<div class="result" aria-live="polite"><strong id="out"></strong><p id="info"></p></div></section>
+<section class="panel"><h2>交稿前再核一下</h2><p>短边每 800 px 对应 24 px，建议字号按短边的 3% 向上取整。设计稿如果经过缩放，要同步换算文字在成图中的大小。字号合适也要再看遮挡、边框和促销内容。</p><p class="quiet">参考 <a href="https://qn.taobao.com/headline/news/10731273" target="_blank" rel="noopener">千牛《搜索展示图片规范指引》 ↗</a>。结果仅供自查，搜推素材的精选评级另看类目标准。</p></section></main>
+<script>
+const $=s=>document.querySelector(s)
+function calc(){
+ const w=+$('#w').value,h=+$('#h').value,n=$('#size').value
+ let ok=[w,h].every(v=>Number.isSafeInteger(v)&&v>0&&v<=10000000)&&!$('#size').validity.badInput&&(!n||(+n>0&&Number.isFinite(+n)))
+ let l=Math.min(w,h),target=l*3/100
+ $('.result').classList.toggle('bad',!ok||!!n&&+n<target)
+ $('#out').textContent=ok?'建议从 '+Math.ceil(target)+' px 起':'请填写有效的宽高和字号'
+ $('#info').textContent=ok?'短边 '+l+' px × 3% = '+target+' px。'+(n?'当前 '+n+' px，'+(+n>=target?'达到建议值。':'低于建议值。'):''):'宽高请用正整数，字号可留空。'
+}
+document.oninput=calc;document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.n.split(',');$('#w').value=w;$('#h').value=h;calc()});calc()
+</script>

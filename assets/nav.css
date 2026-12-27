@@ -1,0 +1,14 @@
+.libnav[hidden]{display:none!important}
+.libnav{height:54px;border-bottom:1px solid var(--border);background:white;position:relative;z-index:15}
+.libnav .libinner{display:flex;align-items:center;gap:15px;margin:auto;height:100%;width:min(1518px,calc(100% - 82px))}
+.libnav .libinner>a,.libnav .libinner>strong{display:flex;align-items:center;gap:9px;color:var(--blue-dark);font-size:14px;white-space:nowrap;font-weight:650;text-decoration:none}
+.libnav .libinner>span:not(#homeContact){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#63718b;border-left:1px solid var(--border);padding-left:15px}
+.libnav .libinner>a svg{width:26px;height:26px;flex:none;stroke:none;fill:initial}
+.libnav details{position:relative;flex:none}
+.libnav summary{display:block;background:var(--blue-soft);color:var(--blue-dark);cursor:pointer;border-radius:8px;padding:6px 11px;list-style:none;white-space:nowrap}
+.libnav summary::-webkit-details-marker{display:none}
+.libnav details>div{position:absolute;top:calc(100% + 10px);right:0;width:min(260px,87vw);padding:7px;background:white;border:1px solid var(--border);border-radius:13px;box-shadow:0 8px 32px #17254417;overflow:auto;max-height:65dvh}
+.libnav details a{display:block;padding:11px 13px;color:var(--ink);font-size:14px;text-decoration:none;border-radius:8px}
+.libnav details a:hover,.libnav details a:focus-visible{color:var(--blue);background:var(--blue-soft)}
+@media(max-width:800px){.libnav .libinner{width:calc(100% - 40px);gap:8px}.libnav .libinner>span:not(#homeContact){padding-left:8px;font-size:12px}.libnav summary{font-size:12px;padding:6px 8px}.libnav .libinner>a{font-size:13px}}
+@media print{.libnav{display:none}}

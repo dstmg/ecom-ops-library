@@ -1,0 +1,49 @@
+<main class="body"><header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">IMAGE CHECK / TAOBAO</div><h1>搜推图片规格检查</h1><p>把准备提交的整组图放进来，检查张数、比例、像素和文件大小。图片留在本机。</p></div><span class="reader-tag">搜推素材 · 本机检查</span></div></header>
+<section class="panel"><div class="drop" id="zone"><input id="file" type="file" hidden accept="image/*" multiple><button id="choose">选择一组图片</button><p>也可以把文件拖到这里。新的一组会替换上一次选择。</p></div>
+<div class="toolbar"><span class="quiet">按单品和多品图文要求检查</span><button id="reset">清空</button></div>
+<div class="result" aria-live="polite"><strong id="out">等待选图</strong><p id="summary">3 至 9 张，整组统一用 1∶1 或 3∶4。</p></div><div id="files"></div></section>
+<section class="panel"><h2>检查范围</h2><p>宽和高都至少 720 px，单张 200 KB 至 20 MB。这里按 1 KB = 1024 字节计算，比例按实际像素核对。临界值以千牛发布器为准。</p><p class="quiet">只检查文件规格。构图、价格、遮挡等还需要对照精选案例。<a href="https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQRkezKGCpdvgKqAJ63zgkYA" target="_blank" rel="noopener">核对发布指南 ↗</a></p></section></main>
+<script>
+const $=s=>document.querySelector(s),zone=$('#zone')
+let batch=0
+function status(h,p,bad=false){$('#out').textContent=h;$('#summary').textContent=p;$('.result').classList.toggle('bad',bad)}
+async function check(files){
+ const token=++batch,n=files.length
+ $('#files').replaceChildren()
+ if(!n)return status('等待选图','3 至 9 张，整组统一用 1∶1 或 3∶4。')
+ if(n>40)return status('一次选了 '+n+' 张','请按一组 3 至 9 张重新选择。',true)
+ status('正在检查 '+n+' 张','正在本机读取尺寸…')
+ const ratios=new Set()
+ let failures=0
+ for(const f of files){
+  const issues=[],im=new Image(),src=URL.createObjectURL(f)
+  let dim='无法读取'
+  try{
+   if(f.type==='image/svg+xml'||/\.svgz?$/i.test(f.name))throw Error()
+   im.src=src;await im.decode()
+   const w=im.naturalWidth,h=im.naturalHeight,r=w===h?'1∶1':4*w===3*h?'3∶4':'其他比例'
+   dim=w+' × '+h+' · '+r
+   if(w<720||h<720)issues.push('尺寸偏小')
+   if(r==='其他比例')issues.push('比例不符');else ratios.add(r)
+  }catch{issues.push('请选择可读取的位图')}finally{URL.revokeObjectURL(src);im.removeAttribute('src')}
+  if(token!==batch)return
+  if(f.size<200*1024)issues.push('小于 200 KB')
+  if(f.size>20*1024*1024)issues.push('超过 20 MB')
+  if(issues.length)failures++
+  const line=document.createElement('div');line.className='file'
+  for(const v of [f.name,dim+' · '+(f.size/1024).toFixed(1)+' KB',issues.join('、')||'单图规格符合']){const e=document.createElement('span');e.textContent=v;line.append(e)}
+  line.lastChild.className=issues.length?'warn':'ok';$('#files').append(line)
+ }
+ const warns=[]
+ if(n<3||n>9)warns.push('数量应为 3 至 9 张')
+ if(ratios.size>1)warns.push('整组图片比例不一致')
+ if(failures)warns.push(failures+' 张图需调整')
+ status(n+' 张图片 · '+(warns.length?'需要调整':'文件规格符合'),warns.join('。')||'建议继续检查商品主体、内容和发布标题。',!!warns.length)
+}
+$('#choose').onclick=()=>$('#file').click()
+$('#file').onchange=e=>{check([...e.target.files]);e.target.value=''}
+$('#reset').onclick=()=>check([])
+zone.ondragover=e=>{e.preventDefault();zone.classList.add('active')}
+zone.ondragleave=()=>zone.classList.remove('active')
+zone.ondrop=e=>{e.preventDefault();zone.classList.remove('active');check([...e.dataTransfer.files])}
+</script>
