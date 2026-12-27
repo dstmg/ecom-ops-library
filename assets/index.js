@@ -2,6 +2,7 @@
 const {items,names,search,unpacked}=/*INDEX*/
 const $=s=>document.querySelector(s), field=$('#search')
 const icons={
+ book:'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
  chat:'M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z M8 9h8 M8 13h5',
  page:'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5',
  image:'M3 4h18v16H3z M4 17l6-6 4 4 3-3 4 4 M16 8h.1',
@@ -9,7 +10,7 @@ const icons={
  type:'M4 8V5h16v3 M12 5v14 M8 19h8'
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const norm=s=>s.toLowerCase().normalize('NFKC').replace(/\s+/g,'')
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[\s,?]+/g,'')
 const local=location.protocol==='file:'
 if(local&&!unpacked)document.querySelector('.home footer p').textContent='单页 ZIP 里只有一份 HTML，解压后即可查看。下载全部后请解压并打开 index.html。官方原文需联网。'
 const categories=['全部资料',...new Set(items.map(item=>item.category))]
@@ -26,7 +27,8 @@ function show(){
  $('#found').textContent='共 '+selected.length+' 份资料　·　HTML 离线版'
  $('#shelf').innerHTML=selected.map(item=>{
   const file=encodeURIComponent(item.filename)
-  const route=item.id==='soutui'&&row>=0?'#item-'+row:item.id==='doubao'&&has?'&q='+encodeURIComponent(query):''
+  const chapter=[[/年度复盘/,'tool-8'],[/流量结构/,'tool-3'],[/转化漏斗/,'tool-4'],[/动作前五问/,'tool-1'],[/有访客/,'ask-3'],[/点击率低/,'ask-4'],[/有销量/,'ask-5'],[/主推款/,'ask-6'],[/复盘后/,'ask-7'],[/销售额|营业额|下滑|下降/,'ask-1'],[/利润/,'tool-2'],[/复盘|sop/,'tool-7'],[/转化/,'ask-3'],[/流量/,'ask-2'],[/主图|点击率/,'read-4.3'],[/详情页/,'read-4.4'],[/sku/,'tool-5'],[/爆款/,'read-05']].find(([key])=>key.test(query))
+  const route=item.id==='handbook'&&chapter?'#'+chapter[1]:item.id==='soutui'&&row>=0?'#item-'+row:item.id==='doubao'&&has?'&q='+encodeURIComponent(query):''
   const filename=local?item.filename.slice(0,-5)+'.zip':item.filename
   const downloadURL=(local?'单页下载/':'')+encodeURIComponent(filename)
   const url=file+'?library=1'+route

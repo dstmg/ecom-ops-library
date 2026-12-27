@@ -1,0 +1,37 @@
+<div class="reader-sheet">
+<div class="reader-top">
+ <div class="reader-heading">
+  <div><div class="reader-kicker">E-COMMERCE / OPERATIONS</div><h1>电商运营实战手册</h1><p>从执行者到操盘手　·　电商腿毛哥</p></div>
+  <button class="about" id="about" aria-haspopup="dialog">阅读说明　ⓘ</button>
+ </div>
+ <div class="reader-tabs">
+  <div id="modes"><button data-mode="read">系统学习</button><button data-mode="ask">问题诊断</button><button data-mode="tools">实战工具 <small>8</small></button></div>
+  <div id="fast"><button id="resume" hidden></button><a href="https://my.feishu.cn/docx/Y9SGd6ZVBo1zuExNITmcNcrAnse" target="_blank" rel="noopener noreferrer">飞书原文 ↗</a></div>
+ </div>
+</div>
+<div id="mobile"><button id="jumpMenu">☰　目录</button><span id="now"></span><button id="mobileFind">搜索</button></div>
+<div class="cols">
+ <div id="shade" hidden></div>
+ <aside id="rail"><form id="finder" role="search"><input id="q" type="search" autocomplete="off" aria-label="搜索全书" placeholder="搜全书，如主图、利润"><button type="submit">搜索</button></form>
+ <div id="directory"></div><div id="hits" hidden></div></aside>
+ <main id="right">
+  <div id="book"><!--CHAPTERS--></div>
+  <div id="problem" hidden></div>
+  <div id="bench" hidden>
+    <div class="toolHead"><h2 id="toolName"></h2><button class="link" id="readOriginal">查看附录原文 ↗</button></div>
+    <div id="work"></div>
+    <div class="actions"><button class="primary" id="copy">复制结果</button><button id="saveFile">导出文本</button><button id="reset">重填本页</button></div>
+    <div class="storeLine"><label><input type="checkbox" id="persist"> 在此浏览器保存填写内容</label><span id="storMsg">仅保留在当前页面，关闭前可导出。</span></div>
+  </div>
+ </main>
+</div>
+<div class="credit"><span>电商腿毛哥　·　文字离线版</span><button id="explain">阅读说明</button></div>
+</div>
+<div id="toast" role="status" hidden></div><button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="note"><button aria-label="关闭">×</button><h2>阅读说明</h2>
+<p>本页按《电商运营实战手册：从执行者到操盘手》V4 书稿排版，省略配图及其图注。原文如有更新，请查阅飞书版。</p>
+<p>「系统学习」按章节阅读。遇到具体问题时用「问题诊断」查原文和相关表格。「实战工具」依据第 9 章制作，填写结果供自己复盘。</p>
+<p>浏览器会记住上次阅读的位置。工具默认不持久保存，勾选后仅保存在当前浏览器。更换文件、清理浏览器或使用隐私窗口可能导致记录丢失，请及时导出。</p>
+<p>离线阅读无需登录。飞书原文需联网，从合集打开本页可跳到其他配套资料。</p></dialog>
+<dialog id="plain"><button aria-label="关闭">×</button><h2>复制文本</h2><textarea readonly aria-label="结果文本"></textarea></dialog>
+<dialog id="confirmReset"><h2>清空当前工具的填写内容？</h2><p>其他工具的记录会保留。</p><form method="dialog" class="actions"><button value="no" autofocus>取消</button><button value="yes" class="primary">确认重填</button></form></dialog>

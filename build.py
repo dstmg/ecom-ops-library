@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 ARCHIVE = '运营之旅电商资料库.zip'
 NAME = '运营之旅 · 电商资料库'
 DOC = ROOT / 'pages' / 'soutui'
-TYPES = ('soutui', 'doubao', 'check', 'type')
+TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 
 def read(path):
@@ -141,8 +141,21 @@ def write_guide(path, nav, data, extras, images):
         doc.write(('</body>' + tail).encode())
 
 
+def render_handbook(item, nav):
+    folder = ROOT/'pages'/'handbook'
+    css = style('assets/reader.css', 'assets/nav.css', folder/'reader.css', folder/'book.css')
+    related = {x['id']:[x['name'],quote(x['filename'])+'?library=1'] for x in catalog()
+               if x['id'] in ('doubao','soutui','type','check')}
+    shell = read(folder/'shell.html').replace('<!--CHAPTERS-->',read(folder/'chapters.html'))
+    ui = '\n'.join(read(folder/f) for f in ('reader.js','book.js','tools.js'))
+    ui = ui.replace('/*RELATIONS*/{}',encode(related))
+    return common(start(item['name']+' · 从执行者到操盘手'), 'handbook', nav, shell+script(ui), css)
+
+
 def render_page(item, nav, questions):
     key = item['id']
+    if key == 'handbook':
+        return render_handbook(item, nav)
     fragment = read('pages/' + key + '.html')
     if key not in TYPES:
         # Full standalone contributions preserve their own styles and scripts.

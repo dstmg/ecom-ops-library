@@ -1,4 +1,4 @@
-"""Exercise the five file downloads and isolated offline copies in Chromium."""
+"""Exercise the file downloads and isolated offline copies in Chromium."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -82,6 +82,11 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
         page.goto(file.as_uri(),timeout=45000)
         assert page.locator('.libnav:visible').count()==0
         key=item['id']
+        if key=='handbook':
+            assert page.locator('#book article').count()==10
+            assert page.locator('#book .linkRow a').count()==0
+            page.locator('[data-mode=tools]').click()
+            assert page.locator('#work .checkrow').count()==5
         if key=='soutui':
             if page.locator('.letter').count():
                 page.locator('.letter').wait_for()
