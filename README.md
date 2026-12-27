@@ -36,6 +36,12 @@
 3. 在仓库根目录运行 `python -X utf8 build.py`（Python 3.10 及以上，无第三方依赖）。生成的目录、单页、单页 ZIP 和合集在 `docs/`。新加的完整 HTML 保持原排版，可用浏览器后退返回目录。下架资料时同时检查旧输出目录，避免继续分发旧文件。
 4. 断网验证资料独立打开、首页跳转及解压阅读。自动检查可用 Python 3.11 以上，安装 Playwright 和 Chromium 后运行 `python -X utf8 tests/preview.py docs --all` 与 `python -X utf8 tests/downloads.py docs`。
 
+## 站点外的本地资料
+
+完整版构建可在仓库外的附加数据目录中读取 `local-catalog.json`。条目沿用上面的格式，文件放在同级 `pages/英文短名.html`。在本地页的 body 开头预留 `<!--LIBRARY_NAV-->` 并内嵌 `assets/nav.css`，从目录进入时会显示同一套返回和切换控件。单独打开文件时隐藏合集导航。
+
+默认构建不读取这些外部页面。附加资料会进入本机的下载包，分享之前请核对数据和素材范围。
+
 ## 来源与范围
 
 维护者为[电商腿毛哥](https://github.com/dstmg)。代码使用 [MIT 许可](LICENSE)。请阅读[资料说明](NOTICE.md)与[问询数据说明](data/DATA_NOTICE.md)。第三方图片、完整问询快照和个人二维码未随示例版分发。平台标准可能更新，实际操作前请核对原文。

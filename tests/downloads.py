@@ -31,6 +31,10 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     Thread(target=http.serve_forever,daemon=True).start()
     try:
         page.goto('http://127.0.0.1:%d/index.html'%http.server_port)
+        if page.locator('#homeContact').count():
+            entries=page.locator('.listing').evaluate_all('list=>list.map(a=>({id:a.dataset.id,filename:a.querySelector(".single").download}))')
+            assert entries[:len(registry)]==[dict(id=r['id'],filename=r['filename']) for r in registry]
+            registry=entries
         files=page.locator('[download]')
         assert files.count()==len(registry)+1
         for i in range(files.count()):

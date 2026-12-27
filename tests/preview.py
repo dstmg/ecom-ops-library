@@ -9,6 +9,7 @@ catalog=json.loads((ROOT/'catalog.json').read_text('utf8'))
 rows=json.loads((ROOT/'pages/soutui/catalog.json').read_text('utf8'))['rows']
 
 def preview(browser, base, w, screens, verify_all=False):
+    count=len(catalog)
     page = browser.new_page(viewport={'width':w,'height':905},offline=True)
     page.set_default_timeout(8000)
     errors = []
@@ -31,7 +32,10 @@ def preview(browser, base, w, screens, verify_all=False):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
         assert not errors,errors
     page.goto((base/'index.html').as_uri())
-    assert page.locator('.listing').count()==len(catalog),errors
+    if page.locator('#homeContact').count():
+        count=page.locator('.listing').count()
+        assert count>=len(catalog)
+    assert page.locator('.listing').count()==count,errors
     snap('home')
     check_contact()
     page.locator('#search').fill('面粉')
@@ -92,7 +96,7 @@ def preview(browser, base, w, screens, verify_all=False):
         if tab=='docs':assert page.locator('.docgrid a').count()==47
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),tab
     page.locator('#libnav summary').click()
-    assert page.locator('#libnav details a').count()==len(catalog)-1
+    assert page.locator('#libnav details a').count()==count-1
     page.locator('#libnav details a',has_text='豆包运营').first.click()
     page.locator('#detail h2').wait_for()
     print('doubao',page.locator('#counts').inner_text()[:55],errors,flush=True)
@@ -100,7 +104,7 @@ def preview(browser, base, w, screens, verify_all=False):
     page.locator('[data-q="猫砂"]').click()
     assert page.locator('#detail h2').inner_text()=='猫砂'
     page.locator('#libnav .libinner>a').click()
-    assert page.locator('.listing').count()==len(catalog)
+    assert page.locator('.listing').count()==count
     assert not errors, errors
     page.close()
 

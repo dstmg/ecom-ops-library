@@ -38,8 +38,13 @@ def file_size(size):
     return f'{size / 1048576:.1f} MB' if size >= 1048576 else f'{max(1,round(size / 1024))} KB'
 
 
-def catalog():
+def catalog(extras=None):
     records = json.loads(read('catalog.json'))
+    if extras and (extras/'local-catalog.json').is_file():
+        for item in json.loads(read(extras/'local-catalog.json')):
+            if item['id'] in TYPES:
+                raise ValueError('附加资料短名不能与内置资料重复')
+            records.append(item)
     used = {'index.html'}
     ids = set()
     for item in records:
@@ -184,12 +189,19 @@ def build(out, extras=None, images=None):
     if out == ROOT or (extras and (out.is_relative_to(ROOT) or not images)):
         raise ValueError('本地完整版必须指定图库，且输出到仓库外的独立目录')
     out.mkdir(parents=True, exist_ok=True)
-    entries = catalog()
+    entries = catalog(extras)
+    bundled = {item['id'] for item in catalog()}
     guide, questions = load_data(extras)
     for item in entries:
         file = out / item['filename']
         nav = navigation(entries, item)
-        if item['id'] == 'soutui':
+        if item['id'] not in bundled:
+            # Local-only documents live outside this repository and can opt into navigation.
+            source = read(extras / 'pages' / (item['id'] + '.html'))
+            if '<html' not in source.lower() or '</body>' not in source.lower():
+                raise ValueError('请提供完整 HTML')
+            file.write_bytes(source.replace('<!--LIBRARY_NAV-->',nav,1).encode())
+        elif item['id'] == 'soutui':
             item['detail'] += ' · '+(f"{guide['total']:,} 张文档图" if extras else '文字版')
             write_guide(file,nav,guide,extras,images)
         else:
