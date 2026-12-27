@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const {sources,groups,rows,shots,views,docs,extra,total,web}=/*DATA*/;
+const {sources,groups,rows,shots,views,docs,extra,total,web,checker}=/*DATA*/;
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const root=$('#lookup');
 const paths={photo:'M3 5h4l2-2h6l2 2h4v15H3z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M18.5 8h.01',go:'M6 18 18 6M7 6h11v11',chev:'m9 6 6 6-6 6',search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5l5 5',copy:'M9 9h11v12H9z M15 6V3H4v12h2',tick:'m5 12 4 4L19 6',x:'m6 6 12 12m0-12L6 18',book:'M12 6c-3-2-6-2-9-2v15c3 0 6 0 9 2 3-2 6-2 9-2V4c-3 0-6 0-9 2v15',menu:'M4 6h16M4 12h16M4 18h16',print:'M7 7V3h10v4M7 17H3V8h18v9h-4m-10-4h10v8H7z'};
@@ -13,7 +13,7 @@ let current=def,opened=new Set([def.group]),matches=[],selectedTab='find',timer;
 const checks=new Map(),tabs={find:'查类目',basic:'通用标准',plus:'多品与视频',publish:'发布与复盘',docs:'官方文档'};
 const groupItems=g=>rows.filter(x=>x.group===g.index);
 const renderLinks=keys=>keys.map(k=>src(k)).join('');
-root.innerHTML=`<header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">IMAGE GUIDE / TAOBAO</div><h1>淘宝搜推 · 精选图速查</h1><p>${total?'按类目对照官方案例，查选图要求和拍摄建议。':'按类目查选图要求、拍摄建议和发布规则。'}</p></div><span class="reader-tag">整理于 2026.12.27</span></div><div class="tabbar"><nav class="reader-tabs" aria-label="搜推指南">${Object.entries(tabs).map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('')}</nav></div></header><div id="shell"><div class="lookup-bar"><div class="selector"><div class="inputbox">${ico('search',19)}<input autocomplete="off" id="search" type="text" aria-label="搜索商品、类目或要求" placeholder="搜商品或要求，如面粉、平铺"><button id="clear" hidden aria-label="清空搜索">${ico('x',17)}</button><button id="choose" aria-expanded="false" aria-controls="sidebar">全部类目 ${ico('chev',15)}</button></div>
+root.innerHTML=`<header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">IMAGE GUIDE / TAOBAO</div><h1>淘宝搜推 · 精选图速查</h1><p>${total?'按类目对照官方案例，查选图要求和作图建议。':'按类目查选图要求、作图建议和发布规则。'}</p></div><span class="reader-tag">整理于 2026.12.27</span></div><div class="tabbar"><nav class="reader-tabs" aria-label="搜推指南">${Object.entries(tabs).map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('')}</nav></div></header><div id="shell"><div class="lookup-bar"><div class="selector"><div class="inputbox">${ico('search',19)}<input autocomplete="off" id="search" type="text" aria-label="搜索商品、类目或要求" placeholder="搜商品或要求，如面粉、平铺"><button id="clear" hidden aria-label="清空搜索">${ico('x',17)}</button><button id="choose" aria-expanded="false" aria-controls="sidebar">全部类目 ${ico('chev',15)}</button></div>
  <button id="picked" aria-controls="sidebar" aria-expanded="false"></button></div><span class="reader-note">${total?'13 个行业 · 45 项查询 · '+total.toLocaleString('zh-CN')+' 张文档配图':'45 项查询 · 文字版'}</span><aside id="sidebar" aria-label="类目选择"><div class="sidehead"><div class="spread"><strong>行业类目 <small style="color:#667489;font-weight:400">· 45 项</small></strong><button id="collapse">全部展开</button><button id="closeSide" aria-label="关闭类目目录">${ico('x')}</button></div>
  <div class="common"><span>试试</span>${['面粉','女装','猫粮','平铺'].map(t=>`<button data-word="${t}">${t}</button>`).join('')}</div></div>
  <div id="tree"></div></aside></div>
@@ -114,10 +114,11 @@ function drawGallery(){
  for(const v of cases)if(v[2]&&!topics.includes(v[2]))topics.push(v[2])
  const matchTopic=(tuple,t)=>labelFor(tuple)===t||shots[tuple[0]].name===t
  const extra=list.filter(([i])=>shots[i].side===2)
- const jump=`<div class="gctrl"><button data-scroll=".compare">选图要点 ↓</button><button data-scroll=".brief">拍摄建议 ↓</button></div>`
+ const jump=`<div class="gctrl"><button data-scroll=".compare">选图要点 ↓</button><button data-scroll=".brief">作图建议 ↓</button></div>`
  target.innerHTML=`<div class="gline"><div><strong>官方案例</strong><span>同一行可能是不同商品</span></div>${jump}</div>
  <div class="filters">${['全部',...kinds].filter((k,i)=>!i||kinds.length>1).map((k,i)=>`<button data-kind="${i?k:''}" aria-pressed="${!i}">${i?k:'全部'} <small>${i?cases.filter(([j])=>shots[j].kind===k).length:cases.length}</small></button>`).join('')}
  ${topics.length>1?`<select id="topic" aria-label="按细分商品或拍法查看"><option value="">商品或拍法</option>${topics.map((t,i)=>`<option value="${i}">${esc(t)}（${cases.filter(tuple=>matchTopic(tuple,t)).length}）</option>`).join('')}</select>`:''}</div>
+ <div class="guide-pair" aria-label="类目对照提示"><div><b>建议</b>${esc(current.yes[0])}</div><div><b>避开</b>${esc(current.no[0])}</div></div>
  <div class="laneArea"></div>${tiles(extra,'官方整图 · 补充说明')}`
  const area=target.querySelector('.laneArea')
  let type=''
@@ -203,29 +204,34 @@ function originalLinks(x){
  else if(main!=='通用')links.push(src('通用','通用标准与案例'))
  return '<div class="guideSource">'+links.join('')+'</div>'
 }
+let checkUrl;
+function imageCheckUrl(){
+ if(!checkUrl)checkUrl=checker.html ? URL.createObjectURL(new Blob([checker.html],{type:'text/html;charset=utf-8'})) : checker.url;
+ return checkUrl
+}
 function showDetail(){
  const x=current,g=groups[x.group];
  $('#picked').innerHTML=`<span class="crumb"><span>${g.index===13?'通用案例 · ':''}${g.name}</span>${ico('chev',14)}<b>${x.title}</b></span>${ico('chev',14)}`;
  const col=(ok,title,list)=>`<section class="half ${ok?'good':'bad'}"><h3><i>${ico(ok?'tick':'x',16)}</i>${title}</h3><ul>${list.map(t=>`<li>${t}</li>`).join('')}</ul></section>`;
  let todo=checks.get(x.id)||new Set();checks.set(x.id,todo);
- const hints=['主角和链接一致','场景或参数有用','颜色和效果真实','无价格与遮挡'];
+ const hints=[...x.checks,'商品与链接一致，文字和规格无误','无价格露出，主体无遮挡'];
  detail.innerHTML=`<div class="sheet"><div class="hero">
  <div class="intro"><h2>${x.tip}</h2>${total?"":originalLinks(x)}</div></div>
  <section id="gallery" aria-label="官方图例对照"></section>
  <div class="compare">${col(true,'选图要点',x.yes)}${col(false,'常见反例',x.no)}</div>
- <div class="brief"><div class="spread"><h3>给美工的拍摄建议</h3><button id="copy">${ico('copy',16)}复制给美工</button></div><p>${x.example}</p><div class="hint">个人示例，按实际商品调整</div></div>
- <div class="review"><div class="spread"><h3>发布前自查 <small id="cnt"></small></h3><button id="reset">重置</button></div><div class="ticks">${hints.map((t,i)=>`<label><input type="checkbox" data-tick="${i}" ${todo.has(i)?'checked':''}>${t}</label>`).join('')}</div></div>
- </div><div class="refbox"><h3>${ico('book')} 对照原文</h3><div class="links">${renderLinks([...new Set([...x.refs,'通用'])])}</div><p>上方为文档要点与拍摄建议。商品词用于定位行业，未必有同名单独标准。${total?'左右两栏按原文分类，各自去重，含正面参考、推荐拍法和问题示例。图片来自同类目或同行业，可能是不同商品。':'查看精选图与非精选图，请打开对应官方文档。'}临时活动要求请核对原文。</p></div>`;
+ <div class="brief"><div class="spread"><h3>作图建议</h3><button id="copy">${ico('copy',16)}复制作图要求</button></div><p>${x.example}</p><div class="hint">整理建议，可发给美工或 AI，按实际商品调整</div></div>
+ <div class="review"><div class="spread"><h3>发布前自查 <small id="cnt"></small></h3><button id="reset">重置</button></div><div class="ticks">${hints.map((t,i)=>`<label><input type="checkbox" data-tick="${i}" ${todo.has(i)?'checked':''}>${t}</label>`).join('')}</div><div class="check-entry"><a href="${imageCheckUrl()}" target="_blank" rel="noopener">检查图片规格 ↗</a>　比例、像素、文件大小 · 图片只在本机处理</div></div>
+ </div><div class="refbox"><h3>${ico('book')} 对照原文</h3><div class="links">${renderLinks([...new Set([...x.refs,'通用'])])}</div><p>上方为文档要点与作图建议。商品词用于定位行业，未必有同名单独标准。${total?'左右两栏按原文分类，各自去重，含正面参考、推荐拍法和问题示例。图片来自同类目或同行业，可能是不同商品。':'查看精选图与非精选图，请打开对应官方文档。'}临时活动要求请核对原文。</p></div>`;
  if(total)drawGallery();else $('#gallery').hidden=true;updateCount();
 }
-function updateCount(){$('#cnt').textContent=checks.get(current.id).size+' / 4'}
+function updateCount(){$('#cnt').textContent=checks.get(current.id).size+' / '+all('[data-tick]').length}
 function tell(t){const toast=$('#toast');toast.textContent=t;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,2600)}
 async function copyIt(){
  const x=current;
- const txt=[`${groups[x.group].name} / ${x.title}`,x.tip,'','选图要点',...x.yes.map(t=>'· '+t),'','要避开',...x.no.map(t=>'· '+t),'','拍摄示例（按实物调整）',x.example,'','核对原文',...x.refs.map(k=>sources[k].title+' '+sources[k].url)].join('\n');
+ const txt=[`${groups[x.group].name} / ${x.title}`,x.tip,'','选图要点',...x.yes.map(t=>'· '+t),'','要避开',...x.no.map(t=>'· '+t),'','作图示例（按实物调整）',x.example,'','类目自查（整理建议）',...x.checks,'','核对原文',...x.refs.map(k=>sources[k].title+' '+sources[k].url)].join('\n');
  try{await navigator.clipboard.writeText(txt)}catch{
- const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();if(!ok){window.prompt('请选中复制拍摄建议',txt);return}}
- tell('已复制选图要点、拍摄建议和原文链接');
+ const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();if(!ok){window.prompt('请选中复制作图建议',txt);return}}
+ tell('已复制选图要点、作图建议和原文链接');
 }
 
 function infoPage(){

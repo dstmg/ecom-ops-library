@@ -51,3 +51,12 @@
 #lookup .openimg:has([aria-busy=true])::after,#lookup .fullimg:has([aria-busy=true])::after{position:absolute;content:"正在读取内嵌图…";background:var(--surface);color:var(--muted);font-size:13px;padding:9px 14px;border-radius:10px;inset:50% auto auto 50%;transform:translate(-50%,-50%);white-space:nowrap}
 #lookup .fullimg{position:relative}
 #lookup .openimg img[aria-busy=true],#lookup .fullimg img[aria-busy=true]{visibility:hidden}
+
+.guide-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0;font-size:14px;line-height:1.6}
+.guide-pair div{padding:8px 10px;background:#f0f8f5;border-radius:6px;color:#213c35}
+.guide-pair div+div{background:#fff5ee;color:#583427}
+.guide-pair b{margin-right:6px;color:#086249}
+.guide-pair div+div b{color:#9e401d}
+.check-entry{margin-top:12px;font-size:13px;line-height:1.8;color:#536276}
+.check-entry a{font-weight:600;color:#1255ac;text-decoration:underline}
+@media(max-width:600px){.guide-pair{gap:6px;font-size:13px}.guide-pair div{padding:6px}.guide-pair b{display:block}}

@@ -18,7 +18,7 @@ TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 DATA = ROOT / 'data'
 MEDIA = ROOT / 'docs' / 'media'
-RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.1/'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.2/'
 
 
 def read(path):
@@ -132,6 +132,12 @@ def write_guide(path, nav, data, extras, images):
     css = style(DOC/'lookup.css', DOC/'双列.css', DOC/'联系作者.css', 'assets/reader.css',
                 DOC/'desktop.css', 'assets/nav.css', 'assets/material.css')
     template = common(read(DOC/'base.html'), 'soutui', nav, '', css)
+    checker = next(x for x in catalog() if x['id'] == 'check')
+    check_data = {'url': quote(checker['filename']) + '?library=1'}
+    if not data.get('web'):
+        # A single downloaded guide may have no sibling HTML files.
+        check_data['html'] = render_page(checker, '', [])
+    data = dict(data, checker=check_data)
     app = read(DOC/'app.js').replace('/*DIRECTORY*/', read(DOC/'directory.js')).replace('/*DATA*/', encode(data))
     app = app.replace('/*HELP*/', help_panel())
     header, tail = template.rsplit('</body>', 1)
