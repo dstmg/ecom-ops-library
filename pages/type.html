@@ -1,8 +1,26 @@
-<main class="body"><header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">TYPE SIZE / TAOBAO</div><h1>主图营销字号换算</h1><p>用最终导出的主图尺寸换算，单位均为像素。适用于淘宝搜索主图中的营销文字。</p></div><span class="reader-tag">主图文字 · 像素换算</span></div></header>
-<section class="panel"><div class="fields"><label>图片宽度<input id="w" type="number" min="1" step="1" value="1440"></label><label>图片高度<input id="h" type="number" min="1" step="1" value="1440"></label><label>实际营销字号（选填）<input id="size" type="number" min="0.01" step="any" placeholder="例如 44"></label></div>
-<div class="toolbar"><span>常用尺寸</span><button data-n="800,800">800 × 800</button><button data-n="1440,1440">1440 × 1440</button><button data-n="1200,1600">1200 × 1600</button></div>
-<div class="result" aria-live="polite"><strong id="out"></strong><p id="info"></p></div></section>
-<section class="panel"><h2>交稿前再核一下</h2><p>短边每 800 px 对应 24 px，建议字号按短边的 3% 向上取整。设计稿如果经过缩放，要同步换算文字在成图中的大小。字号合适也要再看遮挡、边框和促销内容。</p><p class="quiet">参考 <a href="https://qn.taobao.com/headline/news/10731273" target="_blank" rel="noopener">千牛《搜索展示图片规范指引》 ↗</a>。结果仅供自查，搜推素材的精选评级另看类目标准。</p></section></main>
+<main class="body sg"><header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">TAOBAO / SEARCH</div><h1>淘宝搜索主图规范指南</h1><p>实物商品适用。点图可放大，原图来自千牛头条<a href="https://qn.taobao.com/headline/news/10731273" target="_blank" rel="noopener">《搜索展示图片规范指引》 ↗</a></p></div><span class="reader-tag">11 张官方原图</span></div>
+<nav aria-label="主图指南目录"><a href="#cases">优质图与反例</a><a href="#font">营销字号换算</a><a href="#frame">边框与贴条</a><a href="#where">后台修改入口</a><a href="#skill">下载 Skill</a></nav></header>
+<section class="panel" id="cases"><h2>搜索里能展示的图，都看一遍</h2>
+<p>同一商品有多张候选图，平台会优先展示优质图。指引明确提到，<b>如果能在搜索里展示的图全是劣质图，商品的搜索流量会受影响。</b>搜推精选和猜你喜欢另有各自的标准。</p>
+<figure><figcaption><strong>优质图 · 先看商品，再看卖点</strong><span>缩小到搜索列表的大小，能看清商品全貌，也能读清影响购买决定的信息。</span></figcaption>
+<button class="enlarge" aria-label="放大查看优质图 · 先看商品，再看卖点"><img loading="lazy" src="CASE-1" alt="优质图 · 先看商品，再看卖点 · 千牛官方原图"></button></figure><figure><figcaption><strong>反例 01 · 看不到商品主体</strong><span>只有文字、场景或说明时，换一张能直接认出在卖什么的图片。</span></figcaption>
+<button class="enlarge" aria-label="放大查看反例 01 · 看不到商品主体"><img loading="lazy" src="CASE-2" alt="反例 01 · 看不到商品主体 · 千牛官方原图"></button></figure><figure><figcaption><strong>反例 02 · 主体没拍全</strong><span>检查裁切后的边缘，别把判断款式和形状所需的部分裁掉。</span></figcaption>
+<button class="enlarge" aria-label="放大查看反例 02 · 主体没拍全"><img loading="lazy" src="CASE-3" alt="反例 02 · 主体没拍全 · 千牛官方原图"></button></figure><figure><figcaption><strong>反例 03 · 主体中心被挡住</strong><span>把贴纸或促销信息移到留白处，露出商品的关键部位。</span></figcaption>
+<button class="enlarge" aria-label="放大查看反例 03 · 主体中心被挡住"><img loading="lazy" src="CASE-4" alt="反例 03 · 主体中心被挡住 · 千牛官方原图"></button></figure><figure><figcaption><strong>反例 04 · 贴图占得太多</strong><span>减少后期叠加的文字、图形和色块。商品或包装原本印有的文字、图案不算贴图。</span></figcaption>
+<button class="enlarge" aria-label="放大查看反例 04 · 贴图占得太多"><img loading="lazy" src="CASE-5" alt="反例 04 · 贴图占得太多 · 千牛官方原图"></button></figure></section><section class="panel" id="font"><h2>营销文字用多大</h2>
+<p>800 × 800 和 800 × 1067 的短边都是 800 px，指引建议营销卖点、促销权益文字不小于 24 px。按最终图片的短边等比换算，工具向上取整，方便在设计软件里填数。</p><div class="fields"><label>图片宽度<input id="w" type="number" min="1" step="1" value="1440"></label><label>图片高度<input id="h" type="number" min="1" step="1" value="1440"></label><label>实际营销字号（选填）<input id="size" type="number" min="0.01" step="any" placeholder="例如 44"></label></div>
+<div class="toolbar"><span>常用尺寸</span><button data-n="800,800">800 × 800</button><button data-n="800,1067">800 × 1067</button><button data-n="1440,1440">1440 × 1440</button><button data-n="1200,1600">1200 × 1600</button></div>
+<div class="result" aria-live="polite"><strong id="out"></strong><p id="info"></p></div><figure><figcaption><strong>反例 05 · 营销文字太小</strong><span>用最终导出尺寸核对。合规注释等文字另按相关要求处理，也要保证能看清。</span></figcaption>
+<button class="enlarge" aria-label="放大查看反例 05 · 营销文字太小"><img loading="lazy" src="CASE-6" alt="反例 05 · 营销文字太小 · 千牛官方原图"></button></figure></section><section class="panel" id="frame"><h2>边框与贴条</h2><figure><figcaption><strong>反例 06 · 全包边框、上下沿长贴条</strong><span>去掉四周包框，缩短上沿色带，去掉底部长贴条。</span></figcaption>
+<button class="enlarge" aria-label="放大查看反例 06 · 全包边框、上下沿长贴条"><img loading="lazy" src="CASE-7" alt="反例 06 · 全包边框、上下沿长贴条 · 千牛官方原图"></button></figure></section><section class="panel" id="where"><h2>在后台哪里改</h2><p>按图片来源找入口。以下是指引中的页面，实际菜单以当前后台为准。</p><figure><figcaption><strong>商品主图 · 1:1 和 3:4</strong><span>商品编辑页 → 图文描述 → 基础素材</span></figcaption>
+<button class="enlarge" aria-label="放大查看商品主图 · 1:1 和 3:4"><img loading="lazy" src="CASE-8" alt="商品主图 · 1:1 和 3:4 · 千牛官方原图"></button></figure><figure><figcaption><strong>SKU 搜索主图</strong><span>商品编辑页 → 销售信息 → 销售规格</span></figcaption>
+<button class="enlarge" aria-label="放大查看SKU 搜索主图"><img loading="lazy" src="CASE-9" alt="SKU 搜索主图 · 千牛官方原图"></button></figure><figure><figcaption><strong>鹿班打标主图</strong><span>主图打标 → 我的投放</span></figcaption>
+<button class="enlarge" aria-label="放大查看鹿班打标主图"><img loading="lazy" src="CASE-10" alt="鹿班打标主图 · 千牛官方原图"></button></figure><figure><figcaption><strong>推广创意图</strong><span>阿里妈妈后台创意库 → 图片素材</span></figcaption>
+<button class="enlarge" aria-label="放大查看推广创意图"><img loading="lazy" src="CASE-11" alt="推广创意图 · 千牛官方原图"></button></figure></section><section class="panel" id="skill"><h2>让 AI 帮忙检查主图</h2>
+<p>把商品图、实际尺寸和准备放的卖点交给主图规范 Skill，先查遮挡、贴条和文字大小，再决定怎么改。自查结果仅供参考。</p>
+<nav><a href="https://github.com/dstmg/taobao-search-image-guide">查看 Skill 用法 ↗</a><a href="https://github.com/dstmg/taobao-search-image-guide/releases/download/v0.1.2/taobao-search-image-guide.zip">下载 Skill ZIP</a><a href="#cases">回到案例 ↑</a></nav>
+<p class="quiet">虚拟商品、服务、卡券、定金与补差链接等非实物商品暂不适用。案例及后台截图归原权利人所有。访问原文及下载 Skill 需联网。</p></section>
+<dialog id="photo" aria-label="官方原图"><div><button id="zoom">原始尺寸</button><button id="closePic">关闭</button></div><section><img alt=""></section></dialog></main>
 <script>
 const $=s=>document.querySelector(s)
 function calc(){
@@ -14,4 +32,15 @@ function calc(){
  $('#info').textContent=ok?'短边 '+l+' px × 3% = '+target+' px。'+(n?'当前 '+n+' px，'+(+n>=target?'达到建议值。':'低于建议值。'):''):'宽高请用正整数，字号可留空。'
 }
 document.oninput=calc;document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.n.split(',');$('#w').value=w;$('#h').value=h;calc()});calc()
+
+const viewer=$('#photo'), pic=viewer.querySelector('img')
+document.querySelectorAll('.enlarge').forEach(btn=>btn.onclick=()=>{
+ const img=btn.querySelector('img')
+ pic.src=img.src;pic.alt=img.alt;pic.classList.remove('actual')
+ $('#zoom').textContent='原始尺寸';viewer.showModal()
+ viewer.querySelector('section').scrollTo(0,0)
+})
+$('#zoom').onclick=()=>{$('#zoom').textContent=pic.classList.toggle('actual')?'适应窗口':'原始尺寸'}
+$('#closePic').onclick=()=>viewer.close()
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 </script>

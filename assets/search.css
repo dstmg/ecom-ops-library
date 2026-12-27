@@ -1,0 +1,15 @@
+body[data-reader] .sg nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.sg nav a,.sg dialog button{padding:7px 12px;background:#eef2ff;border-radius:8px;text-decoration:none;color:#2948c7;font-size:14px;border:0;cursor:pointer}
+.sg nav a:hover,.sg dialog button:hover{background:#dce5ff}
+.sg .panel{scroll-margin-top:82px}
+.sg figure{margin:22px 0 4px;border-top:1px solid var(--line);padding-top:18px}
+.sg figcaption{display:grid;gap:5px;line-height:1.6;margin-bottom:14px}
+.sg figcaption span{color:#536078;font-size:15px}
+body[data-reader] .sg .enlarge{cursor:zoom-in;display:block;padding:0;border:none;width:100%;background:white;height:auto}
+.sg .enlarge img{display:block;width:100%;height:auto}
+.sg dialog{padding:0;max-width:96vw;border:0;border-radius:12px}
+.sg dialog::backdrop{background:#111832bc}
+.sg dialog div{display:flex;justify-content:flex-end;gap:8px;padding:10px}
+.sg dialog section{overflow:auto;max-height:78vh}
+.sg dialog img{display:block;max-width:94vw;max-height:78vh}
+.sg dialog img.actual{max-width:none;max-height:none}

@@ -131,6 +131,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
         f=folder/'unpacked'/item['filename']
         assert checksum(f)==checksum(base/f.name)
     page.locator('[data-id=type] .read').click()
+    page.wait_for_function("""document.querySelector('#out')?.textContent.includes('44 px')""")
     assert '44 px' in page.locator('#out').inner_text()
     page.locator('.libinner>a').click()
     assert page.locator('.listing').count()==len(registry) and not errors, errors

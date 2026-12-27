@@ -6,6 +6,7 @@
 - [电商运营实战手册](https://my.feishu.cn/docx/Y9SGd6ZVBo1zuExNITmcNcrAnse)由电商腿毛哥撰写。离线版以 V4 书稿为底本，省略配图和独立图注，保留表格和模板。问题导航与交互工具根据书稿整理，后续更新请以作者原文为准。
 - [搜推通用标准](https://alidocs.dingtalk.com/i/nodes/YndMj49yWjlAYoxjtzp0gmPNJ3pmz5aA)与[发布指南](https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQRkezKGCpdvgKqAJ63zgkYA)用于核对选图与文件规格。拍摄建议是整理者的示例。最终规则与评级以平台为准。文档图按原文件去重，包含正反例、视频封面和发布示意图。网页展示及离线阅读使用 WebP 版本。
 - [买家问询项目](https://github.com/dstmg/doubao-buyer-insight)的 2026-11-03 快照按每个维度最多 4 条问句保留，无法推断搜索量或销量。收录 2,425 个类目，支持本机导入。原许可和数据说明见 data 文件夹。
+- [千牛头条《搜索展示图片规范指引》](https://qn.taobao.com/headline/news/10731273)的 7 张案例图和 4 张操作图归原权利人，未纳入代码许可。来源和 SHA-256 见 data/search-images.json。
 - [淘宝搜索主图规范](https://github.com/dstmg/taobao-search-image-guide)提供字号换算示例。实际展示效果由设计稿和出图比例共同决定。
 - [猜你喜欢行业案例](https://guesslike.yuque.com/org-wiki-guesslike-mgf796/uysh9s/eg5m0kqco2flme31)保留语雀原表的分组、说明和图片。分组只适用于该表，与搜推精选状态不能直接换算。
 - 千牛操作说明参考[素材中心操作手册](https://helpcenter.taobao.com/servicehall/extra_knowledge_ding_detail?kwdContentId=614633876193770496&pointId=399385564309116203&isFormContentLayout=true)、[商品素材管理白皮书](https://helpcenter.taobao.com/servicehall/content_layout?pointId=399385564309116206)、[种草素材商家白皮书](https://helpcenter.tmall.com/servicehall/extra_knowledge_ding_detail?kwdContentId=682126877773783040)和[素材测试操作手册](https://helpcenter.taobao.com/servicehall/extra_knowledge_ding_detail?kwdContentId=706958402994331648)。页面日期、适用范围和具体入口可能不同。

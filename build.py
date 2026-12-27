@@ -18,7 +18,7 @@ TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 DATA = ROOT / 'data'
 MEDIA = ROOT / 'docs' / 'media'
-RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.3/'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.4/'
 
 
 def read(path):
@@ -214,10 +214,27 @@ def render_page(item, nav, questions, web=False):
                                  + base64.b64encode(raw).decode() + '</script>')
             fragment = fragment.replace('<!--EMBED-->', ''.join(parts))
         return fragment.replace('<!--LIBRARY_NAV-->', nav, 1)
+    if key == 'type':
+        images = json.loads(read(DATA/'search-images.json'))
+        if len(images) != 11:
+            raise ValueError('千牛图片数量不符')
+        for i, meta in enumerate(images, 1):
+            src = 'media/search/' + meta['file']
+            raw = (MEDIA/'search'/meta['file']).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != meta['sha256']:
+                raise ValueError('千牛原图校验失败 ' + src)
+            if not web:
+                src = 'data:' + meta['mime'] + ';base64,' + base64.b64encode(raw).decode()
+            marker = f'CASE-{i}"'
+            if fragment.count(marker) != 1:
+                raise ValueError(marker)
+            fragment = fragment.replace(marker, f'{src}" width="{meta["width"]}" height="{meta["height"]}"')
     if key == 'doubao':
         fragment = fragment.replace('/*INQUIRIES*/', 'window.inquiries=' + encode(questions) + ';')
         fragment = fragment.replace('淘宝搜推精选图速查.html?library=1', quote(guide_name())+'?library=1')
     css = style('assets/base.css','assets/reader.css','assets/nav.css')
+    if key == 'type':
+        css += style('assets/search.css')
     return common(start(item['name'] + ' · 运营之旅'), key, nav, fragment, css)
 
 
@@ -293,7 +310,7 @@ def build(out, extras=None, images=None, web=False):
             key = item['id']
             if key == 'soutui':
                 write_guide(dest, nav, dict(guide,web=True), None, images)
-            elif key == 'guesslike':
+            elif key in ('guesslike','type'):
                 dest.write_bytes(render_page(item,nav,questions,web=True).encode())
             else:
                 dest.write_bytes(file.read_bytes())
@@ -319,7 +336,7 @@ def build(out, extras=None, images=None, web=False):
     if web:
         (site/'index.html').write_bytes(cover(web_entries,size,guide,questions,None,True).encode())
     for item in [*entries, dict(id='galaxy', name='基础素材规范', filename=guide_name())]:
-        if item['id'] not in ('soutui','guesslike','galaxy'):
+        if item['id'] not in ('soutui','guesslike','galaxy','type'):
             continue
         url = '../' + quote(item['filename']) + '?library=1'
         if item['id'] == 'galaxy':
