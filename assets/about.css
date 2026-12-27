@@ -1,0 +1,17 @@
+.library-author{display:flex;align-items:center;flex:none;line-height:1.5;letter-spacing:normal}
+.library-author [data-yz-author]::part(trigger){color:#234fd7;background:#f0f5ff;border:1px solid #e1e9ff;font-size:13px;font-weight:600;min-height:32px;padding:5px 11px;border-radius:8px;white-space:nowrap;line-height:1.5}
+.library-author [data-yz-author]::part(trigger):hover{background:#e6efff;color:#123cac}
+.author-standalone{display:flex;justify-content:space-between;align-items:center;min-height:52px;width:min(1518px,calc(100% - 82px));margin:auto;gap:8px}
+.author-standalone>a{font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:#3b5590;text-decoration:none}
+@media(max-width:800px){
+ .library-author [data-yz-author]::part(trigger){font-size:12px;min-height:30px;padding:4px 8px}
+ .author-standalone{width:calc(100% - 32px)}
+}
+@media(max-width:540px){
+ #libnav .libinner{width:calc(100% - 24px);gap:7px}
+ #libnav .libinner>span{display:none}
+ #libnav .libinner>a{margin-right:auto;gap:5px}
+ .libnav .libinner>a.profile{display:none}
+ .libnav .libinner>.library-author{margin-left:auto}
+}
+@media print{.library-author,.author-standalone{display:none}}

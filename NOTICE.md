@@ -10,3 +10,7 @@
 - 千牛操作说明参考[素材中心操作手册](https://helpcenter.taobao.com/servicehall/extra_knowledge_ding_detail?kwdContentId=614633876193770496&pointId=399385564309116203&isFormContentLayout=true)、[商品素材管理白皮书](https://helpcenter.taobao.com/servicehall/content_layout?pointId=399385564309116206)、[种草素材商家白皮书](https://helpcenter.tmall.com/servicehall/extra_knowledge_ding_detail?kwdContentId=682126877773783040)和[素材测试操作手册](https://helpcenter.taobao.com/servicehall/extra_knowledge_ding_detail?kwdContentId=706958402994331648)。页面日期、适用范围和具体入口可能不同。
 - 万相台、达摩盘两个入口取自外部收集的《万相台 AI 无界 · 全场景投放教程（2026 版）》。市场分析导图取自同名 XMind，公开版省略涉及经营数据的截图等附件。三份资料的原作者和转载范围待核，网页排版、导航由电商腿毛哥整理。
 - 外部资料和示例图权利归原权利人，未取得独立的再授权证明。如需转载，请另行核实。权利人可通过[项目反馈](https://github.com/dstmg/ecom-ops-library/issues)联系更正或移除，请勿在公开反馈中填写个人信息或店铺经营数据。
+
+## 关于作者
+
+使用运营之旅联系作者组件 1.0.0。个人微信和公众号图片与 [TmgMind 作者页](https://github.com/dstmg/TmgMind/blob/main/AuthorLetter.tsx)所用公开材料一致。联系方式仅用于联系整理者，沿用代码时请替换为自己的信息。整理者署名仅指本站排版、导航、工具与原创内容。

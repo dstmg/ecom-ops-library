@@ -88,7 +88,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
             page.locator('[data-mode=tools]').click()
             assert page.locator('#work .checkrow').count()==5
         if key=='soutui':
-            if page.locator('.letter').count():
+            if page.locator('#contactDock .letter').count():
                 page.locator('.letter').wait_for()
                 page.keyboard.press('Escape')
             page.locator('#search').fill('女装')

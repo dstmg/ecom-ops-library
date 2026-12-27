@@ -18,7 +18,7 @@ TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 DATA = ROOT / 'data'
 MEDIA = ROOT / 'docs' / 'media'
-RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.1/'
 
 
 def read(path):
@@ -77,6 +77,13 @@ def common(body, key, prefix, end, styles):
     body = body.replace('</head>', '<link rel="icon" href="' + icon + '">' + styles + '</head>', 1)
     body = body.replace('<body>', '<body data-reader="' + key + '">' + prefix, 1)
     return body.rsplit('</body>', 1)[0] + end + '</body></html>'
+
+
+def author(key, name):
+    stories = json.loads(read('assets/stories.json'))
+    options = {'name': name, 'story': stories.get(key,stories['home'])}
+    return (style('assets/about.css')+script(read('assets/yz-author.js'))
+            +script(read('assets/about.js').replace('/*AUTHOR*/',encode(options))))
 
 
 def navigation(items, item):
@@ -218,6 +225,7 @@ def cover(records, archive_info, guide, questions, extras, web=False):
         contact = '<span id="homeContact"></span>'
         extra = script(read(extras/'home.js'))
     else:
+        extra = author('home', NAME)
         contact = '<a class="profile" href="https://github.com/dstmg" target="_blank" rel="noopener">电商腿毛哥 ↗</a>'
     note = '已解压的资料可直接打开。也可以把任意一份 HTML 单独保存。' if offline else '单页 ZIP 解压后双击 HTML。下载合集后，先解压，再打开 index.html。'
     page = page.replace('<!--PRIMARY-->', button).replace('<!--HELP-->',note)
@@ -245,6 +253,8 @@ def build(out, extras=None, images=None, web=False):
     for item in entries:
         file = out / item['filename']
         nav = navigation(entries, item)
+        if not extras:
+            nav += author(item['id'],item['name'])
         if item['id'] in local_ids:
             # Local-only documents live outside this repository and can opt into navigation.
             source = read(extras / 'pages' / (item['id'] + '.html'))

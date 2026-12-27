@@ -2,7 +2,7 @@
 
 # <img alt="" src="assets/icon.svg" width="34"> 电商运营资料库
 
-**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/ecom-ops-library.zip)
+**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.1/ecom-ops-library.zip)
 
 搜「猫爬架」可以查到两份手册。搜推页左栏看精选图，右栏看非精选图。猜你喜欢页并排看优质、B 级和 C 级，保留原表每组的说明。两套标注各有出处，不能直接换算为商品审核结果。
 
@@ -10,8 +10,8 @@
 
 | 单页下载 | 能查什么 | 内容 |
 | --- | --- | --- |
-| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,796 张文档图 |
-| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
+| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.1/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,796 张文档图 |
+| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.1/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
 | [电商运营实战手册](https://dstmg.github.io/ecom-ops-library/单页下载/电商运营实战手册.zip) | 从执行者到操盘手。按章节学习，查经营问题，填写复盘表。 | 10 章 · 8 个实战工具 |
 | [豆包运营 · 买家问询](https://dstmg.github.io/ecom-ops-library/单页下载/豆包运营买家问询.zip) | 按三级类目查买家问句和商品属性，保留来源标签。 | 2,425 个类目 · 142,647 条保留问句 |
 | [万相台 AI 无界投放手册](https://dstmg.github.io/ecom-ops-library/单页下载/万相台%20AI%20无界投放手册.zip) | 按推广场景查出价、预算和归因，试算保本 ROI。 | 15 章 · 3 个工具 |
@@ -48,10 +48,11 @@ python -X utf8 build.py --web
 python -X utf8 tests/preview.py docs --all
 python -X utf8 tests/downloads.py dist
 python -X utf8 tests/handbook.py docs
+python -X utf8 tests/about.py docs dist
 ```
 
 ## 来源与范围
 
 由[电商腿毛哥](https://github.com/dstmg)整理。新增程序代码使用 [MIT 许可](LICENSE)。外部手册、第三方图片和历史问询数据的权利归各自权利人。外部收集资料的原作者及转载范围尚待核实。请阅读[资料说明](NOTICE.md)和[问询数据说明](data/DATA_NOTICE.md)。
 
-公开版导图保留 609 个节点和 5 张示意图，省略 46 张后台、表格和商品页等附件。资料库不包含个人二维码和插件代码。
+公开版导图保留 609 个节点和 5 张示意图，省略 46 张后台、表格和商品页等附件。点击资料库首页或任一单页右上角的「关于作者」，可查看整理说明、个人微信和公众号，离线也可打开。未包含自动搜推素材插件代码。
