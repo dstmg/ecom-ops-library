@@ -99,6 +99,18 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
                 page.locator('.lane').nth(1).locator('.openimg').first.click()
                 page.locator('.fullimg img').evaluate('e=>e.decode()')
                 page.keyboard.press('Escape')
+        if key=='guesslike':
+            assert page.locator('script[type="text/plain"]').count()==145
+            page.locator('select').select_option(label='宠物',force=True) if page.locator('select').is_visible() else page.locator('nav button').nth(10).click()
+            assert page.locator('#lanes .lane').count()==3
+            page.locator('#lanes img').first.evaluate('img=>img.decode()')
+            page.locator('.material-help summary').click()
+            assert page.locator('.material-help .help-row:visible').count()==8
+        if key=='market':
+            page.locator('[data-view="2"]').click()
+            assert page.locator('script[id^="pic"]').count()==5
+            page.locator('button.thumb').first.click()
+            page.locator('#photo img').evaluate('img=>img.decode()')
         if key=='doubao':
             page.locator('[data-q="止汗露"]').click()
             assert page.locator('#detail h2').inner_text()=='止汗露'

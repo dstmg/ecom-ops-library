@@ -75,7 +75,10 @@ def preview(browser, base, w, screens, verify_all=False):
         assert page.locator('.laneheads').bounding_box()['y']<130
         page.locator('#goUp').click()
     if verify_all:
-        has_pictures=page.locator('script[id^="p-"]').count()>0
+        hosted=(base/'media'/'soutui').is_dir()
+        has_pictures=hosted or page.locator('script[id^="p-"]').count()>0
+        if hosted:
+            assert len(list((base/'media'/'soutui').glob('*.webp')))==2796
         for row in rows:
             page.evaluate("n=>location.hash='item-'+n",row['id'])
             page.wait_for_function("s=>document.querySelector('.crumb b').textContent===s",arg=row['title'])
@@ -86,12 +89,12 @@ def preview(browser, base, w, screens, verify_all=False):
                 assert links.first.get_attribute('href').startswith('https://alidocs.dingtalk.com/')
                 assert '左右两栏' not in page.locator('.refbox').inner_text()
             if has_pictures:
-                counts=page.evaluate("""()=>[...document.querySelectorAll('.lane')].map((el,i)=>{
+                counts=page.evaluate("""hosted=>[...document.querySelectorAll('.lane')].map((el,i)=>{
                     const expected=parseInt(document.querySelectorAll('.lanehead span')[i].textContent)
                     const pics=el.querySelectorAll('.shot img')
                     return expected>0 && pics.length===expected &&
-                        [...pics].every(img=>img.dataset.h ? document.getElementById('p-'+img.dataset.h) : img.src.startsWith('blob:'))
-                })""")
+                        [...pics].every(img=>img.dataset.h ? (hosted ? /^[0-9a-f]{20}$/.test(img.dataset.h) : document.getElementById('p-'+img.dataset.h)) : (hosted ? img.src.includes('/media/soutui/') : img.src.startsWith('blob:')))
+                })""",hosted)
                 assert counts==[True,True],(row['title'],counts)
         print(w,'checked all',len(rows),'rows',flush=True)
     for tab in ['basic','plus','publish','docs','find']:

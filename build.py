@@ -16,6 +16,11 @@ DOC = ROOT / 'pages' / 'soutui'
 TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 
+DATA = ROOT / 'data'
+MEDIA = ROOT / 'docs' / 'media'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/'
+
+
 def read(path):
     return (ROOT / path).read_text(encoding='utf-8')
 
@@ -44,7 +49,9 @@ def catalog(extras=None):
         for item in json.loads(read(extras/'local-catalog.json')):
             if item['id'] in TYPES:
                 raise ValueError('附加资料短名不能与内置资料重复')
-            records.append(item)
+            records = [item if r['id'] == item['id'] else r for r in records]
+            if item['id'] not in {r['id'] for r in records}:
+                records.append(item)
     used = {'index.html'}
     ids = set()
     for item in records:
@@ -83,41 +90,54 @@ def navigation(items, item):
 
 def load_data(extras):
     guide = json.loads(read(DOC / 'catalog.json'))
-    guide.update(total=0, views=[[] for _ in range(49)], shots=[])
+    bundle = json.loads(read((extras or DATA) / 'gallery.json'))
+    for g, thumb in zip(guide['groups'], bundle.pop('thumbs'), strict=True):
+        g['thumb'] = thumb
+    guide.update(bundle)
+    for i, row in enumerate(guide['rows']):
+        terms = []
+        for index, *more in guide['views'][i]:
+            terms.append(guide['shots'][index]['name'])
+            if len(more) > 1:
+                terms.append(more[1])
+        row['terms'] = ' '.join(dict.fromkeys(terms))
     if extras:
-        bundle = json.loads(read(extras / 'gallery.json'))
-        for g, thumb in zip(guide['groups'], bundle.pop('thumbs'), strict=True):
-            g['thumb'] = thumb
-        guide.update(bundle)
-        for i, row in enumerate(guide['rows']):
-            terms = []
-            for index, *more in guide['views'][i]:
-                terms.append(guide['shots'][index]['name'])
-                if len(more) > 1:
-                    terms.append(more[1])
-            row['terms'] = ' '.join(dict.fromkeys(terms))
         raw = read(extras / 'demand.js').strip()
         if not raw.startswith('window.inquiries='):
             raise ValueError('缺少问询数据')
         questions = json.loads(raw.partition('=')[2].rstrip(';'))
     else:
-        questions = json.loads(read('data/sample.json'))
+        questions = json.loads(read('data/questions.json'))
     return guide, questions
+
+
+def help_panel():
+    handbook = json.loads(read(DATA/'material-center.json'))
+    links = {key:f'<a target="_blank" rel="noopener noreferrer" href="{html.escape(url)}">{name} · {date} ↗</a>'
+             for key,name,date,url in handbook['sources']}
+    rows = ''.join(f'<div class="help-row"><b>{html.escape(title)}</b><p>{html.escape(body)}</p>{links[key]}</div>'
+                   for key, title, body in handbook['steps'])
+    return ('<details class="material-help"><summary>千牛素材中心　·　找入口、筛缺图商品、查审核与测图</summary>'
+            + rows + '<div class="help-foot">按各版手册整理，具体入口和额度请以当前账号显示为准。</div></details>')
 
 
 def write_guide(path, nav, data, extras, images):
     css = style(DOC/'lookup.css', DOC/'双列.css', DOC/'联系作者.css', 'assets/reader.css',
-                DOC/'desktop.css', 'assets/nav.css')
+                DOC/'desktop.css', 'assets/nav.css', 'assets/material.css')
     template = common(read(DOC/'base.html'), 'soutui', nav, '', css)
     app = read(DOC/'app.js').replace('/*DIRECTORY*/', read(DOC/'directory.js')).replace('/*DATA*/', encode(data))
+    app = app.replace('/*HELP*/', help_panel())
     header, tail = template.rsplit('</body>', 1)
     with path.open('wb') as doc:
         doc.write(header.encode())
         keys = list(dict.fromkeys(s['h'] for s in data['shots']))
         if len(keys) != data['total']:
             raise ValueError('去重后的图数不一致')
+        if data.get('web'):
+            doc.write((script(app) + '</body>' + tail).encode())
+            return
         # IDs refer to original source files. Offline renditions have separate hashes.
-        checksums = json.loads(read(extras/'files.json')) if extras else {}
+        checksums = json.loads(read((extras or DATA)/'files.json'))
         # Parse the first screen and its directory before the bulk of the image payload.
         early = {g.get('thumb') for g in data['groups']}
         early.update(data['shots'][i]['h'] for i,*_ in data['views'][16][:12])
@@ -152,7 +172,7 @@ def render_handbook(item, nav):
     return common(start(item['name']+' · 从执行者到操盘手'), 'handbook', nav, shell+script(ui), css)
 
 
-def render_page(item, nav, questions):
+def render_page(item, nav, questions, web=False):
     key = item['id']
     if key == 'handbook':
         return render_handbook(item, nav)
@@ -161,7 +181,18 @@ def render_page(item, nav, questions):
         # Full standalone contributions preserve their own styles and scripts.
         if '<html' not in fragment.lower() or '</body>' not in fragment.lower():
             raise ValueError('请提供完整的离线 HTML 文件')
-        return fragment
+        if key == 'guesslike':
+            fragment = fragment.replace('</head>',style('assets/material.css')+'</head>',1).replace('<!--HELP-->',help_panel())
+            parts = []
+            if not web:
+                for name, (mime,sha) in json.loads(read(DATA/'guesslike.json')).items():
+                    raw = (MEDIA/'guesslike'/name).read_bytes()
+                    if hashlib.sha256(raw).hexdigest() != sha:
+                        raise ValueError('语雀配图校验失败 ' + name)
+                    parts.append(f'<script type="text/plain" id="{name}">data:image/{mime};base64,'
+                                 + base64.b64encode(raw).decode() + '</script>')
+            fragment = fragment.replace('<!--EMBED-->', ''.join(parts))
+        return fragment.replace('<!--LIBRARY_NAV-->', nav, 1)
     if key == 'doubao':
         fragment = fragment.replace('/*INQUIRIES*/', 'window.inquiries=' + encode(questions) + ';')
         fragment = fragment.replace('淘宝搜推精选图速查.html?library=1', quote(guide_name())+'?library=1')
@@ -173,49 +204,55 @@ def guide_name():
     return next(it['filename'] for it in catalog() if it['id']=='soutui')
 
 
-def cover(records, archive_info, guide, questions, extras):
+def cover(records, archive_info, guide, questions, extras, web=False):
     offline = archive_info is None
     page = read('assets/index.html')
     if offline:
         button = '<span class="reader-tag">离线合集 · '+str(len(records))+' 份资料</span>'
     else:
         button = '<a class="get-all" href="'+quote(ARCHIVE)+'" download="'+ARCHIVE+'">↓　下载全部 <small>ZIP · '+archive_info+'</small></a>'
+    if web and not offline:
+        button = button.replace(quote(ARCHIVE), RELEASE+'ecom-ops-library.zip')
     extra = ''
     if extras:
         contact = '<span id="homeContact"></span>'
         extra = script(read(extras/'home.js'))
     else:
         contact = '<a class="profile" href="https://github.com/dstmg" target="_blank" rel="noopener">电商腿毛哥 ↗</a>'
-    note = '已解压的资料可直接打开。也可以把任意一份 HTML 单独保存。' if offline else '单页下载后直接打开。下载合集后，先解压，再打开 index.html。'
+    note = '已解压的资料可直接打开。也可以把任意一份 HTML 单独保存。' if offline else '单页 ZIP 解压后双击 HTML。下载合集后，先解压，再打开 index.html。'
     page = page.replace('<!--PRIMARY-->', button).replace('<!--HELP-->',note)
     page = page.replace('<!--CONTACT-->',contact).replace('<!--ICON-->',read('assets/icon.svg'))
-    page = page.replace('<!--NOTICE-->','本地完整版 · 含外部示例图和历史问询，仅供审阅。' if extras else '示例版 · 搜推为文字版，豆包含三个示例类目。')
-    data = {'unpacked':offline,'items':records,
+    page = page.replace('<!--NOTICE-->','本地完整版 · 含外部示例图和历史问询，仅供审阅。' if extras else '文档案例按原出处分组，实际发布以当前千牛页面为准。')
+    data = {'web':web,'unpacked':offline,'items':records,
             'names':[q[3] for q in questions],
             'search':[r['title']+' '+r['tags'] for r in guide['rows']]}
     js = read('assets/index.js').replace('/*INDEX*/',encode(data))
     return common(page,'home','',script(js)+extra,style('assets/base.css','assets/reader.css','assets/nav.css','assets/index.css'))
 
 
-def build(out, extras=None, images=None):
+def build(out, extras=None, images=None, web=False):
     out = out.resolve()
-    if out == ROOT or (extras and (out.is_relative_to(ROOT) or not images)):
-        raise ValueError('本地完整版必须指定图库，且输出到仓库外的独立目录')
+    if out in (ROOT, ROOT/"docs") or (web and extras) or (extras and (out.is_relative_to(ROOT) or not images)):
+        raise ValueError('离线版请输出到独立目录，附加资料限仓库外使用且需指定图库')
     out.mkdir(parents=True, exist_ok=True)
     entries = catalog(extras)
-    bundled = {item['id'] for item in catalog()}
+    local_ids = {item['id'] for item in json.loads(read(extras/'local-catalog.json'))} if extras and (extras/'local-catalog.json').is_file() else set()
+    images = images or MEDIA/'soutui'
+    site = ROOT / 'docs'
+    if web:
+        (site/'单页下载').mkdir(parents=True,exist_ok=True)
     guide, questions = load_data(extras)
     for item in entries:
         file = out / item['filename']
         nav = navigation(entries, item)
-        if item['id'] not in bundled:
+        if item['id'] in local_ids:
             # Local-only documents live outside this repository and can opt into navigation.
             source = read(extras / 'pages' / (item['id'] + '.html'))
             if '<html' not in source.lower() or '</body>' not in source.lower():
                 raise ValueError('请提供完整 HTML')
             file.write_bytes(source.replace('<!--LIBRARY_NAV-->',nav,1).encode())
         elif item['id'] == 'soutui':
-            item['detail'] += ' · '+(f"{guide['total']:,} 张文档图" if extras else '文字版')
+            item['detail'] += ' · '+f"{guide['total']:,} 张文档图"
             write_guide(file,nav,guide,extras,images)
         else:
             if item['id'] == 'doubao':
@@ -227,7 +264,23 @@ def build(out, extras=None, images=None):
         with ZipFile(single,'w',ZIP_DEFLATED,compresslevel=3) as packet:
             packet.write(file,file.name)
         item['packedSize'] = file_size(single.stat().st_size)
+        if web:
+            dest = site/file.name
+            key = item['id']
+            if key == 'soutui':
+                write_guide(dest, nav, dict(guide,web=True), None, images)
+            elif key == 'guesslike':
+                dest.write_bytes(render_page(item,nav,questions,web=True).encode())
+            else:
+                dest.write_bytes(file.read_bytes())
+            if key in ('soutui','guesslike'):
+                item['download'] = RELEASE + key + '.zip'
+            else:
+                (site/'单页下载'/single.name).write_bytes(single.read_bytes())
         print(item['filename'],item['size'],flush=True)
+    web_entries = [it.copy() for it in entries]
+    for it in entries:
+        it.pop('download', None)
     with ZipFile(out / ARCHIVE,'w',ZIP_DEFLATED,compresslevel=3) as archive:
         archive.writestr('index.html',cover(entries,None,guide,questions,extras))
         for x in entries:
@@ -239,18 +292,21 @@ def build(out, extras=None, images=None):
             raise ValueError('ZIP 校验失败')
     size = file_size((out/ARCHIVE).stat().st_size)
     (out/'index.html').write_bytes(cover(entries,size,guide,questions,extras).encode())
-    # Stable, copyable web entry for the guide. Offline archives remain flat.
-    guide_item = next((i for i in entries if i['id']=='soutui'),None)
-    if guide_item:
-        shortcut = out/'soutui'
-        shortcut.mkdir(exist_ok=True)
-        url = '../'+quote(guide_item['filename'])+'?library=1'
+    if web:
+        (site/'index.html').write_bytes(cover(web_entries,size,guide,questions,None,True).encode())
+    for item in entries:
+        if item['id'] not in ('soutui','guesslike'):
+            continue
+        url = '../' + quote(item['filename']) + '?library=1'
+        title = html.escape(item['name'])
         page = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<meta http-equiv="refresh" content="0;url={url}">'
-                '<title>淘宝搜推精选图速查</title>'
-                f'<a href="{url}">打开淘宝搜推精选图速查</a></html>\n')
-        (shortcut/'index.html').write_bytes(page.encode())
+                f'<title>{title}</title><a href="{url}">打开{title}</a></html>\n')
+        for folder in ([out,site] if web else [out]):
+            shortcut = folder/item['id']
+            shortcut.mkdir(exist_ok=True)
+            (shortcut/'index.html').write_bytes(page.encode())
     print('合集',size,out)
 
 
@@ -258,6 +314,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--extras',type=Path)
     parser.add_argument('--images',type=Path)
-    parser.add_argument('--out',type=Path,default=ROOT/'docs')
+    parser.add_argument('--out',type=Path,default=ROOT/'dist')
+    parser.add_argument('--web',action='store_true',help='同时生成使用按需加载图片的在线页面')
     args=parser.parse_args()
-    build(args.out,args.extras,args.images)
+    build(args.out,args.extras,args.images,args.web)

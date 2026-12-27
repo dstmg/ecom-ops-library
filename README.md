@@ -2,27 +2,25 @@
 
 # <img alt="" src="assets/icon.svg" width="34"> 电商运营资料库
 
-**[在线查看搜推手册](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　[全部资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载五页合集 ZIP](https://dstmg.github.io/ecom-ops-library/运营之旅电商资料库.zip)
+**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/ecom-ops-library.zip)
 
-下载合集后先解压，双击 `index.html`，用浏览器打开。无需安装插件，也不用启动服务器。
+搜「猫爬架」可以查到两份手册。搜推页左栏看精选图，右栏看非精选图。猜你喜欢页并排看优质、B 级和 C 级，保留原表每组的说明。两套标注各有出处，不能直接换算为商品审核结果。
 
-搜推速查按淘宝官方文档整理。搜索「面粉」「平铺」或「猫爬架」，看自己类目的选图要求。要看精选图和非精选图的原始案例，打开页面里的「对照原文」。
+在搜推的「发布与复盘」或猜你喜欢的案例上方，展开「千牛素材中心」，可以查入口、缺素材商品筛选、催审、申诉、数据查看和主图测试。原文入口附手册日期，实际额度请核对当前商品的发布器。
 
-《电商运营实战手册》支持按章节阅读，也可以直接在首页搜索「销售额下滑」「利润」「复盘」打开对应工具。填写内容默认留在当前页面，可自行导出文本。
+| 单页下载 | 能查什么 | 内容 |
+| --- | --- | --- |
+| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,796 张文档图 |
+| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.0/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
+| [电商运营实战手册](https://dstmg.github.io/ecom-ops-library/单页下载/电商运营实战手册.zip) | 从执行者到操盘手。按章节学习，查经营问题，填写复盘表。 | 10 章 · 8 个实战工具 |
+| [豆包运营 · 买家问询](https://dstmg.github.io/ecom-ops-library/单页下载/豆包运营买家问询.zip) | 按三级类目查买家问句和商品属性，保留来源标签。 | 2,425 个类目 · 142,647 条保留问句 |
+| [万相台 AI 无界投放手册](https://dstmg.github.io/ecom-ops-library/单页下载/万相台%20AI%20无界投放手册.zip) | 按推广场景查出价、预算和归因，试算保本 ROI。 | 15 章 · 3 个工具 |
+| [达摩盘人群运营手册](https://dstmg.github.io/ecom-ops-library/单页下载/达摩盘人群运营手册.zip) | 查人群标签、圈选步骤、推送路径和人群包体检。 | 13 章 · 1 个工具 |
+| [数据驱动决策：市场分析到落地执行的闭环策略](https://dstmg.github.io/ecom-ops-library/单页下载/数据驱动决策·市场分析到落地执行的闭环策略.zip) | 按分支查市场分析、竞品定位、蓝海选品和作业。公开版略去后台等截图。 | 5 个分支 · 609 个节点 · 5 张示意图 |
+| [搜推图片规格检查](https://dstmg.github.io/ecom-ops-library/单页下载/搜推图片规格检查.zip) | 检查一组图片的比例、像素和文件大小，图片留在本机。 | 每组 3 至 9 张 |
+| [主图营销字号换算](https://dstmg.github.io/ecom-ops-library/单页下载/主图营销字号换算.zip) | 按主图短边换算建议字号，核对营销文字大小。 | 单位 px |
 
-比如准备一组猫砂商品图，可以先搜「猫砂」看买家关心什么，再查宠物类目的选图要求。出图后，用图片检查和字号换算核对尺寸。
-
-| 单页下载 | 能查什么 |
-| --- | --- |
-| [电商运营实战手册](https://dstmg.github.io/ecom-ops-library/单页下载/电商运营实战手册.zip) | 从执行者到操盘手。10 章文字版，按 7 类问题查原文，使用单品利润表、销售额下滑诊断树等 8 个工具。 |
-| [淘宝搜推精选图速查](https://dstmg.github.io/ecom-ops-library/单页下载/淘宝搜推精选图速查.zip) | 13 个行业、45 个查询项，按类目看选图要点、拍摄建议与发布要求。此处为文字版。 |
-| [豆包运营 · 买家问询](https://dstmg.github.io/ecom-ops-library/单页下载/豆包运营买家问询.zip) | 面粉、猫砂、止汗露三个样例，按属性查看买家问句，支持导入。 |
-| [搜推图片规格检查](https://dstmg.github.io/ecom-ops-library/单页下载/搜推图片规格检查.zip) | 选中本地图片，检查比例、像素及文件大小。 |
-| [主图营销字号换算](https://dstmg.github.io/ecom-ops-library/单页下载/主图营销字号换算.zip) | 输入主图尺寸，按短边估算建议字号。 |
-
-单页 ZIP 解压后只有一份 HTML，可以单独保存。整包解压后，各页顶部的「全部资料」可返回目录。页面和工具支持离线使用，访问平台原文需要联网。
-
-下载整个仓库后，从 [docs/index.html](docs/index.html) 打开本地目录。将 `docs/` 作为静态站点目录时，单页按钮可以直接下载 HTML。
+单页 ZIP 解压后，直接打开里面的 HTML。整套离线阅读请解压合集后打开 `index.html`。在线版按需加载图片，离线版已内嵌图片。原文链接需要联网。完整源码下载后也可从 docs/index.html 浏览，请保留同级 media 目录。
 
 ## 增加一份资料
 
@@ -42,15 +40,18 @@
 }
 ```
 
-3. 在仓库根目录运行 `python -X utf8 build.py`（Python 3.10 及以上，无第三方依赖）。生成的目录、单页、单页 ZIP 和合集在 `docs/`。新加的完整 HTML 保持原排版，可用浏览器后退返回目录。下架资料时同时检查旧输出目录，避免继续分发旧文件。
-4. 断网验证资料独立打开、首页跳转及解压阅读。自动检查可用 Python 3.11 以上，安装 Playwright 和 Chromium 后运行 `python -X utf8 tests/preview.py docs --all`、`python -X utf8 tests/downloads.py docs` 和 `python -X utf8 tests/handbook.py docs`。
+3. 使用 Python 3.10 及以上，在仓库根目录运行 `python -X utf8 build.py` 即可生成 dist 目录下的单页、单页 ZIP 和整包。附加 `--web` 参数同时生成在线版 docs。保留 docs/media 中已校验的图档。发布新版本时更新 build.py 的 RELEASE 地址，将搜推、猜你喜欢和整包对应的 ZIP 分别作为 soutui.zip、guesslike.zip 和 ecom-ops-library.zip 发布。
+4. 使用 Python 3.11 及以上，安装 Playwright 和 Chromium 后，运行以下命令检查类目、案例、下载和离线使用。
 
-## 站点外的本地资料
-
-完整版构建可在仓库外的附加数据目录中读取 `local-catalog.json`。条目沿用上面的格式，文件放在同级 `pages/英文短名.html`。在本地页的 body 开头预留 `<!--LIBRARY_NAV-->` 并内嵌 `assets/nav.css`，从目录进入时会显示同一套返回和切换控件。单独打开文件时隐藏合集导航。
-
-默认构建不读取这些外部页面。附加资料会进入本机的下载包，分享之前请核对数据和素材范围。
+```sh
+python -X utf8 build.py --web
+python -X utf8 tests/preview.py docs --all
+python -X utf8 tests/downloads.py dist
+python -X utf8 tests/handbook.py docs
+```
 
 ## 来源与范围
 
-维护者为[电商腿毛哥](https://github.com/dstmg)。代码使用 [MIT 许可](LICENSE)。请阅读[资料说明](NOTICE.md)与[问询数据说明](data/DATA_NOTICE.md)。第三方图片、完整问询快照和个人二维码未随示例版分发。平台标准可能更新，实际操作前请核对原文。
+由[电商腿毛哥](https://github.com/dstmg)整理。新增程序代码使用 [MIT 许可](LICENSE)。外部手册、第三方图片和历史问询数据的权利归各自权利人。外部收集资料的原作者及转载范围尚待核实。请阅读[资料说明](NOTICE.md)和[问询数据说明](data/DATA_NOTICE.md)。
+
+公开版导图保留 609 个节点和 5 张示意图，省略 46 张后台、表格和商品页等附件。资料库不包含个人二维码和插件代码。

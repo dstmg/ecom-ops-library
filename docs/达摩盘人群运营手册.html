@@ -1,0 +1,2518 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>达摩盘 · 人群资产教程</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM0NjYzZmYiLz48cGF0aCBkPSJNMjMgMjB2LTRhMyAzIDAgMCAxIDMtM2gxMmEzIDMgMCAwIDEgMyAzdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmZjZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHJlY3QgeD0iMTAiIHk9IjIwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTEwIDMyaDQ0IiBzdHJva2U9IiM0NjYzZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjI4IiB5PSIyOSIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIHJ4PSIyIiBmaWxsPSIjNDY2M2ZmIi8+PC9zdmc+DQo=">
+<style>/* 本地试样。字号、行高、底色和页签间距取自「面粉 · 搜索需求研究」。 */
+body[data-reader]{
+ color-scheme:light;--blue:#4663ff;--blue-dark:#3454eb;--blue-soft:#eef1ff;--ink:#18202c;
+ --muted:#748095;--line:#e8edf6;--border:#dde5f3;--surface:#f4f6fc;--gutter:40px;
+ --sheet-margin:18px;--title-size:29px;--sub-size:14px;--tab-size:16px;--tab-gap:35px;--top:32px;
+ --rule:var(--line);--faint:#8a93a3;--dark:var(--ink);--font-sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;
+ background:#eff2f7;color:var(--ink);font:14px/1.65 var(--font-sans);text-rendering:auto;-webkit-font-smoothing:auto
+}
+body[data-reader] :is(button,select,input){font-family:inherit}
+body[data-reader] :is(button,input,a,select):focus-visible{outline:3px solid #a5b4ff;outline-offset:3px}
+body[data-reader] :is(main.home,main.body,#lookup,.reader-sheet,.wrap){
+ box-sizing:border-box;width:100%;max-width:1600px;min-height:calc(100dvh - 90px);margin:var(--sheet-margin) auto;
+ padding:0 var(--gutter) 36px;border:1px solid var(--border);border-radius:22px;
+ background:#fff;box-shadow:0 10px 40px #18294a06;overflow:clip
+}
+body[data-reader] .reader-top{padding:var(--top) var(--gutter) 0;margin:0 calc(-1 * var(--gutter));background:#fdfdfe;border:0}
+.reader-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.reader-kicker{font-size:12px;line-height:1.65;font-weight:700;letter-spacing:1.4px;color:var(--blue);margin:0 0 6px}
+body[data-reader] .reader-heading h1,#lookup .reader-heading h1{font:750 var(--title-size)/1.4 var(--font-sans);color:var(--ink);letter-spacing:-.7px;margin:0}
+body[data-reader] .reader-heading p,#lookup .reader-heading p{color:var(--muted);font:var(--sub-size)/1.65 var(--font-sans);margin:8px 0 0;max-width:none}
+.reader-tag{font-size:12px;white-space:nowrap;color:var(--blue);background:var(--blue-soft);border:1px solid #e3e8ff;border-radius:10px;padding:7px 13px}
+.reader-note{color:var(--muted);font-size:12px}
+.home .reader-tabs,#lookup .tabbar nav.reader-tabs,body[data-reader] .nav{
+ display:flex;align-items:stretch;justify-content:flex-start;padding:0;margin:27px 0 0;gap:var(--tab-gap);white-space:nowrap;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:transparent
+}
+.home .reader-tabs button,#lookup .tabbar nav.reader-tabs button,body[data-reader] .nav a{
+ flex:none;font:600 var(--tab-size)/1.65 var(--font-sans);color:#7a8394;white-space:nowrap;
+ border:0;border-bottom:3px solid transparent;background:transparent;border-radius:0;padding:14px 0 17px;height:auto
+}
+.home .reader-tabs button:is([aria-pressed=true],:hover),#lookup .tabbar nav.reader-tabs button:is([aria-pressed=true],:hover),body[data-reader] .nav a:is(:hover,:focus-visible){
+ color:var(--blue);border-bottom-color:var(--blue)
+}
+body[data-reader] .reader-tabs button:focus-visible{outline-offset:-3px}
+.reader-top:not(:has(.reader-tabs)):not(:has(.tabbar)){padding-bottom:26px;border-bottom:1px solid var(--line)}
+@media(min-width:1700px){body[data-reader]{--sheet-margin:28px}}
+@media(max-width:800px){
+ body[data-reader]{--gutter:20px;--top:24px;--title-size:24px;--tab-gap:24px;--tab-size:14px;--sheet-margin:0px}
+ body[data-reader] :is(main.home,main.body,#lookup,.reader-sheet,.wrap){border:0;border-radius:0;padding-bottom:28px;min-height:calc(100dvh - 53px)}
+ .reader-heading{align-items:flex-start}.reader-tag{display:none}
+}
+@media(max-width:440px){body[data-reader]{--sub-size:12px;--tab-gap:21px}}
+/* 首页保留检索和分类，工具直接排在同一张白底上。 */
+.homebar .wide{width:min(1518px,calc(100% - 82px));height:53px}
+.homebar .brand{font-size:15px;color:var(--ink);gap:9px}.homebar .brand img{width:26px;height:26px}
+.homebar .brand span{font-size:14px;color:var(--muted)}
+.home-search,.lookup-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px 0;border-bottom:1px solid var(--line)}
+.home-search form{width:min(410px,100%)}
+.home .find,#lookup .inputbox{width:100%;padding:7px 8px 7px 15px;margin:0;background:white;border:2px solid var(--blue);border-radius:13px;gap:10px;color:var(--muted)}
+.home .find:focus-within,#lookup .inputbox:focus-within{box-shadow:0 0 0 3px #4663ff14}
+.home .find input,#lookup .inputbox #search{flex:1;min-width:0;color:var(--ink);font-size:14px;outline:0;line-height:23px}
+.home .find button{flex-shrink:0}.home .find svg{width:19px;height:19px;flex-shrink:0}
+.home .find input::placeholder,#lookup .inputbox #search::placeholder{color:#758298}
+.home .find button,#lookup .inputbox #choose{display:flex;background:var(--blue);font-size:13px;font-weight:600;color:white;padding:5px 14px;white-space:nowrap;line-height:1.65;border:0;border-radius:8px;flex:none;width:auto;position:static;margin:0;gap:5px}
+.home .find button:hover,#lookup .inputbox #choose:hover{background:var(--blue-dark)}
+.home .toolgrid{gap:0 32px}
+.home .tool{display:flex;position:relative;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:25px 2px 22px;background:none}
+.home .tool:hover{box-shadow:0 2px var(--blue)}.home .tool:hover h2{color:var(--blue)}
+.home .tool .art{width:35px;height:35px;border-radius:10px;color:var(--blue);background:var(--blue-soft)}
+.home .art svg{width:20px;height:20px}
+.home .go{color:#9eaac1;font-size:20px}.home .tool:hover .go{color:var(--blue)}
+.home .tool h2{font-size:17px;letter-spacing:0;margin:15px 0 6px}.home .tool p{font-size:14px;line-height:1.8;color:#607089;margin-bottom:13px}
+.home .tool .minor{padding:0;border:0;font-size:12px;color:var(--muted)}
+.home .actions small{margin-left:3px;font-weight:500}
+.home footer{text-align:left;color:var(--muted);padding:24px 0 0;font-size:12px}
+@media(max-width:800px){
+ .homebar .wide{width:calc(100% - 40px)}.home-search,.lookup-bar{padding:18px 0}
+ .home .actions small,.home-search .reader-note{display:none}
+}
+@media(max-width:660px){
+ .home .toolgrid{grid-template-columns:1fr}.home .tool{display:grid;grid-template-columns:34px minmax(0,1fr);padding:18px 0;gap:4px 12px}
+ .home .tool h2,.home .tool p{margin:0}.home .tool h2{font-size:16px}.home .tool p{font-size:13px}
+ .home .tool .art{width:34px;height:34px}.home .tool>div:first-child{grid-row:1/4}.homebar .brand span{display:none}
+}
+@media(max-width:380px){.home .reader-tabs{gap:13px}.home .reader-tabs button{font-size:13px}}
+/* 搜推案例 */
+body[data-reader=soutui]{--faint:#f4f6fc}
+#lookup .tabbar{border:0;background:transparent}
+#lookup .workspace{display:block}
+#lookup #shell{padding:0}
+#lookup .reader-heading:has(#contactDock) .reader-tag{display:none}
+#lookup #contactDock{position:static;transform:none;z-index:auto;flex-shrink:0}
+#lookup #contactDock [data-yz-author]::part(trigger),#homeContact [data-yz-author]::part(trigger){
+ color:var(--blue);font:600 13px/1.5 var(--font-sans);border:1px solid #e3e8ff;border-radius:10px;box-shadow:none;background:var(--blue-soft);padding:7px 12px
+}
+#lookup .lookup-bar{position:sticky;top:0;z-index:9;background:#fff}
+#lookup #shell:not(.browsing) .lookup-bar{display:none}
+#lookup .selector{display:flex;gap:12px;align-items:center;min-width:0}
+#lookup .inputbox{width:365px;max-width:100%}
+#lookup #choose svg,#lookup #picked>svg{transform:rotate(90deg)}
+#lookup #choose[aria-expanded=true] svg,#lookup #picked[aria-expanded=true]>svg{transform:rotate(-90deg)}
+#lookup #picked{gap:13px;font-size:13px;color:#6f7b8e;background:#f3f5fc;border:1px solid var(--border);border-radius:13px;padding:10px 15px;min-width:0;line-height:23px}
+#lookup #picked:hover{background:var(--blue-soft);border-color:#c9d2ff}
+#lookup #picked .crumb{min-width:0;flex-wrap:nowrap;gap:7px;white-space:nowrap}
+#lookup #picked b{color:var(--ink);font-size:14px;text-overflow:ellipsis;overflow:hidden;font-weight:600}
+#lookup .lookup-bar .reader-note{white-space:nowrap}
+#lookup #sidebar{display:none;position:absolute;inset:calc(100% - 12px) auto auto 0;z-index:10;width:min(480px,100%);height:auto;min-height:0;max-height:min(60vh,560px);border:1px solid var(--border);border-radius:15px;box-shadow:0 15px 50px #18294a21}
+#lookup #sidebar.opened{display:flex!important}
+#lookup #sidebar .sidehead{padding:13px 18px 11px}
+#lookup #sidebar .common{gap:16px;margin-top:7px;font-size:13px}
+#lookup #sidebar #closeSide{display:flex;padding:5px;color:var(--muted)}
+#lookup #sidebar #collapse{margin-left:auto;margin-right:6px}
+#lookup #sidebar .selected{background:var(--blue-soft);color:var(--blue-dark)}
+#lookup .sheet{border:0}
+#lookup .hero{padding:24px 0 0}
+#lookup .hero h2,#lookup #info .sectiontitle h2{font-weight:700;font-size:19px;line-height:1.65;margin:0;letter-spacing:0}
+#lookup #gallery{padding:8px 0 20px}
+#lookup .gline strong{color:var(--muted);font-size:12px;font-weight:500}
+#lookup .gline span{font-size:12px}
+#lookup .filters{gap:6px;margin:17px 0 1px}
+#lookup .filters button,#lookup #topic{font-family:inherit;font-size:13px;padding:7px 12px;border-radius:9px;line-height:1.55;border:1px solid var(--line);color:#67768e;background:#fff;height:auto}
+#lookup .filters button:is([aria-pressed=true],:hover){background:var(--blue-soft);color:var(--blue);border-color:#e3e8ff}
+#lookup #topic{background:#f8faff;max-width:340px}
+#lookup .filters [data-kind]:only-of-type[aria-pressed=true]{display:none}
+#lookup .filters:not(:has(select)):has([data-kind]:only-of-type[aria-pressed=true]){display:none}
+#lookup .laneheads,#lookup .lanes{gap:24px}
+#lookup .laneheads{top:var(--bar-height,100px);padding:13px 0 12px}
+#lookup .lanehead{font-weight:600;color:var(--ink);border-radius:0;background:transparent;padding:0 2px 11px;border-bottom:2px solid var(--line);gap:8px}
+#lookup .lanehead svg{border-radius:50%;width:22px;height:22px;padding:3px}
+#lookup .lanehead.positive svg{background:#e4f6ef;color:#087759}
+#lookup .lanehead.negative svg{background:#fff0eb;color:#bf533d}
+#lookup .lanehead span{font-size:13px;font-weight:500;color:var(--muted)}
+#lookup .openimg{border-color:var(--line);border-radius:12px;background:#f5f7fc;aspect-ratio:1.38}
+#lookup .openimg:hover{border-color:#adbaff}
+#lookup .shot{padding:0 0 26px}
+#lookup .laneend{top:calc(var(--bar-height,100px) + 66px)!important}
+#lookup .shotline b{color:var(--ink);font-weight:650;font-size:15px}
+#lookup .words{color:#54637b}.sub{color:var(--muted)}
+#lookup .compare,#lookup .review,#lookup .refbox{padding:24px 0;scroll-margin-top:calc(var(--bar-height,100px) + 2px)}
+#lookup .brief{margin:0 0 22px;scroll-margin-top:calc(var(--bar-height,100px) + 12px);background:#f4f6ff;border:1px solid #e2e7ff;border-radius:12px}
+#lookup #copy{background:var(--blue);border-radius:8px}
+#lookup .refbox{border:0;border-radius:0;border-top:1px solid var(--line);margin:0}
+#lookup #info{max-width:none;margin:27px 0 0}
+#lookup .sectiontitle p{font-size:14px;margin:7px 0 20px}
+#lookup .manual{border-color:var(--border);border-radius:12px}
+#lookup .manual .am-panel-body,#lookup .manual td,#lookup .manual th{font-size:14px}
+#lookup h3{font-size:16px;letter-spacing:0}
+#lookup .credit{padding:20px 0 0;margin-top:12px;border-top:1px solid var(--line);justify-content:flex-start;font-size:12px}
+#lookup .credit a{font-size:12px}
+@media(min-width:801px){
+ #lookup .sheet{position:relative}
+ #lookup .hero{padding-right:200px}
+ #lookup .gline .gctrl{position:absolute;top:28px;right:0}
+ #lookup #gallery{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-top:7px}
+ #lookup .gline{grid-row:1;grid-column:1}
+ #lookup .filters{grid-row:1;grid-column:2;margin:0}
+ #lookup #topic{max-width:250px}
+ #lookup .laneArea,#lookup #gallery>.morepics{grid-column:1/-1}
+ #lookup .laneheads{padding-top:9px}
+}
+@media(max-width:1020px){
+ #lookup .selector{flex:1}
+ #lookup .lookup-bar .reader-note{display:none}
+ #lookup .inputbox{width:min(350px,48%);flex-shrink:0}
+ #lookup .laneheads,#lookup .lanes{gap:16px}
+ #lookup .gline>div:first-child{flex-direction:row;align-items:center;gap:8px}
+ #lookup .gline{align-items:center}
+}
+@media(max-width:800px){
+ #lookup .lookup-bar{padding:14px 0}
+ #lookup .reader-heading{position:relative}
+ #lookup #contactDock{position:absolute;inset:-6px 0 auto auto}
+ #lookup #contactDock [data-yz-author]::part(trigger){font-size:12px;min-height:29px;padding:4px 9px}
+ #lookup .reader-kicker{font-size:11px;line-height:19.8px}
+ #lookup .inputbox{width:50%;padding:7px 8px 7px 11px;gap:6px}
+ #lookup .inputbox #choose{padding:5px 10px;gap:3px}
+ #lookup .inputbox #search{font-size:13px} #lookup .inputbox #clear{flex-shrink:0}
+ #lookup #picked{gap:5px;padding-inline:10px}
+ #lookup #picked b{font-size:13px}
+ #lookup .hero{padding-top:20px}
+ #lookup .gline{display:flex;align-items:flex-start}
+ #lookup .gline>div:first-child{flex-direction:column;align-items:start;gap:3px}
+ #lookup .laneheads,#lookup .lanes{gap:12px}
+ #lookup .openimg{aspect-ratio:1.12}
+ #lookup .filters{margin-top:11px}
+ #lookup #sidebar{top:calc(100% - 5px)}
+ #lookup .gctrl{gap:12px;position:static}
+}
+@media(max-width:660px){
+ #lookup .tabbar nav.reader-tabs{gap:20px}
+ #lookup .selector{flex-direction:column;gap:9px;align-items:stretch}
+ #lookup .inputbox{width:100%}
+ #lookup #picked{padding:0;border:none;background:none;align-self:start;max-width:100%}
+ #lookup #picked .crumb{gap:5px;font-size:12px}
+ #lookup #picked b{font-size:12px;color:var(--muted)}
+ #lookup .hero{padding:17px 0 0}
+ #lookup .hero h2{font-size:18px}
+ #lookup .gline{display:block;position:relative}
+ #lookup .gctrl{position:absolute;right:0;top:0}
+ #lookup .gctrl button{font-size:12px}
+ #lookup .gline span{margin-top:1px} #lookup .gline strong{font-size:13px;color:var(--ink)}
+ #lookup .filters button,#lookup #topic{font-size:12px;padding:6px 7px}
+ #lookup .filters button{gap:4px}
+ #lookup #topic{min-width:115px;max-width:100%}
+ #lookup .laneheads,#lookup .lanes{gap:10px}
+ #lookup .laneheads{padding:8px 0 9px}
+ #lookup .lanehead{font-size:14px;gap:5px;padding:0 0 7px}
+ #lookup .lanehead span{font-size:12px}
+ #lookup .lanehead svg{width:18px;height:18px}
+ #lookup .openimg{aspect-ratio:.87;border-radius:8px}
+ #lookup .shot{padding-bottom:18px}
+ #lookup .shotline b{font-size:13px}
+ #lookup .refbox{padding:16px 0}
+ #lookup .brief{padding:15px}
+ #lookup .manual .am-panel-body,#lookup .manual td,#lookup .manual th{font-size:13px}
+}
+@media(max-width:444px){
+ #lookup .tabbar nav.reader-tabs{gap:0;justify-content:space-between}
+ #lookup .tabbar nav.reader-tabs button{font-size:13px}
+}
+@media(max-width:365px){
+ #lookup .reader-kicker{letter-spacing:.5px;font-size:10px}
+ #lookup .tabbar nav.reader-tabs{gap:7px}
+ #lookup .tabbar nav.reader-tabs button{font-size:12px}
+}
+@media print{
+ body[data-reader]{background:white}
+ #lookup .lookup-bar,#lookup #contactDock{display:none!important}
+ #lookup .laneheads{position:static}
+}/* 其余入口共用相同的页首。保留各自的查询、报告目录和数据层级。 */
+body[data-reader] main.body .panel{padding:24px 0;margin-top:0;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+body[data-reader] .body .fields{gap:16px}
+body[data-reader] .body .fields label{color:#576680}
+body[data-reader] .body .fields :is(select,input){border-radius:10px;color:var(--ink);border-color:var(--border);background:#f8faff}
+body[data-reader] .body .fields :is(select,input):focus{outline:2px solid var(--blue);outline-offset:0}
+body[data-reader] .body .fields #q{border:2px solid var(--blue);background:white}
+body[data-reader] .body .panel button{color:var(--blue);background:var(--blue-soft);border-radius:9px}
+body[data-reader] .body .panel #choose{background:var(--blue);color:white;padding:10px 19px}
+body[data-reader] .body .drop{background:#f8faff;border-color:#c5d1fb;border-radius:12px;padding:48px 12px}
+body[data-reader] .body .drop.active{background:var(--blue-soft);border-color:var(--blue)}
+body[data-reader] .result:not(.bad){background:var(--surface);border-radius:12px}
+body[data-reader] .result:not(.bad) strong{color:var(--ink);font-size:26px}
+body[data-reader] .body .columns{gap:28px}
+body[data-reader] main.demand aside.panel{padding-right:24px;border-right:1px solid var(--line)}
+body[data-reader] .demand #matches button{background:white;color:#435169}
+body[data-reader] .demand #matches button:is([aria-current=true],:hover){background:var(--blue-soft);color:var(--blue-dark)}
+body[data-reader] .demand .tabs{gap:20px;margin-top:10px;border-bottom:1px solid var(--line)}
+body[data-reader] .demand .tabs button{
+ background:white;color:var(--muted);font-size:14px;font-weight:600;padding:8px 0 12px;border:0;border-radius:0;border-bottom:3px solid transparent
+}
+body[data-reader] .demand .tabs button[aria-pressed=true]{color:var(--blue);border-bottom-color:currentColor}
+body[data-reader] main.demand h2{font-size:19px;font-weight:700;line-height:1.65}
+body[data-reader] .demand .guide{padding:8px 0 15px}
+@media(max-width:820px){
+ body[data-reader] main.demand aside.panel{border-right:0;padding-right:0}
+ body[data-reader] .body .fields{gap:10px}
+ body[data-reader] main.body .panel{padding:16px 0}
+ body[data-reader] .demand .tabs{gap:14px}
+ body[data-reader] .demand .tabs button{font-size:13px}
+}
+.libnav[hidden]{display:none!important}
+.libnav{height:54px;border-bottom:1px solid var(--border);background:white;position:relative;z-index:15}
+.libnav .libinner{display:flex;align-items:center;gap:15px;margin:auto;height:100%;width:min(1518px,calc(100% - 82px))}
+.libnav .libinner>a,.libnav .libinner>strong{display:flex;align-items:center;gap:9px;color:var(--blue-dark);font-size:14px;white-space:nowrap;font-weight:650;text-decoration:none}
+.libnav .libinner>span:not(#homeContact){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#63718b;border-left:1px solid var(--border);padding-left:15px}
+.libnav .libinner>a svg{width:26px;height:26px;flex:none;stroke:none;fill:initial}
+.libnav details{position:relative;flex:none}
+.libnav summary{display:block;background:var(--blue-soft);color:var(--blue-dark);cursor:pointer;border-radius:8px;padding:6px 11px;list-style:none;white-space:nowrap}
+.libnav summary::-webkit-details-marker{display:none}
+.libnav details>div{position:absolute;top:calc(100% + 10px);right:0;width:min(260px,87vw);padding:7px;background:white;border:1px solid var(--border);border-radius:13px;box-shadow:0 8px 32px #17254417;overflow:auto;max-height:65dvh}
+.libnav details a{display:block;padding:11px 13px;color:var(--ink);font-size:14px;text-decoration:none;border-radius:8px}
+.libnav details a:hover,.libnav details a:focus-visible{color:var(--blue);background:var(--blue-soft)}
+@media(max-width:800px){.libnav .libinner{width:calc(100% - 40px);gap:8px}.libnav .libinner>span:not(#homeContact){padding-left:8px;font-size:12px}.libnav summary{font-size:12px;padding:6px 8px}.libnav .libinner>a{font-size:13px}}
+@media print{.libnav{display:none}}*{box-sizing:border-box}body,h1,h2,h3,h4,h5,p,figure{margin:0}button,input{font:inherit;color:inherit}button{background:none;border:none;padding:0;cursor:pointer}button:hover{color:var(--blue)}[hidden]{display:none!important}a{color:var(--blue);text-decoration:none}button:disabled{opacity:.4;cursor:default}input{min-width:0}body[data-reader]{--accent:var(--blue);--ink-2:#32415c;--muted-2:#65758c;--line-2:#e8edf6;--shadow:none;--main-gap:30px;--rail:265px;--offset:20px;--accent-soft:#eff3ff;--quiet:#596b88;--ring:#e7edfa;--rad:10px}
+.reader-sheet{position:relative}.reader-top .reader-tabs{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px;margin-top:24px}
+#modes,#fast{display:flex;align-items:center;flex-wrap:wrap;gap:var(--tab-gap)}
+#modes button{font-size:var(--tab-size);font-weight:600;color:#728099;padding:13px 0 15px;border-bottom:3px solid transparent;white-space:nowrap}
+#modes button[aria-pressed=true],#modes button:hover{color:var(--blue);border-color:currentColor}
+#fast{gap:16px;color:var(--blue-dark);font-size:13px}
+.about{color:var(--quiet);font-size:13px;white-space:nowrap}.about span{color:var(--blue)}
+.cols{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--main-gap);margin-top:25px;align-items:start}
+#rail{position:sticky;top:16px;max-height:calc(100dvh - 32px);padding:0 19px 18px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#directory,#hits{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dbe4fa transparent;overscroll-behavior:contain}
+#finder{flex:none;display:flex;align-items:center;height:43px;background:#fff;border:1px solid #cbd6ec;border-radius:11px;padding:0 10px 0 13px;margin-bottom:20px;gap:5px}
+#finder:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}#q{appearance:none;outline:none!important;flex:1;background:none;padding:0;border:0;font-size:14px}
+#q::placeholder{color:#8291a9}#finder button{display:grid;color:var(--blue);padding:3px}
+.sideLabel,.toc-title{font-weight:700;font-size:15px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+.sideLabel small,.toc-title:after{font-weight:400;color:var(--muted);font-size:12px}.sideLabel button{color:var(--blue);font-weight:400;font-size:13px}
+.sideLink,.toc a,.result{display:flex;width:100%;padding:9px 9px;align-items:baseline;gap:9px;color:#364863;font-size:13.5px;line-height:1.55;margin:1px 0;border-radius:8px;text-align:left}
+.sideLink:hover,.toc a:hover,.result:hover{background:#f6f8fc;color:var(--blue-dark)}
+.sideLink.active,.toc a.on{color:var(--blue-dark);background:#edf2ff;font-weight:650}
+.sideLink b,.toc a .n{font:500 12px/1.65 Arial;color:#8493af;min-width:16px;font-variant-numeric:tabular-nums}.sideLink.active b,.toc a.on .n{color:var(--blue)}
+.result{display:block;border-bottom:1px solid var(--line);border-radius:0;padding:10px 6px;overflow-wrap:anywhere}.result small{display:block;color:var(--muted);font-size:12px}
+#hits p{color:var(--quiet);font-size:13px}
+#right{min-width:0;overflow-wrap:anywhere}#right>*{min-width:0}#mobile{display:none}
+.credit{font-size:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:32px;color:var(--muted)}
+.credit button{color:var(--blue-dark)}#up{position:fixed;right:19px;bottom:22px;z-index:6;background:white;border:1px solid var(--border);box-shadow:0 4px 14px #293e7114;color:var(--blue);border-radius:50%;width:40px;height:40px;font-size:19px}
+dialog::backdrop{background:#14234480}dialog{background:white;color:var(--ink);border:0;border-radius:17px;max-width:94vw;max-height:94dvh}#note{width:485px;padding:27px}#note h2{font-size:19px}#note p{color:var(--quiet);margin-top:16px}#note button{float:right;font-size:21px;line-height:1.1}
+html:has(dialog[open]),html:has(.drawer){overflow:hidden}
+::highlight(query){background:#ffec99;color:#253454}
+@media(max-width:1180px){body[data-reader]{--rail:232px;--main-gap:22px;--gutter:27px}#rail{padding-right:14px}}
+@media(max-width:980px){
+ body[data-reader]{--offset:64px;--gutter:20px}.cols{display:block;margin-top:18px}.about{display:none}.reader-top .reader-tabs{margin-top:15px}
+ #rail{display:none}.drawer #rail{display:flex;position:fixed;inset:0 auto 0 0;background:white;width:min(86vw,360px);max-height:100dvh;z-index:32;padding:20px}
+ #shade{position:fixed;inset:0;z-index:31;background:#192f5266}#finder{margin-bottom:17px}
+ #mobile{display:flex;align-items:center;gap:15px;height:48px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:7;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter)}
+ #mobile button{font-size:13px;color:var(--blue-dark);white-space:nowrap;font-weight:550}#now{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--quiet)}
+ #fast{font-size:12px;gap:10px}#modes{flex-wrap:nowrap;gap:20px}#modes button{padding:12px 0}
+}
+@media(max-width:690px){.reader-top .reader-tabs{display:block}#fast:not(:empty){padding:11px 0;border-top:1px solid var(--line);gap:17px}#modes{gap:clamp(10px,4vw,28px)}#modes button{font-size:14px}#q{font-size:16px}}
+@media(max-width:360px){#modes button{font-size:13px}#modes{gap:10px}body[data-reader]{--gutter:14px}}
+@media print{.libnav,#rail,#mobile,#up,.reader-tabs,#modes,#fast,.about,.credit button{display:none!important}.cols{display:block}body[data-reader] .reader-sheet{border:none;padding:0;overflow:visible}body[data-reader]{background:white}.reader-top{padding:0!important;margin:0!important}h2,h3{break-after:avoid}tr,figure,.card{break-inside:avoid}}
+/* ===== 设计变量 ===== */
+:root{
+  --ink:#15171b; --ink-2:#2c3037; --muted:#6d7278; --muted-2:#8b9096;
+  --line:#e5e4df; --line-2:#efeee9; --bg:#f7f6f3; --paper:#ffffff;
+  --accent:#ff5000; --accent-soft:#fff1ea;
+  --green:#0e7a5b; --green-soft:#eaf6f1;
+  --amber:#a86a00; --amber-soft:#fdf4e3;
+  --red:#bd3025; --red-soft:#fbeceb;
+  --info:#1f5fa8; --infosoft:#eef4fb;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(20,22,26,.04), 0 8px 24px -18px rgba(20,22,26,.22);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+main{min-width:0}
+section{scroll-margin-top:92px;margin-bottom:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.sec-no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;font-weight:600;flex:none;padding-top:6px}
+h2{font-size:25px;line-height:1.3}
+h2 small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.02em;margin-top:5px}
+h3{font-size:16.5px;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h3:before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px;flex:none}
+h4{font-size:14px;color:var(--ink-2);margin:18px 0 8px}
+.lead{font-size:15px;color:var(--ink-2);margin-bottom:18px}
+p+p{margin-top:12px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px;line-height:1.7}
+.mono{font-family:var(--mono);font-size:12.5px}
+
+/* ===== 首屏 ===== */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 30px 26px;box-shadow:var(--shadow);margin-bottom:56px}
+.hero-k{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:10px}
+.hero h1{font-family:"Noto Serif SC","Noto Sans SC",serif;font-size:38px;line-height:1.24;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:12px;font-size:14.5px;color:var(--muted);max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:12px;background:#f4f3ef;border:1px solid var(--line-2);border-radius:999px;padding:4px 11px;color:var(--ink-2)}
+.hero-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.fact{padding-right:16px}
+.fact b{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fact span{font-size:11.5px;color:var(--muted);line-height:1.5;display:block;margin-top:3px}
+.fact+.fact{border-left:1px solid var(--line-2);padding-left:16px}
+
+/* ===== 组件 ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.card .small{color:var(--muted)}
+.card .big{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13px;margin:8px 0 4px}
+thead th{background:#faf9f6;text-align:left;font-weight:700;font-size:12px;letter-spacing:.02em;color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td,tbody th{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.65}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fdfcfa}
+td:first-child{font-weight:500}
+.t-note{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+.callout{border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.72;margin:16px 0;border:1px solid}
+.callout b{font-weight:700}
+.note{background:var(--infosoft);border-color:#d8e5f3;color:#173d66}
+.warn{background:var(--amber-soft);border-color:#f0e0c2;color:#5f3d00}
+.risk{background:var(--red-soft);border-color:#f2d6d3;color:#6d1d16}
+.good{background:var(--green-soft);border-color:#d3e9e0;color:#0b4c39}
+.callout .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:1px 7px;border-radius:4px;margin-right:8px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.06);color:inherit;vertical-align:1px}
+
+.steps{counter-reset:s;margin:14px 0}
+.step{position:relative;padding:0 0 18px 40px;border-left:1px dashed #dcd9d2;margin-left:12px}
+.step:last-child{border-left-color:transparent;padding-bottom:0}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:-12px;top:-2px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.step b{display:block;font-size:13.5px;margin-bottom:3px}
+.step .small{color:var(--muted);display:block}
+
+.badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.b-new{background:#ffe9e0;color:#b33a00}
+.b-hot{background:#fdecea;color:#b02a20}
+.b-inner{background:#efeaf8;color:#5533a0}
+.b-hist{background:#eeeeec;color:#666}
+
+.dialectic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.dialectic>div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;border-top:3px solid}
+.dialectic .d1{border-top-color:var(--green)}
+.dialectic .d2{border-top-color:var(--red)}
+.dialectic .d3{border-top-color:#9aa0a6}
+.dialectic h5{margin:0 0 6px;font-size:12px;letter-spacing:.06em;font-weight:700}
+.dialectic p{font-size:12.5px;color:var(--muted);line-height:1.72}
+.dialectic ul{margin:0;padding-left:15px}
+.dialectic li{font-size:12.5px;color:var(--muted);line-height:1.72;margin-bottom:5px}
+
+ul.clean{padding-left:18px;margin:8px 0}
+ul.clean li{margin-bottom:7px;font-size:13.5px}
+ul.clean li b{font-weight:700}
+ol.clean{padding-left:18px;margin:8px 0}
+ol.clean li{margin-bottom:7px;font-size:13.5px}
+
+.kv{display:grid;grid-template-columns:130px 1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.kv>div{padding:9px 14px;border-bottom:1px solid var(--line-2);font-size:13px}
+.kv>div:nth-child(odd){background:#faf9f6;color:var(--muted);font-weight:500}
+.kv>div:nth-last-child(-n+2){border-bottom:0}
+
+/* ===== 工具面板 ===== */
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0;box-shadow:var(--shadow)}
+.tool-hd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.tool-hd .ico{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.tool-hd h4{margin:0;font-size:14px}
+.tool-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.tool-body{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-body.two{grid-template-columns:repeat(2,1fr)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.field input,.field select{
+  font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);outline:0;width:100%
+}
+.field input:focus,.field select:focus{border-color:#c9c6bd;box-shadow:0 0 0 3px rgba(255,80,0,.08)}
+.tool-actions{display:flex;gap:10px;align-items:center;margin-top:14px}
+.btn{font:inherit;font-size:12.5px;font-weight:500;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:.18s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:#f6f5f1;border-color:#d6d3cb;color:var(--ink)}
+.out{margin-top:16px;border-top:1px solid var(--line-2);padding-top:14px;font-size:13px;line-height:1.75;min-height:20px}
+.out .big{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.out .kv2{display:grid;grid-template-columns:110px 1fr;gap:2px 12px;margin-top:8px;font-size:12.5px}
+.out .kv2 span:nth-child(odd){color:var(--muted)}
+.out .verdict{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.v-ok{background:var(--green-soft);color:var(--green)}
+.v-warn{background:var(--amber-soft);color:var(--amber)}
+.v-stop{background:var(--red-soft);color:var(--red)}
+
+/* ===== 生命周期图 ===== */
+.figure{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:18px 0}
+.figure figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+svg{display:block;width:100%;height:auto}
+
+/* ===== 数据条 ===== */
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-row{display:grid;grid-template-columns:150px 1fr 92px;gap:12px;align-items:center;font-size:12.5px}
+.bar-track{height:9px;background:#efeee9;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a4d,var(--accent))}
+.bar-row .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+
+/* ===== 模式切换 ===== */
+.modes{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+.modes button{font:inherit;font-size:12px;font-weight:500;padding:5px 13px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.18s}
+.modes button:hover{color:var(--ink);background:#f6f5f1}
+.modes button.on{background:var(--ink);color:#fff}
+.modes button.on:hover{background:var(--ink);color:#fff}
+
+/* ===== 人群资产流转 ===== */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.flow>div{padding:14px 16px 15px;border-right:1px solid var(--line-2);position:relative}
+.flow>div:last-child{border-right:0}
+.flow .k2{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.flow b{display:block;font-size:13.5px;margin:4px 0 3px}
+.flow p{font-size:11.5px;color:var(--muted);line-height:1.65}
+.flow .bg-n{position:absolute;right:9px;top:6px;font-size:26px;font-weight:900;color:#f2f0eb;line-height:1;font-variant-numeric:tabular-nums}
+
+/* ===== 底部 ===== */
+footer{border-top:1px solid var(--line);padding:26px 0 0;margin-top:20px;font-size:12px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:18px}
+.foot-grid h5{margin:0 0 6px;font-size:11px;letter-spacing:.1em;color:var(--ink-2)}
+.foot-grid p{font-size:11.5px;line-height:1.7}
+
+.flash{animation:flash 1.6s ease-out 2}
+@keyframes flash{0%{background:#fff4ec}100%{background:transparent}}
+
+body[data-reader]{--accent:var(--blue);--accent-soft:var(--blue-soft);--muted:#6d7d97}
+#toc .toc-title:after{content:"15 章"}#toc-dmp .toc-title:after{content:"13 章"}
+.hero{border:none;padding:0;margin:0 0 31px;background:none;box-shadow:none}
+.hero-k{display:none}.hero h1{font:700 20px/1.55 var(--font-sans);letter-spacing:-.3px;color:var(--ink)}
+.hero h1 br{display:none}.hero h1 em{font-style:normal}
+.hero-sub{max-width:none;color:var(--quiet);font-size:14px;line-height:1.9;margin-top:9px}
+.hero-meta{margin:14px 0 17px;gap:11px 21px}.hero-meta .chip{font-size:12.5px;padding:0;color:var(--blue-dark);border:0;background:none;border-radius:0}
+.hero-facts{margin:15px 0 0;padding:16px 19px;border:0;border-radius:10px;background:#f5f8ff;gap:0}
+.hero-facts .fact{padding:2px 12px 2px 18px;display:flex;flex-direction:column;gap:6px;align-items:start;border-color:#dee6f9}.hero-facts .fact:first-child{padding-left:2px}
+.hero-facts .fact b{font-size:24px;color:var(--blue);font-family:inherit;font-weight:650;line-height:1.25}
+.hero-facts .fact span{font-size:12.5px;color:var(--quiet);line-height:1.65}
+main section{margin:0 0 42px;scroll-margin-top:var(--offset)}
+.sec-head{margin-bottom:16px;padding-bottom:13px;gap:11px}.sec-head .sec-no{font:600 14px/1.5 Arial;color:var(--blue)}
+h2{font:700 19px/1.5 var(--font-sans);letter-spacing:0}h2 small{font-size:13px;margin-top:3px;letter-spacing:0}
+h3{font-size:16px;margin:24px 0 11px}h3:before{background:var(--blue)}
+main p,main li,.lead{font-size:14px;line-height:1.88;color:#344361}
+main .card{padding:15px 17px;border-color:#e1e8f5}.card h4,.tool-hd h4{font-size:15px}
+.card .small,.small,.dialectic li,.dialectic p,.flow p{font-size:13.5px;line-height:1.8;color:var(--quiet)}
+.step:before,.tool-hd .ico,.btn:not(.ghost){background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.ghost{color:var(--blue-dark);border-color:#c7d4fc;background:white}
+.tool{border-color:#d8e2fc;background:#f9fbff;border-radius:12px;scroll-margin-top:var(--offset)}
+.tool .field input,.tool .field select{min-width:0;max-width:100%;border-color:var(--border);border-radius:8px;font-family:inherit}
+.field{min-width:0}.tool-actions{flex-wrap:wrap}.tool .out{border-top-color:#e3eaff}.out .verdict{font-size:13px}
+.callout.note{background:#f2f6ff;border-color:#4466f0;color:#355893}
+.tableClip,.figure{overflow-x:auto;max-width:100%;scrollbar-color:#d8e0f7 transparent;scrollbar-width:thin;margin:10px 0 6px}
+.tableClip table{min-width:615px;margin:0}thead th{background:#f2f6ff;color:#334d78;font-size:13px}tbody td{font-size:13.5px}tbody tr:hover td{background:#f8faff}
+.step{border-color:#cfdbfd}.flow .bg-n{color:#e1e9ff}.bar-fill{background:#5875ff}
+.figure svg{min-width:720px;font-family:var(--font-sans)}.figure svg text{font-family:var(--font-sans)}
+.figure svg [fill="#ff5000"]{fill:var(--blue)}.figure svg [stroke="#ff5000"]{stroke:var(--blue)}
+.figure svg [fill="#fff1ea"]{fill:var(--blue-soft)}
+footer .foot-grid p{font-size:13px}footer .foot-grid h5{font-size:14px;letter-spacing:0}
+main .tool:target{outline:2px solid #bac7ff;outline-offset:3px}
+@media(max-width:1100px){.hero-facts{grid-template-columns:repeat(2,1fr);gap:16px}.hero-facts .fact:nth-child(odd){border:0;padding-left:2px}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.grid3,.grid2,.dialectic,.foot-grid{grid-template-columns:1fr}.hero h1{font-size:18px}.hero h1 br{display:block}.hero-facts{padding:14px 12px}.hero-facts .fact{padding:1px 0 1px 12px}.hero-facts .fact b{font-size:19px}.hero-facts .fact span{font-size:12px}.tool-body,.tool-body.two{grid-template-columns:1fr}.tool{padding:15px}.figure{padding:10px}.bar-row{grid-template-columns:80px 1fr 48px}.hero-meta{gap:7px 14px}.tableClip table{min-width:530px}.out .kv2{grid-template-columns:92px 1fr}}
+@media print{.tableClip,.figure{overflow:visible}.tableClip table,.figure svg{min-width:0}}</style></head>
+<body data-reader="damo"><div class="libnav" id="libnav" hidden><div class="libinner"><a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#4663ff"/><path d="M23 20v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4" fill="none" stroke="#eff6ff" stroke-width="4"/><rect x="10" y="20" width="44" height="32" rx="6" fill="#fff"/><path d="M10 32h44" stroke="#4663ff" stroke-width="3"/><rect x="28" y="29" width="8" height="10" rx="2" fill="#4663ff"/></svg>
+全部资料</a><span>达摩盘人群运营手册</span><details><summary>更多资料 ﹀</summary><div><a href="%E6%B7%98%E5%AE%9D%E6%90%9C%E6%8E%A8%E7%B2%BE%E9%80%89%E5%9B%BE%E9%80%9F%E6%9F%A5.html?library=1">淘宝搜推精选图速查</a><a href="%E7%8C%9C%E4%BD%A0%E5%96%9C%E6%AC%A2%E8%A1%8C%E4%B8%9A%E7%B4%A0%E6%9D%90%E4%B8%89%E6%A1%A3%E5%AF%B9%E7%85%A7.html?library=1">猜你喜欢 · 行业素材对照</a><a href="%E7%94%B5%E5%95%86%E8%BF%90%E8%90%A5%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C.html?library=1">电商运营实战手册</a><a href="%E8%B1%86%E5%8C%85%E8%BF%90%E8%90%A5%E4%B9%B0%E5%AE%B6%E9%97%AE%E8%AF%A2.html?library=1">豆包运营 · 买家问询</a><a href="%E4%B8%87%E7%9B%B8%E5%8F%B0%20AI%20%E6%97%A0%E7%95%8C%E6%8A%95%E6%94%BE%E6%89%8B%E5%86%8C.html?library=1">万相台 AI 无界投放手册</a><a href="%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8%E5%86%B3%E7%AD%96%C2%B7%E5%B8%82%E5%9C%BA%E5%88%86%E6%9E%90%E5%88%B0%E8%90%BD%E5%9C%B0%E6%89%A7%E8%A1%8C%E7%9A%84%E9%97%AD%E7%8E%AF%E7%AD%96%E7%95%A5.html?library=1">数据驱动决策：市场分析到落地执行的闭环策略</a><a href="%E6%90%9C%E6%8E%A8%E5%9B%BE%E7%89%87%E8%A7%84%E6%A0%BC%E6%A3%80%E6%9F%A5.html?library=1">搜推图片规格检查</a><a href="%E4%B8%BB%E5%9B%BE%E8%90%A5%E9%94%80%E5%AD%97%E5%8F%B7%E6%8D%A2%E7%AE%97.html?library=1">主图营销字号换算</a></div></details></div></div><script>
+(()=>{
+ const params=new URLSearchParams(location.search)
+ window.inCollection=params.get('library')==='1'
+ const bar=document.querySelector('#libnav')
+ if(!window.inCollection){bar.remove();return}
+ document.documentElement.dataset.viaToolbox='1'
+ bar.hidden=false
+ const menu=bar.querySelector('details')
+ document.addEventListener('pointerdown',event=>{if(!menu.contains(event.target))menu.open=false})
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+})()
+</script>
+<div class="reader-sheet">
+<div class="reader-top"><div class="reader-heading"><div>
+<div class="reader-kicker" id="kicker">ALIMAMA · DMP / CROWD ASSETS</div><h1 id="bookName">达摩盘 · 人群资产教程</h1><p id="bookSub">标签 / 圈人 / 资产 / 推送投放　·　快照 2026.12</p></div>
+<button class="about" id="about" aria-haspopup="dialog">外部资料　·　排版说明 <span>ⓘ</span></button></div>
+<div class="reader-tabs"><div id="modes"><button data-mode="wxt">万相台 · 投放</button><button data-mode="dmp">达摩盘 · 人群</button></div><div id="fast"></div></div></div>
+<div id="mobile"><button id="jumpMenu">☰　目录</button><span id="now"></span><button id="mobileFind">搜索</button></div>
+<div class="cols"><div id="shade" hidden></div>
+<aside id="rail"><form id="finder" role="search"><input id="q" type="search" aria-label="查找内容" placeholder="搜索两本手册"><button type="submit" aria-label="查找"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
+<div id="directory"><nav class="toc" id="toc">
+  <div class="toc-title">目录</div>
+  <a href="#s0"><span class="n">00</span><span>怎么用这份教程</span></a>
+  <a href="#s1"><span class="n">01</span><span>平台全景与命名映射</span></a>
+  <a href="#s2"><span class="n">02</span><span>五条底层铁律</span></a>
+  <a href="#s3"><span class="n">03</span><span>货品全站推广 · 机制与选品</span></a>
+  <a href="#s4"><span class="n">04</span><span>出价能力全解</span></a>
+  <a href="#s5"><span class="n">05</span><span>全店模式 · 投放阶段 · 保障</span></a>
+  <a href="#s6"><span class="n">06</span><span>关键词推广（原直通车）</span></a>
+  <a href="#s7"><span class="n">07</span><span>人群推广（原引力魔方）</span></a>
+  <a href="#s8"><span class="n">08</span><span>店铺直达与内容营销</span></a>
+  <a href="#s9"><span class="n">09</span><span>活动 / 线索 / 小店成交宝</span></a>
+  <a href="#s10"><span class="n">10</span><span>报表、归因与洞察</span></a>
+  <a href="#s11"><span class="n">11</span><span>AI 小万与营销托管</span></a>
+  <a href="#s12"><span class="n">12</span><span>投放节奏与预算模板</span></a>
+  <a href="#s13"><span class="n">13</span><span>两面看：优势与代价</span></a>
+  <a href="#s14"><span class="n">14</span><span>上线前核对清单</span></a>
+</nav><nav class="toc" id="toc-dmp" hidden>
+  <div class="toc-title">达摩盘目录</div>
+  <a href="#d0"><span class="n">00</span><span>怎么用这份人群教程</span></a>
+  <a href="#d1"><span class="n">01</span><span>达摩盘是什么、不是什么</span></a>
+  <a href="#d2"><span class="n">02</span><span>标签体系全景</span></a>
+  <a href="#d3"><span class="n">03</span><span>圈人七步与集合运算</span></a>
+  <a href="#d4"><span class="n">04</span><span>规模、时间窗与人群衰减</span></a>
+  <a href="#d5"><span class="n">05</span><span>人群资产 AIPL / FAST / GROW</span></a>
+  <a href="#d6"><span class="n">06</span><span>六类人群角色与分层打法</span></a>
+  <a href="#d7"><span class="n">07</span><span>与万相台的三种接法</span></a>
+  <a href="#d8"><span class="n">08</span><span>人群包管理规范</span></a>
+  <a href="#d9"><span class="n">09</span><span>洞察工具与 TGI 读法</span></a>
+  <a href="#d10"><span class="n">10</span><span>六个坑与保健品合规</span></a>
+  <a href="#d11"><span class="n">11</span><span>30 天上手路径</span></a>
+  <a href="#d12"><span class="n">12</span><span>两面看：收益与代价</span></a>
+</nav></div><div id="hits" hidden></div></aside>
+<div id="right"><main id="view-wxt">
+
+<!-- ===== 首屏 ===== -->
+<div class="hero">
+  <div class="hero-k">ALIMAMA · WANXIANGTAI AI UNBOUNDED</div>
+  <h1>把「万相台 AI 无界」<br>从<em>八个场景</em>讲到<em>一张可执行的表</em></h1>
+  <p class="hero-sub">这份教程按“先机制、再场景、后节奏”的顺序组织：先把平台的流量逻辑、互斥逻辑、归因逻辑讲透，再逐个场景给出配置路径与出价参数，最后落到日常 / 蓄水 / 爆发 / 复盘的预算分配模板。全文以阿里妈妈官方产品手册为底稿整理，并标注了功能的新旧状态。</p>
+  <div class="hero-meta">
+    <span class="chip">货品全站推广 · 核心</span>
+    <span class="chip">关键词 / 人群 · 基础盘</span>
+    <span class="chip">内容 / 直播 · 增量场</span>
+    <span class="chip">3 个可交互工具</span>
+    <span class="chip">口径对照与避坑</span>
+  </div>
+  <div class="hero-facts">
+    <div class="fact"><b>8</b><span>一级投放场景<br>（含内测中的小店成交宝）</span></div>
+    <div class="fact"><b>11</b><span>基础报表维度<br>＋场景结案</span></div>
+    <div class="fact"><b>3</b><span>计划投放阶段<br>数据积累 / 稳定 / 调整</span></div>
+    <div class="fact"><b>3</b><span>归因统计方式<br>末次点击 / 转化时间 / MTA</span></div>
+  </div>
+</div>
+
+<!-- ===== 00 ===== -->
+<section id="s0">
+  <div class="sec-head">
+    <span class="sec-no">00</span>
+    <h2>怎么用这份教程<small>按你的角色选一条路径，不要从头读到尾</small></h2>
+  </div>
+
+  <p class="lead">平台的功能名字换了一轮又一轮，但真正决定效果的东西只有四件：<b>选对货、给对价、算对账、控住节奏</b>。教程的每一节都围绕这四件事，不围绕菜单结构。</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>如果你是新手 / 刚接手店铺</h4>
+      <p class="small">读 01 → 02 → 03 → 05 → 12。先理解“付免一体”和“互斥”，再用全店模式跑起来，别急着开五个场景。第 14 节清单打印出来贴显示器。</p>
+    </div>
+    <div class="card">
+      <h4>如果你是日常投手</h4>
+      <p class="small">读 02 → 04 → 05 → 06 → 07 → 10。重点在出价方式与优化目标的组合、三阶段判定、报表口径；第 04、05 两节有可交互工具，直接输数判断。</p>
+    </div>
+    <div class="card">
+      <h4>如果你是主管 / 操盘</h4>
+      <p class="small">读 01 → 12 → 13。你需要的是场景预算怎么切、什么阶段该停手、哪些“平台话术”要打折听。第 13 节把每个能力的代价单独列了一遍。</p>
+    </div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">阅读约定</span>
+    文中带 <span class="badge b-new">新</span> 的是 2026 年内的能力更新；带 <span class="badge b-inner">内测</span> 的是灰度或邀约制，落地前必须到后台核对是否已对你开放；带 <span class="badge b-hist">历史</span> 的仅作沿革参考。凡涉及<b>具体数值门槛</b>（最低预算、计划数上限、准入分），平台会调整，一律以后台实时页面为准。
+  </div>
+
+  <h3>这份教程的三个不写</h3>
+  <ul class="clean">
+    <li><b>不写“一键爆单”</b>。任何场景的效果都受店铺基础、类目竞争、价格带、季节影响，官方披露的增幅数字都是特定测试样本的结果，不是承诺。</li>
+    <li><b>不写“照抄设置”</b>。同一个 ROI 在 A 店是保本、在 B 店是亏钱，真正的参数必须用你的毛利结构反算（第 04 节有计算器）。</li>
+    <li><b>不写“所有功能都能用”</b>。大量能力是邀约制、内测、限类目，教程里逐条标注了状态与核对方式。</li>
+  </ul>
+</section>
+
+<!-- ===== 01 ===== -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <h2>平台全景与命名映射<small>先认清新旧名字，再谈投放</small></h2>
+  </div>
+
+  <p class="lead">万相台 AI 无界不是“又一个新工具”，而是把原来各自独立的直通车、引力魔方、万相台合并成一个账户、一套预算、一套报表的投放中台。合并带来的最大变化不是界面，而是<b>同一笔预算可以在搜索与推荐之间自由流动</b>。</p>
+
+  <h3>1.1 新旧产品对照</h3>
+  <table>
+    <thead><tr><th>现在的名字</th><th>原来的名字</th><th>本质是什么</th><th>主战场</th></tr></thead>
+    <tbody>
+      <tr><td>关键词推广</td><td>直通车</td><td>搜索关键词竞价，无点击不扣费</td><td>搜索结果页</td></tr>
+      <tr><td>人群推广</td><td>引力魔方</td><td>按人群包在信息流里做拉新与收割</td><td>首猜 / 购中购后信息流</td></tr>
+      <tr><td>货品全站推广</td><td>万相台（全店模式是其子模式）</td><td>付免一体的单品 / 全店智能放量，全域出价</td><td>搜索＋推荐全域</td></tr>
+      <tr><td>店铺直达</td><td>品销宝 · 明星店铺</td><td>搜索页 0 坑置顶的店铺品牌入口，CPM 竞价</td><td>搜索结果页置顶</td></tr>
+      <tr><td>内容营销</td><td>超级短视频 / 超级直播</td><td>短视频与直播的内容域投放</td><td>短视频全屏页 / 直播频道</td></tr>
+      <tr><td>活动运营</td><td>活动加速</td><td>大促周期内的活动商品加速</td><td>活动期全域</td></tr>
+      <tr><td>线索推广</td><td>获客易</td><td>留资获客（家装 / 文教 / 企服 / 汽车等）</td><td>搜索＋信息流＋互动场</td></tr>
+      <tr><td>小店成交宝</td><td>—</td><td>先成交后扣费的商品托管，按成交佣金结算</td><td>多营销场域</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">迁移是分批邀请制：未收到迁移通知的店铺，仍可在旧平台继续投放；一旦迁移成功，<b>不可回退</b>。这是少数没有灰度余地的动作，迁移前务必把账户余额、发票、历史报表下载完。</p>
+
+  <h3>1.2 合并真正统一的四件事</h3>
+  <div class="grid2">
+    <div class="card"><h4>账户与权限统一</h4><p class="small">一个主账号管所有场景，子账号按场景授权。子账号能看到的数据是主账号的子集——这是“为什么我的报表少了数据”的第一大原因。</p></div>
+    <div class="card"><h4>预算统一</h4><p class="small">充值一次全站通用，不必再给三个平台分别留余额。好处是资金效率；代价是预算被某个场景“吃穿”时，其他场景一起断粮。</p></div>
+    <div class="card"><h4>搜索 / 推荐壁垒打通</h4><p class="small">全站推广可以同时在搜索与推荐里找高转化人群，这是它能“付免联动”的前提，也是它必须互斥的原因。</p></div>
+    <div class="card"><h4>货品 / 人群视角统一</h4><p class="small">平台用同一套货品生命周期（新品 / 潜力品 / 机会爆品）和同一套人群资产（DEEPLINK）给建议，跨场景不再各说各话。</p></div>
+  </div>
+
+  <h3>1.3 流量地图：钱到底买到了什么</h3>
+  <div class="figure">
+    <svg viewBox="0 0 980 250" role="img" aria-label="万相台无界流量地图">
+      <g font-family="Noto Sans SC" font-size="12" fill="#6d7278">
+        <rect x="0" y="16" width="980" height="60" rx="8" fill="#faf9f6" stroke="#e5e4df"/>
+        <text x="18" y="41" font-size="12.5" fill="#15171b" font-weight="700">搜索场域</text>
+        <text x="18" y="60">消费者主动表达需求，意图最明确</text>
+
+        <rect x="0" y="90" width="980" height="60" rx="8" fill="#faf9f6" stroke="#e5e4df"/>
+        <text x="18" y="115" font-size="12.5" fill="#15171b" font-weight="700">推荐信息流</text>
+        <text x="18" y="134">首猜 / 购中 / 购后，被动触达，负责拉新与种草</text>
+
+        <rect x="0" y="164" width="980" height="60" rx="8" fill="#faf9f6" stroke="#e5e4df"/>
+        <text x="18" y="189" font-size="12.5" fill="#15171b" font-weight="700">内容与直播</text>
+        <text x="18" y="208">短视频全屏页、直播间、点淘，负责内容种草与即时转化</text>
+      </g>
+      <g font-family="Noto Sans SC" font-size="11" text-anchor="middle">
+        <rect x="624" y="24" width="150" height="26" rx="5" fill="#fff1ea" stroke="#ffd0bb"/><text x="699" y="41" fill="#b33a00">关键词推广 / 店铺直达</text>
+        <rect x="790" y="24" width="170" height="26" rx="5" fill="#eef4fb" stroke="#d8e5f3"/><text x="875" y="41" fill="#173d66">搜索卡位 / 流量金卡</text>
+        <rect x="624" y="98" width="150" height="26" rx="5" fill="#fff1ea" stroke="#ffd0bb"/><text x="699" y="115" fill="#b33a00">人群推广 / 全站推</text>
+        <rect x="790" y="98" width="170" height="26" rx="5" fill="#eef4fb" stroke="#d8e5f3"/><text x="875" y="115" fill="#173d66">货品全站推广 · 全店</text>
+        <rect x="624" y="172" width="150" height="26" rx="5" fill="#fff1ea" stroke="#ffd0bb"/><text x="699" y="189" fill="#b33a00">超级短视频 / 超级直播</text>
+        <rect x="790" y="172" width="170" height="26" rx="5" fill="#eef4fb" stroke="#d8e5f3"/><text x="875" y="189" fill="#173d66">短直联动 / 内容拉新</text>
+      </g>
+    </svg>
+    <figcaption>三层流量不是替代关系：搜索抢“已经想买的人”，信息流找“可能想买的人”，内容场造“本来没想买的人”。全站推广的价值就在于它能在三层之间自动选，代价是你放弃了手动分配。</figcaption>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">常见误解</span>
+    “全站推广能投全域，所以只投它就够了”——不对。全站推广的强项是<b>有明确成交承接能力的商品</b>（有销量、有评价、价格有竞争力）。纯新品、需要内容种草的品、需要拉新的品牌，仍然要靠关键词、人群、内容场景做前置铺垫，全站推接的是“收口”。
+  </div>
+</section>
+
+<!-- ===== 02 ===== -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <h2>五条底层铁律<small>不懂这五条，后面所有参数都会设错</small></h2>
+  </div>
+
+  <p class="lead">这一节是全篇的地基。平台的很多“奇怪现象”——数据对不上、计划自动停了、明明没超预算却掉量——都能在这五条里找到解释。</p>
+
+  <h3>铁律一：付免一体，所以数据不可拆分</h3>
+  <p>货品全站推广买的不是某个广告位，而是“让系统在淘系全局替你找成交”。付费流量与免费流量在这里是联动的：广告带来的成交会推高商品权重，权重又带来更多自然流量。因此平台<b>不提供“广告成交 / 自然成交”的拆分</b>，只交付商品整体的 GMV 与整体投产比。</p>
+  <p class="small muted">这一条直接决定你的考核口径：投全站推的商品，不能用“广告 ROI”考核，要用“商品整体 GMV 与整体 ROI 是否提升”考核。用错口径，会把赚钱的计划关掉。</p>
+
+  <h3>铁律二：同一商品，只能有一条全站推计划</h3>
+  <p>同一宝贝在全站推范围内（商品推广 / 全店智能 / 全店分组）只能有一条计划在投；且全站推与关键词、人群计划在同一商品上互斥。这是第 05 节互斥自查器要解决的问题。</p>
+
+  <h3>铁律三：归因是末次触点，成交不重复计算</h3>
+  <p>无界各场景统一采用<b>末次触点归因</b>：一笔成交归给消费者最后一个点击的广告。所以“关键词 +50 单、人群 +30 单”相加不会超过店铺总成交，重复计算发生在你手动把两个报表加总的时候，不发生在平台。</p>
+  <p class="small muted">报表里另提供三种统计方式：末次点击归因、按转化时间归因、MTA 归因（多触点分配）。三种口径的同一计划 ROI 会不同，<b>比较时务必先对齐口径</b>，第 10 节有对照表。</p>
+
+  <h3>铁律四：冷启动有成本，频繁改动等于反复重启</h3>
+  <p>控投产比计划进入稳定投放期需要硬门槛（近 7 天净成交 ≥ 20 笔、消耗 ≥ 200 元，且期间无重大改动）。你每改一次出价方式、开一次一键起量、把 ROI 调高到推荐值之上，计划都会被打回“效果调整期”，模型重新学习。</p>
+  <div class="callout risk">
+    <span class="tag">代价</span>
+    一个每天被调三次的计划，等于每天新建三次。很多“投不出去量”的真正原因不是出价低，而是<b>计划从来没活过学习期</b>。
+  </div>
+
+  <h3>铁律五：预算统一，场景之间会互相“抢饭吃”</h3>
+  <p>账户预算打通后，某个场景突然放量会挤占同账户其他场景的可用预算与流量竞争位。日常要多看“场景消耗结构”而不是只看单计划 ROI：一个 ROI 3.5 的关键词计划，可能正在挤压 ROI 5 的全站推计划。</p>
+
+  <h3>决策链：从货品到出价的一条线</h3>
+  <div class="figure">
+    <svg viewBox="0 0 980 150" role="img" aria-label="投放决策链">
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9aa0a6"/></marker></defs>
+      <g font-family="Noto Sans SC" font-size="11.5">
+        <g>
+          <rect x="2" y="34" width="160" height="66" rx="8" fill="#fff" stroke="#e5e4df"/>
+          <text x="18" y="58" fill="#15171b" font-weight="700" font-size="12.5">① 判断货品阶段</text>
+          <text x="18" y="77" fill="#6d7278">新品 / 潜力品 / 机会爆品</text>
+          <text x="18" y="93" fill="#6d7278">近 30 天叶子类目 GMV 排名</text>
+        </g>
+        <line x1="166" y1="67" x2="196" y2="67" stroke="#9aa0a6" marker-end="url(#ar)"/>
+        <g>
+          <rect x="200" y="34" width="160" height="66" rx="8" fill="#fff" stroke="#e5e4df"/>
+          <text x="216" y="58" fill="#15171b" font-weight="700" font-size="12.5">② 选场景</text>
+          <text x="216" y="77" fill="#6d7278">单品打爆 → 全站推</text>
+          <text x="216" y="93" fill="#6d7278">全店无人手 → 全店模式</text>
+        </g>
+        <line x1="364" y1="67" x2="394" y2="67" stroke="#9aa0a6" marker-end="url(#ar)"/>
+        <g>
+          <rect x="398" y="34" width="160" height="66" rx="8" fill="#fff" stroke="#e5e4df"/>
+          <text x="414" y="58" fill="#15171b" font-weight="700" font-size="12.5">③ 选出价方式</text>
+          <text x="414" y="77" fill="#6d7278">要量 → 最大化拿量</text>
+          <text x="414" y="93" fill="#6d7278">要 ROI → 控投产比</text>
+        </g>
+        <line x1="562" y1="67" x2="592" y2="67" stroke="#9aa0a6" marker-end="url(#ar)"/>
+        <g>
+          <rect x="596" y="34" width="160" height="66" rx="8" fill="#fff" stroke="#e5e4df"/>
+          <text x="612" y="58" fill="#15171b" font-weight="700" font-size="12.5">④ 定优化目标</text>
+          <text x="612" y="77" fill="#6d7278">加购 / 直接成交</text>
+          <text x="612" y="93" fill="#6d7278">净成交（看退款率）</text>
+        </g>
+        <line x1="760" y1="67" x2="790" y2="67" stroke="#9aa0a6" marker-end="url(#ar)"/>
+        <g>
+          <rect x="794" y="34" width="184" height="66" rx="8" fill="#fff1ea" stroke="#ffd0bb"/>
+          <text x="810" y="58" fill="#b33a00" font-weight="700" font-size="12.5">⑤ 校准与复盘</text>
+          <text x="810" y="77" fill="#8a4a2a">三阶段 / 成本保障 / 归因口径</text>
+          <text x="810" y="93" fill="#8a4a2a">7 天以上再看结论</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>这五步的顺序不能反。绝大多数“投不好”的问题，出在第①步——把平销品当爆品打，或者把新品当成熟品控 ROI。</figcaption>
+  </div>
+</section>
+
+<!-- ===== 03 ===== -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-no">03</span>
+    <h2>货品全站推广 · 机制与选品<small>核心场景：一个商品，一条计划，全域出价</small></h2>
+  </div>
+
+  <p class="lead">货品全站推广是无界里“最像黑盒、但最值钱”的场景。它的产品逻辑是：你把商品和预算交给系统，系统在搜索、推荐、内容、互动等全域流量里自己找成交，同时把成交反馈给自然流量，形成付免联动。你唯一能控的是<b>出价方式、优化目标、预算、商品</b>。</p>
+
+  <h3>3.1 商品模式的两种形态</h3>
+  <table>
+    <thead><tr><th>形态</th><th>投什么</th><th>颗粒度</th><th>适合谁</th><th>主要代价</th></tr></thead>
+    <tbody>
+      <tr><td>商品推广（单品）</td><td>一个计划一个宝贝，可一键上车系统优选的 5 个宝贝</td><td>单品级 ROI / 预算</td><td>有明确主推品、要打爆单品</td><td>计划数占用，多品要建多计划</td></tr>
+      <tr><td>全店模式</td><td>全店商品（可剔除引流品、非主推品）</td><td>全店 ROI / 全店预算</td><td>推广人力有限、要全店规模增长</td><td>单品类目控制弱，黑盒程度更高</td></tr>
+      <tr><td>全店分组</td><td>在全店模式下拆多个计划组，各设 ROI 与预算</td><td>计划组级</td><td>品类差异大、价格带分层明显</td><td>设置复杂度上升，组间仍互相竞争</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 先认清你的货：三类货品与六个生命周期</h3>
+  <p>平台按“近 30 天 GMV 在叶子类目的排名”切分阶段，这是所有出价建议的来源。<b>不知道自己在哪个阶段，就没法选对出价方式。</b></p>
+  <table>
+    <thead><tr><th>货品类型</th><th>官方定义</th><th>平台给的能力</th></tr></thead>
+    <tbody>
+      <tr><td>优质新品</td><td>行业新品定义内、上架 60 天以内，以及算法优选的全部新品</td><td>专属流量机制，对比普通商品破百单更快</td></tr>
+      <tr><td>潜力品</td><td>近 30 天 GMV 排名在叶子类目 5%～55% 的非新品</td><td>流量助推撬动成交增量，投后 GMV 增幅更高</td></tr>
+      <tr><td>机会爆品</td><td>近 30 天 GMV 排名在叶子类目前 5% 的非新品</td><td>付免联动撬动全域流量，投后 PV 增长显著</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 292" role="img" aria-label="货品六个生命周期阶段与官方推荐出价">
+      <g stroke="#efeee9" stroke-width="1">
+        <line x1="60" y1="206" x2="920" y2="206"/>
+        <line x1="200" y1="34" x2="200" y2="206" stroke-dasharray="3 4"/>
+        <line x1="340" y1="34" x2="340" y2="206" stroke-dasharray="3 4"/>
+        <line x1="480" y1="34" x2="480" y2="206" stroke-dasharray="3 4"/>
+        <line x1="620" y1="34" x2="620" y2="206" stroke-dasharray="3 4"/>
+        <line x1="760" y1="34" x2="760" y2="206" stroke-dasharray="3 4"/>
+      </g>
+      <path d="M60,198 130,192 200,174 270,148 340,120 410,94 480,72 550,58 620,50 670,44 720,48 760,56 850,70 920,82"
+            fill="none" stroke="#ff5000" stroke-width="2.4"/>
+      <g font-family="Noto Sans SC" font-size="10.5" fill="#8b9096">
+        <text x="60" y="24">成交潜力（示意）</text>
+        <text x="918" y="196" text-anchor="end">时间 / 货品成熟度</text>
+      </g>
+      <g font-family="Noto Sans SC" font-size="10.5" fill="#2c3037" text-anchor="middle" font-weight="500">
+        <text x="130" y="222">新品冷启期</text>
+        <text x="270" y="222">新品成长期</text>
+        <text x="410" y="222">新品爆发期</text>
+        <text x="550" y="222">成长期</text>
+        <text x="690" y="222">爆发期</text>
+        <text x="840" y="222">平销期</text>
+      </g>
+      <g font-family="Noto Sans SC" font-size="10" text-anchor="middle">
+        <rect x="67" y="232" width="126" height="24" rx="5" fill="#fff1ea" stroke="#ffd0bb"/>
+        <text x="130" y="248" fill="#b33a00">最大化拿量 ＋ 加购</text>
+        <rect x="207" y="232" width="126" height="24" rx="5" fill="#fff1ea" stroke="#ffd0bb"/>
+        <text x="270" y="248" fill="#b33a00">最大化拿量 ＋ 加购</text>
+        <rect x="347" y="232" width="126" height="24" rx="5" fill="#eef4fb" stroke="#d8e5f3"/>
+        <text x="410" y="248" fill="#173d66">控投产比 ＋ 加购</text>
+        <rect x="487" y="232" width="126" height="24" rx="5" fill="#eef4fb" stroke="#d8e5f3"/>
+        <text x="550" y="248" fill="#173d66">控投产比 ＋ 直接成交</text>
+        <rect x="627" y="232" width="126" height="24" rx="5" fill="#eef4fb" stroke="#d8e5f3"/>
+        <text x="690" y="248" fill="#173d66">控投产比 ＋ 加购</text>
+        <rect x="777" y="232" width="126" height="24" rx="5" fill="#f4f3ef" stroke="#e5e4df"/>
+        <text x="840" y="248" fill="#2c3037">控投产比</text>
+      </g>
+      <g font-family="Noto Sans SC" font-size="9.5" fill="#a8adb3" text-anchor="middle">
+        <text x="130" y="273">新品 · 未起量</text>
+        <text x="270" y="273">新品 · 增长中</text>
+        <text x="410" y="273">新品 · 近爆发</text>
+        <text x="550" y="273">非新品</text>
+        <text x="690" y="273">非新品</text>
+        <text x="840" y="273">—</text>
+      </g>
+    </svg>
+    <figcaption>曲线只表示“成交潜力随阶段变化的趋势”，只有一个颜色的线，不要当成实际数据。真正要读的是下方六个标签：<b>底色橙＝要量（先不考虑成本）</b>、<b>底色蓝＝要效率（先控成本）</b>、<b>底色灰＝守利润</b>。新品阶段就用控投产比，通常是“还没长起来就先把天花板压死”。</figcaption>
+  </div>
+
+  <h3>3.3 官方出价建议表（照这张表抄不会错方向）</h3>
+  <table>
+    <thead><tr><th>生命周期</th><th>是否新品</th><th>推荐出价</th><th>优化目标</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td>新品冷启期</td><td>是</td><td><b>最大化拿量</b></td><td>加购</td><td>要的是成长跃迁，不是当期 ROI</td></tr>
+      <tr><td>新品成长期</td><td>是</td><td><b>最大化拿量</b></td><td>加购</td><td>继续堆行为数据，喂给模型</td></tr>
+      <tr><td>新品爆发期</td><td>是</td><td><b>控投产比</b></td><td>加购</td><td>开始收效率，同时保留成交爆发</td></tr>
+      <tr><td>成长期</td><td>否</td><td><b>控投产比</b></td><td>直接成交</td><td>尖货打爆，单品 GMV 拉升</td></tr>
+      <tr><td>爆发期</td><td>否</td><td><b>控投产比</b></td><td>加购</td><td>稳排名、撬全域流量，不只盯直接成交</td></tr>
+      <tr><td>平销期</td><td>—</td><td><b>控投产比</b></td><td>—</td><td>稳利润、延长生命周期</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">注意这是两套口径，不要混着套：<b>六个生命周期</b>（新品冷启 / 新品成长 / 新品爆发 / 成长期 / 爆发期 / 平销期）用于有效期内的出价建议；<b>三类货品</b>（优质新品 / 潜力品 / 机会爆品）按近 30 天叶子类目 GMV 排名划分，用于平台给流量能力的判断。排名百分比只是货品分类依据，不能直接换算成生命周期。控投产比计划应<b>尽可能采纳平台推荐 ROI</b>——推荐值不是“平台想让你多花钱”，而是基于该商品历史转化率的可达区间；你设得远高于推荐值，计划会直接跑不动。</p>
+
+  <h3>3.4 选品的三个硬标准</h3>
+  <div class="grid3">
+    <div class="card"><h4>有承接能力</h4><p class="small">有基础销量与评价、详情页完整、价格在同价格带不劣势。全站推是“放大器”，放大的是已有的转化率，不是凭空造转化。</p></div>
+    <div class="card"><h4>有毛利空间</h4><p class="small">用第 04 节计算器先算保本 ROI。毛利撑不起的目标 ROI，设了也是自我欺骗——最后要么掉量、要么亏钱。</p></div>
+    <div class="card"><h4>有库存弹性</h4><p class="small">全站推可能把日销从 20 单拉到 200 单。库存、客服、发货能力跟不上，增长会变成退款和差评，反过来压低权重。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">边界</span>
+    全站推不适合：纯新品零销量（先解决破零）、引流款 / 凑单品（转化率低，会把整体投产比拉下来）、强季节品且已过季（系统会持续给过季品喂流量）、毛利极薄的白牌（付费成本吃掉全部利润）。
+  </div>
+</section>
+
+<!-- ===== 04 ===== -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-no">04</span>
+    <h2>出价能力全解<small>三种基础出价 ＋ 三个叠加项，附保本 ROI 反算</small></h2>
+  </div>
+
+  <p class="lead">全站推的出价体系可以拆成“<b>三种基础出价方式</b>”（控投产比、最大化拿量、控全站费比）＋“<b>三个叠加项</b>”（多目标出价、一键起量、净成交目标），另有 AI 效果智达与周 ROI 优化两个辅助能力——它们不改变你控的目标，只提高达标概率。理解成本控制权在谁手上，比记住入口在哪更重要。</p>
+
+  <h3>4.1 三种基础出价方式</h3>
+  <table>
+    <thead><tr><th>出价方式</th><th>你控什么</th><th>系统控什么</th><th>官方披露的效果</th><th>主要风险</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>控投产比</b><small class="muted">（控成本）</small></td>
+        <td>目标 ROI + 预算</td>
+        <td>在 ROI 达标前提下尽可能拿量</td>
+        <td>ROI 归因由 7 天延长至 15 天；直接成交升级为全店成交</td>
+        <td>ROI 设太高直接掉量；学习期波动大</td>
+      </tr>
+      <tr>
+        <td><b>最大化拿量</b></td>
+        <td>日预算 / 周期预算</td>
+        <td>把预算尽量花完，同时优化转化价值</td>
+        <td>同一商品切换后 GMV 平均增幅 52.8%；预算使用率可提升 100%</td>
+        <td>成本不设上限，ROI 波动大；有最低预算门槛</td>
+      </tr>
+      <tr>
+        <td><b>控全站费比</b><small class="muted">（新）</small></td>
+        <td>全站净成交费比</td>
+        <td>控商品全站（公域＋私域）净成交费比</td>
+        <td>把“控 ROI”升级为“控费比”，口径更贴近财务成本率</td>
+        <td>定向邀约；与 ROI 口径不同，需要换算</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 优化目标与叠加项</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>多目标出价 <span class="badge b-new">新</span></h4>
+      <p class="small">在基础预算与 ROI 交付之外，额外挂「加购」或「直接成交」的增量目标。官方口径：综合开启可提升计划整体 GMV 15%+，加购 / 直接成交 +20%+。代价是消耗会超出基础预算，属于“主动加投”。</p>
+    </div>
+    <div class="card">
+      <h4>一键起量 <span class="badge b-new">新</span></h4>
+      <p class="small">额外给一笔“起量预算”，系统用更激进的方式探索。全店模式支持「全部推广中商品」或「自定义商品（≤20 个）」。官方口径：两阶段切换率 +40%、放量 +40%、GMV +20%。开启后计划进入效果调整期。</p>
+    </div>
+    <div class="card">
+      <h4>净成交出价 <span class="badge b-new">新</span></h4>
+      <p class="small">把出价目标从“增加总成交金额”切到“增加净成交金额”，系统对“支付成功 1 小时内且当日 23:59 前退款”的订单做优化。官方口径：高秒退率计划秒退率可降 17.8%。</p>
+    </div>
+    <div class="card">
+      <h4>AI 效果智达 / 周 ROI</h4>
+      <p class="small">用生成式出价模型让实际 ROI 更贴近你设的目标；周 ROI 优化按自然周（周一至周日）平滑成交稀疏计划的波动。官方口径：ROI 达标率提升 10%。</p>
+    </div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">怎么选</span>
+    一句话版本：<b>缺量就用最大化拿量，缺效率就用控投产比，退款高就叠净成交，要冲刺就叠一键起量，要增量就叠多目标。</b>不要同时开三四个叠加项——你会失去“哪个变量起了作用”的判断力。
+  </div>
+
+  <h3>4.3 保本 ROI 计算器</h3>
+  <p>目标 ROI 不能拍脑袋。先用你的毛利结构与退款率反算“不亏钱的最低线”，再决定往上加多少利润要求。</p>
+
+  <div class="tool">
+    <div class="tool-hd"><span class="ico">ROI</span><h4>保本 ROI 反算</h4></div>
+    <div class="tool-sub">输入毛利率与退款率，得出总成交口径与净成交口径的保本线。</div>
+    <div class="tool-body">
+      <div class="field"><label>毛利率（%）</label><input id="m1" type="number" value="35" step="0.1" min="0" max="99"></div>
+      <div class="field"><label>退款率（%）</label><input id="m2" type="number" value="12" step="0.1" min="0" max="95"></div>
+      <div class="field"><label>目标净利率（%）<span class="muted">可填 0</span></label><input id="m3" type="number" value="5" step="0.1" min="-50" max="80"></div>
+    </div>
+    <div class="tool-actions">
+      <button class="btn" id="roiBtn">计算</button>
+      <button class="btn ghost" id="roiReset">重置示例</button>
+    </div>
+    <div class="out" id="roiOut"></div>
+  </div>
+
+  <p class="small muted">公式：保本净 ROI ＝（1 − 退款率）÷ 毛利率；带利润要求时，目标净 ROI ＝ 1 ÷（毛利率 ÷（1 − 退款率）− 目标净利率）。总成交口径的保本 ROI 更简单：1 ÷ 毛利率。</p>
+
+  <div class="callout risk">
+    <span class="tag">注意</span>
+    平台推荐的 ROI 是“基于该商品历史转化率的可达值”，它保证的是<b>拿得到量</b>，不保证你<b>赚钱</b>。当推荐 ROI 低于你的保本线时，正确动作是：先修转化（价格、主图、评价、SKU 结构），而不是硬把 ROI 设到保本线以上——那只会得到一个不跑量的计划。
+  </div>
+</section>
+
+<!-- ===== 05 ===== -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-no">05</span>
+    <h2>全店模式 · 投放阶段 · 成本保障<small>全店模式、三阶段判定、成本保障与互斥规则</small></h2>
+  </div>
+
+  <h3>5.1 全店模式：两步就能开，但要想清楚三件事</h3>
+  <p class="lead">全店模式由 AI 大模型驱动，只需设置<b>全店目标投产比</b>与<b>全店日预算</b>即可开启。官方口径：使用前后对比，全店 GMV 增幅 +31%。</p>
+
+  <div class="steps">
+    <div class="step"><b>进入「货品全站推广 — 全店」并剔除商品</b><span class="small">手动剔除非投放品：引流品、凑单品、赠品、非主推品。这一步决定全店的 ROI 分母，别偷懒。</span></div>
+    <div class="step"><b>设置全店目标投产比</b><span class="small">采纳系统推荐值。推荐值同时披露了计划基础数据、趋势对比、采纳权益与“出价过低预警”，这四个信息比数字本身有用。</span></div>
+    <div class="step"><b>设置全店日预算</b><span class="small">官方建议“不限预算”或采纳系统推荐。预算太小会让 AI 没有学习空间，等于买了个跑不动的全店模式。</span></div>
+    <div class="step"><b>开启全店模式</b><span class="small">开启后系统会暂停除已屏蔽商品外的商品推广，由系统优选全店商品投放。这一步会改变账户原有结构，开之前先截图存证。</span></div>
+  </div>
+
+  <h4>进阶能力四件套</h4>
+  <table>
+    <thead><tr><th>能力</th><th>解决什么问题</th><th>怎么用</th><th>官方披露</th></tr></thead>
+    <tbody>
+      <tr><td>一键起量</td><td>全店计划跑量差、冷启过长、大促拿量诉求高</td><td>全部推广中商品，或自定义商品（≤20 个）；起量预算采纳建议值</td><td>两阶段切换率 +40%、放量 +40%、GMV +20%</td></tr>
+      <tr><td>分组投放</td><td>品类差异大，一个全店 ROI 管不住所有品</td><td>建多个计划组，每组独立设 ROI 与预算（控投产比或最大化拿量）</td><td>管理页由“宝贝列表”切为“计划列表”</td></tr>
+      <tr><td>商品池汰换</td><td>新上架商品没有流量，低效品占着预算</td><td>勾选后自动推广新上架未推广商品，并汰换表现差的商品</td><td>成交金额 +2.X%、加购量 +1.X%</td></tr>
+      <tr><td>低效品转投</td><td>成交稀疏（日均 &lt; 1 笔）、ROI 交付率低（如仅 30%）但仍有潜力的品</td><td>系统识别后转投至全店分组托管，避免在单品计划里空转</td><td>2026.08 上线</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="tag">取舍</span>
+    全店模式的本质是<b>用控制权换人力</b>。你放手的是“哪个品投多少”的决策权，换来的是系统全局最优的预算分配。它适合品多、人少、要规模的店；不适合单品策略极强、或有严格价格/毛利分层的品牌店——那种情况用「商品推广 + 分组」更合适。
+  </div>
+
+  <h3>5.2 计划处在哪个阶段？三种状态决定你该不该动手</h3>
+  <p>控投产比计划会被平台打上阶段标签。判定条件是硬的，不是“感觉”：</p>
+  <table>
+    <thead><tr><th>阶段</th><th>判定条件</th><th>你该做什么</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>数据积累期</td>
+        <td>当天新建，或未满足稳定投放期门槛</td>
+        <td><b>别动。</b>不要频繁改目标 ROI，让它积累出单</td>
+      </tr>
+      <tr>
+        <td>稳定投放期</td>
+        <td>近 7 天净成交笔数 ≥ 20 <b>且</b> 近 7 天消耗 ≥ 200 元，且期间无：暂停、ROI 调高于推荐预警值、开一键起量、切换出价方式 / 目标、设置多目标</td>
+        <td><b>看 7 天以上</b>的整体 ROI，不要因单日波动关停</td>
+      </tr>
+      <tr>
+        <td>效果调整期</td>
+        <td>修改出价超出推荐范围、开启一键起量、切换出价方式或目标（任一动作即触发）</td>
+        <td>接受短期波动；24 小时无新操作后会重新判定</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tool">
+    <div class="tool-hd"><span class="ico">ST</span><h4>阶段与成本保障自查</h4></div>
+    <div class="tool-sub">按平台判定逻辑给出计划所处阶段，并预判成本保障是否满足条件。</div>
+    <div class="tool-body">
+      <div class="field"><label>近 7 天净成交笔数</label><input id="p1" type="number" value="18" min="0"></div>
+      <div class="field"><label>近 7 天累计消耗（元）</label><input id="p2" type="number" value="260" min="0"></div>
+      <div class="field"><label>设置的 ROI 与系统推荐值相比</label>
+        <select id="p4"><option value="0">≤ 推荐值</option><option value="1">略高</option><option value="2">远高于推荐值</option></select>
+      </div>
+      <div class="field"><label>今天对该计划做过的动作</label>
+        <select id="p3">
+          <option value="none">没有任何操作</option>
+          <option value="pause">暂停 / 删除，或改成最大化拿量</option>
+          <option value="switch">切换了出价方式或目标、开了多目标</option>
+          <option value="boost">开启了一键起量</option>
+        </select>
+      </div>
+      <div class="field"><label>实际 15 天归因 ROI ÷ 目标 ROI</label><input id="p5" type="number" value="0.9" step="0.01" min="0"></div>
+    </div>
+    <div class="tool-actions"><button class="btn" id="stBtn">判定</button></div>
+    <div class="out" id="stOut"></div>
+  </div>
+
+  <h3>5.3 成本保障：平台兜底的边界在哪</h3>
+  <p>全量上车商品在满足条件时，系统会自动赔付，无需填问卷；覆盖期为计划新建后 <b>30 天</b>，期间仅能享受<b>一次</b>。赔付形式是无门槛代金券（30 天有效，仅限全站推场景使用）。</p>
+  <div class="kv">
+    <div>在投门槛</div><div>商品模式 / 全店模式的控投产比投放，或控费比模式；新建天数 &lt; 30 天</div>
+    <div>出价门槛</div><div>ROI 设置值 ≤ 系统推荐值</div>
+    <div>状态门槛</div><div>当天计划处于<b>稳定投放期</b>，不在数据积累期或效果调整期</div>
+    <div>操作门槛</div><div>当天无暂停、无删除、未开启最大化拿量（API / 插件改计划不享受）</div>
+    <div>成效门槛</div><div>累计消耗 &gt; 单笔成交成本；且实际 ROI &lt; 目标 ROI × 70%（15 天归因）</div>
+    <div>赔付公式</div><div class="mono">赔付金额 = 实际消耗 − 15天归因成交金额 ÷（目标 ROI × 0.7）</div>
+  </div>
+  <p class="t-note">举例：推荐 ROI 2、实际 ROI 1、成交金额 100 元 → 实际消耗 100 元，预期消耗 100 ÷ 1.4 ≈ 71.43 元，赔付约 28.57 元。开启了一键起量 / 多目标出价的计划仍可参与，但<b>只按基础出价部分</b>核算，增量消耗不赔。</p>
+
+  <div class="callout note">
+    <span class="tag">用法</span>
+    成本保障不是“保险”，是“试错额度”。正确姿势是：<b>采纳推荐 ROI 建计划 → 让它进稳定期 → 跑满 30 天观察</b>。你为了冲更高 ROI 而把出价设到推荐值之上，等于主动放弃保障资格。
+  </div>
+
+  <h3>5.4 互斥：这套规则会静默改变你的账户</h3>
+  <p>互斥分两层：<b>跨场景互斥</b>（全站推 ↔ 关键词 / 人群）与<b>场景内互斥</b>（全站推商品推广 ↔ 全店智能 ↔ 全店分组）。触发时系统弹窗提醒，如果你选择继续，<b>原在投计划会被暂停</b>。</p>
+  <table>
+    <thead><tr><th>当前状态 ＼ 你想新建</th><th>关键词推广</th><th>人群推广</th><th>全站推 · 商品</th><th>全店智能</th><th>全店分组</th></tr></thead>
+    <tbody>
+      <tr><td>关键词推广在投</td><td class="muted">不互斥</td><td class="muted">不互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td></tr>
+      <tr><td>人群推广在投</td><td class="muted">不互斥</td><td class="muted">不互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td></tr>
+      <tr><td>全站推 · 商品在投</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td class="muted">同一商品仅一条</td><td style="color:#a86a00;font-weight:600">场景内互斥</td><td style="color:#a86a00;font-weight:600">场景内互斥</td></tr>
+      <tr><td>全店智能在投</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#a86a00;font-weight:600">场景内互斥</td><td class="muted">同一商品仅一条</td><td style="color:#a86a00;font-weight:600">场景内互斥</td></tr>
+      <tr><td>全店分组在投</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#bd3025;font-weight:600">跨场景互斥</td><td style="color:#a86a00;font-weight:600">场景内互斥</td><td style="color:#a86a00;font-weight:600">场景内互斥</td><td class="muted">同一商品仅一条</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout risk">
+    <span class="tag">三个坑</span>
+    ① 因互斥被暂停的旧计划，<b>不会自动恢复</b>，必须手动重启；② 全站推的「套餐包」是<b>双向硬拦截</b>且优先级最高：套餐投放在投时，人 / 词场景无法添加该商品；人 / 词在投时，建套餐包必须先暂停它们；③ 人词场景的智能选品会<b>自动跳过</b>套餐包在投的商品，你以为“没选上”，其实是被互斥挡了。
+  </div>
+
+  <div class="tool">
+    <div class="tool-hd"><span class="ico">M</span><h4>互斥自查器</h4></div>
+    <div class="tool-sub">选当前商品状态与想做的新动作，判断会不会触发互斥、会暂停谁。</div>
+    <div class="tool-body two">
+      <div class="field"><label>这个商品当前的状态</label>
+        <select id="x1">
+          <option value="none">没有在投计划</option>
+          <option value="kw">关键词推广在投</option>
+          <option value="crowd">人群推广在投</option>
+          <option value="item">全站推 · 商品推广在投</option>
+          <option value="shop">全店智能在投</option>
+          <option value="group">全店分组在投</option>
+          <option value="pkg">全站推套餐包在投</option>
+        </select>
+      </div>
+      <div class="field"><label>你准备新建</label>
+        <select id="x2">
+          <option value="kw">关键词推广计划</option>
+          <option value="crowd">人群推广计划</option>
+          <option value="item">全站推 · 商品推广</option>
+          <option value="shop">全店智能</option>
+          <option value="group">全店分组</option>
+          <option value="pkg">全站推套餐包</option>
+        </select>
+      </div>
+    </div>
+    <div class="tool-actions"><button class="btn" id="xBtn">检查</button></div>
+    <div class="out" id="xOut"></div>
+  </div>
+</section>
+
+<!-- ===== 06 ===== -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-no">06</span>
+    <h2>关键词推广（原直通车）<small>搜索场域的确定性——也是天花板最明显的地方</small></h2>
+  </div>
+
+  <p class="lead">关键词推广是唯一“你能看清每一分钱花在哪个词上”的场景：搜索意图明确、无点击不扣费、可控性最高。它的代价也很清楚：<b>流量总量由词的搜索量决定</b>，词选得再好也突破不了类目的搜索天花板。</p>
+
+  <h3>6.1 出价方式已经简化成两种：智能出价 / 手动出价</h3>
+  <p>过去“最大化拿量、控成本、控投产比、手动出价”四选一的困惑，被压缩为：<b>你只需要选出价目标，算法决定怎么出价</b>。</p>
+  <table>
+    <thead><tr><th>出价目标</th><th>系统做什么</th><th>适用场景</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td>获取成交量</td><td>预算内最大化成交量；勾选平均成本后控制 7 日直接成交成本</td><td>大促抢量、爆品抢占市场</td><td>要有一定真实销量；新品别勾成本上限</td></tr>
+      <tr><td>稳定投产比</td><td>按你设的 ROI 优化 7 日 ROI</td><td>日常销售、有明确营收要求</td><td>参考系统建议值；别看单日波动就关停</td></tr>
+      <tr><td>增加收藏加购量</td><td>预算内最大化收加；可设 7 日收加成本</td><td>大促种草期、高客单长决策、新品攒行为数据</td><td>勾成本上限会明显掉量</td></tr>
+      <tr><td>增加点击量</td><td>预算内最大化点击</td><td>早期探索人群与词</td><td>流量较泛，容易“点击多成交少”</td></tr>
+      <tr><td>提升词市场渗透</td><td>提升所选词的市场份额占比</td><td>要抢份额、防守品牌词</td><td>本质是买“份额”，不是买“ROI”</td></tr>
+      <tr><td>相似品跟投</td><td>投放到跟投商品搜索结果附近</td><td>新品蹭爆品流量、类目内卷找增量</td><td>选自身竞争力强的品</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 五个主要投放工具，按“目的”选而不是按“新鲜度”选</h3>
+  <div class="grid2">
+    <div class="card"><h4>搜索卡位</h4><p class="small">抢占搜索结果首条。官方口径：抢位成功率 99%+，对比关键词大盘 CTR 提升 185%。适合有品牌词、有明确主推款的店铺；代价是 CPC 显著更高。</p></div>
+    <div class="card"><h4>流量金卡</h4><p class="small">智能买词出价的套餐包，官方定位“不与现有计划冲突，只拿纯增量”。支持 BEST 词卡、自动续投、继承投放效果续投。人群定向能力需开通达摩盘权限。</p></div>
+    <div class="card"><h4>趋势明星</h4><p class="small">用算法挖淘内外趋势榜单与热词，自动匹配趋势宝贝。适合借势节点（换季、节日、热点）；代价是热点消退后拿量会骤降，需要及时关停趋势词包。</p></div>
+    <div class="card"><h4>好货快投（智能选品）</h4><p class="small">用算法在店内选品投放，方向有批量测款、成交转化、人群触达、低成本补量。适合品多、想找“没被发现的好货”。</p></div>
+    <div class="card"><h4>万相点睛 <span class="badge b-new">新</span></h4><p class="small">从“关键词匹配”升级为“搜索需求匹配”，按语义识别搜索意图。仅开流量智选的智能计划会被分批升级到它。</p></div>
+    <div class="card"><h4>AI 选词 / AI 选人 <span class="badge b-inner">内测</span></h4><p class="small">用自然语言描述需求，AI 给出词组合或人群。适合没选词思路的新手，但结果仍需人工复核搜索量与相关性。</p></div>
+  </div>
+
+  <h3>6.3 关键词投放的四步落地</h3>
+  <div class="steps">
+    <div class="step"><b>定词的结构，而不是定词的数量</b><span class="small">核心词（品牌 / 品类大词）拿量与心智，长尾词（属性 + 场景 + 人群）拿转化。一个新计划里全是大词，预算会被瞬间点完；全是长尾，则拿不到量。</span></div>
+    <div class="step"><b>选匹配方式</b><span class="small">精准匹配控成本、流量更纯；广泛匹配拿量、需要更勤的否词。新手常见错误：广泛匹配 + 低预算 = 半天烧完、全是垃圾词。</span></div>
+    <div class="step"><b>人群是加价项，不是必选项</b><span class="small">手动出价计划可用「目标人群强化」；若单元的人群花费占比、点击占比很低，开启后提升更明显。人群溢价上限可申请（部分账户支持 500%）。</span></div>
+    <div class="step"><b>用 7 天窗口看结果</b><span class="small">智能出价的学习期同样存在。日预算过小会造成波动，效果达预期后应<b>提预算</b>而不是<b>提出价</b>，以获取更稳的模型表现。</span></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">两面看</span>
+    关键词推广的确定性是双刃的：它让你能精确归因、精确出价，也让你清楚看到“这个词就只能带来这么多量”。当成长期增长遇到瓶颈时，继续加价买同一个词，边际效率会迅速下降——这时该切到人群或内容场景去<b>造新需求</b>，而不是在搜索里死磕。
+  </div>
+</section>
+
+<!-- ===== 07 ===== -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-no">07</span>
+    <h2>人群推广（原引力魔方）<small>拉新是它的主业，收割不是</small></h2>
+  </div>
+
+  <p class="lead">人群推广投的是“人”而不是“词”：你告诉系统一群种子人群，系统在首猜、购中购后等信息流里找相似的人。它的核心指标不是单次 ROI，而是<b>人群渗透率与人群资产增量</b>。</p>
+
+  <h3>7.1 四个营销目标，对应四种生意阶段</h3>
+  <table>
+    <thead><tr><th>营销目标</th><th>本质</th><th>关键设置</th><th>适合阶段</th></tr></thead>
+    <tbody>
+      <tr><td>店铺人群运营<br><small class="muted">（融合拉新快 / 会员快 / 粉丝快）</small></td><td>潜客唤醒 → 首购新客 → 老客唤醒 → 会员激活 → 粉丝裂变的五维流转</td><td>新客范围 7/15/30/90/180/365 天；触达频次（近 7/15/30 天未多次触达）；拉新范围（全域 / 同类目 / 跨类目）</td><td>日常拉新、会员运营</td></tr>
+      <tr><td>品牌人群运营</td><td>按 DEEPLINK 做“认知—兴趣—购买—忠诚—传播”全周期培育</td><td>品牌人群分层与流转目标</td><td>有品牌资产的旗舰店</td></tr>
+      <tr><td>人群超市</td><td>全域标签人群渗透，含「超新计划」；可解析本店与同行在不同人群下的渗透与空间</td><td>人群包 + 套餐形式，无优化方向</td><td>要快速拓人群宽度</td></tr>
+      <tr><td>自定义推广</td><td>自选种子人群 + 自选资源位 / 出价，聚焦信息流</td><td>关键词 / 宝贝 / 店铺 / 平台精选 / 达摩盘 / 特征继承人群；核心资源位溢价</td><td>投手做精细控制</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 出价与资源位：手动和系统，是两种产品</h3>
+  <table>
+    <thead><tr><th>出价方式</th><th>可用资源位</th><th>能改什么</th><th>不能改什么</th></tr></thead>
+    <tbody>
+      <tr><td>手动出价</td><td>首猜 / 购后等核心信息流</td><td>细分核心资源位溢价、搜索流量开关、种子人群出价</td><td>—</td></tr>
+      <tr><td>系统出价<br><small class="muted">（最大化拿量 / 控成本 / 控投产比）</small></td><td>淘系信息流</td><td>搜索流量开关</td><td>不支持细分资源位溢价与数据分析</td></tr>
+      <tr><td>智能人群 / 人群超市</td><td>全域（信息流 + 搜索同时投）</td><td>—</td><td>无资源位开关、无细分溢价</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <span class="tag">关键差异</span>
+    手动出价的“可控”是真的可控，但要求你知道该给哪个资源位溢价；系统出价的“省心”是真的省心，但你无法诊断“为什么这个位置没量”。<b>新手用系统出价，成熟投手用自定义推广 + 手动出价做分层。</b>
+  </div>
+
+  <h3>7.3 新建计划七步（自定义推广 / 系统出价）</h3>
+  <div class="steps">
+    <div class="step"><b>选营销目标</b><span class="small">先想清楚这次是拉新、收割还是渗透，不要用“提升成交”一个目标打所有阶段。</span></div>
+    <div class="step"><b>定优化方向</b><span class="small">自定义推广按商品的消费者行为诉求选（点击 / 加购 / 成交）；店铺人群运营按人群流转诉求选。</span></div>
+    <div class="step"><b>选推广主体</b><span class="small">有明确商品用自定义选品；全店铺开用智能选品。</span></div>
+    <div class="step"><b>设预算与出价</b><span class="small">周期预算或日预算；出价四选一（最大化拿量 / 控成本 / 控投产比 / 手动）。控投产比、控成本、手动出价默认开启冷启动加速。</span></div>
+    <div class="step"><b>选种子人群 + 定扩展策略</b><span class="small">三种扩展：智能定向（优先效果与规模）、目标人群拓展（优先特征相似）、不拓展（只触达设定人群）。新品建议智能定向，成熟品建议“目标拓展 + 窄人群”。</span></div>
+    <div class="step"><b>设屏蔽人群</b><span class="small">性别、年龄、已购 / 加购人群等。屏蔽是提升效率最便宜的手段，尤其是已购人群。</span></div>
+    <div class="step"><b>创意必须备齐两个尺寸</b><span class="small">1:1（800×800）与 3:4（750×1000）。缺一个，核心资源位就直接拿不到量——这是新手最常见的“计划投不出去”原因。</span></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">指标别用错</span>
+    人群推广的价值大量体现在“助攻”上：被种草的人可能第二天通过搜索成交，这笔成交在末次触点归因里算给关键词。所以评估人群计划，要看<b>新客 ROI、人群渗透率、助攻价值</b>，而不是只看计划自身的直接 ROI——否则你一定会把最该投的拉新计划关掉。
+  </div>
+</section>
+
+<!-- ===== 08 ===== -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-no">08</span>
+    <h2>店铺直达与内容营销<small>一个抢“最显眼的位置”，一个抢“最长的注意力”</small></h2>
+  </div>
+
+  <h3>8.1 店铺直达：搜索页 0 坑的“官网入口”</h3>
+  <p>店铺直达买的是搜索结果页置顶的品牌入口位，<b>按千次展现（CPM）扣费，价高者得</b>。它卖的不是“某个商品”，而是“整个店铺的第一印象”，适合有品牌心智、要大促承接、或要把站外种草流量一次性收进来的店。</p>
+  <div class="kv">
+    <div>可投的词</div><div>品牌词、品牌品类词；系统按品牌资质生成词包，支持自助加词（站外种草词、新品词、代言人词）</div>
+    <div>店铺准入</div><div>DSR ≥ 4.4、店铺综合体验分 ≥ 4.1、淘宝店铺信用 ≥ 3 星、近 1 年无界消耗 &gt; 0</div>
+    <div>不支持</div><div>专营店、供应商账号、叉乘账号；部分类目不准入（以后台类目查询为准）</div>
+    <div>创建路径</div><div>勾选词包 → 添加创意（可用智能单品创意）→ 一键投放</div>
+  </div>
+  <p class="small muted">与「品销宝 · 明星店铺」资源位相同，无界内链路更短。注意 CPM 计费意味着：<b>曝光越多花得越快，与“有没有人点”无关</b>，所以创意质量直接决定这笔钱的效率。</p>
+
+  <h3>8.2 内容营销：三个产品，三种内容任务</h3>
+  <table>
+    <thead><tr><th>产品</th><th>优化目标 / 形态</th><th>计费 / 归因</th><th>适合什么内容</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>超级短视频</td>
+        <td>有效观看（3 秒以上）、点击引流、商品收加、长效转化<br><small class="muted">另有「内容拉新」专注首购新客</small></td>
+        <td>按对应目标计费，出价可选最大化拿量 / 控成本</td>
+        <td>有短视频素材能力、要做内容种草的店铺</td>
+      </tr>
+      <tr>
+        <td>超级直播</td>
+        <td>持续推广 / 直播套餐包；跨渠道优选（公域搜推、直播心智频道、点淘）</td>
+        <td>按直播推广目标计费</td>
+        <td>有稳定开播节奏的店铺</td>
+      </tr>
+      <tr>
+        <td>短直联动</td>
+        <td>日常推广（直播短视频成交最大化）、事件营销（预约蓄水 · 大场爆发）</td>
+        <td>点击归因（不是展示归因）</td>
+        <td>大场直播前蓄水、日常短视频导流直播间</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="card"><h4>超级直播的两类人群</h4><p class="small"><b>行业行为兴趣人群</b>：热门行业的直播活跃人群、直播间高购买意向人群（可跨行业选）；<b>主播行为兴趣人群</b>：本直播间 / 相似直播间的拉新与高兴趣人群。系统推荐人群建议勾选，它是冷启阶段的主要进量来源。</p></div>
+    <div class="card"><h4>短直联动怎么排预算</h4><p class="small">日常期以「直播短视频成交最大化」跑，预算按日分配；大场前切「事件营销 — 预约蓄水」，指定直播场次投放，把预算压在开播前后的爆发窗口。短视频素材负责引流，直播间承接转化。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">两面看</span>
+    内容场景的 ROI 波动远大于搜索：一条视频跑起来能带来几万曝光，也可能 300 元花完零成交。它的正确用法是<b>用固定的小额预算持续供给素材</b>，把“测素材”当日常，把“投放大预算”留给已验证的爆款视频；而不是把内容投放当成稳定的成交渠道来考核日 ROI。
+  </div>
+</section>
+
+<!-- ===== 09 ===== -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-no">09</span>
+    <h2>活动运营 · 线索推广 · 小店成交宝<small>三个“专用场景”，用错就是浪费预算</small></h2>
+  </div>
+
+  <h3>9.1 活动运营：只在活动窗口里才有意义</h3>
+  <p>「活动爆发」有两种选品方式：<b>自定义商品</b>与<b>智能选品</b>（每个账户仅能投一个智能选品计划，且仅支持“促进成交”目标）。预算可设日预算，也可设<b>活动周期预算</b>——设总预算后，算法在活动期内实时调控分配比例，非活动期回到你设的日预算。</p>
+  <p class="small muted">使用前提：商品确实报了活动、有活动价与活动氛围。没报活动的商品投「活动爆发」，等于用活动场景的流量成本买日常流量。</p>
+
+  <h3>9.2 线索推广：卖的不是货，是联系方式</h3>
+  <p>面向家装、文教、企业服务、医美、汽车、本地生活等“线上留资 + 线下成交”的行业。三种承接形态，扣费都是 CPC：</p>
+  <table>
+    <thead><tr><th>承接形态</th><th>怎么发生</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td>旺旺在线咨询</td><td>引导进旺旺，客服在留资卡片上收手机号</td><td>有客服团队、要高质量线索</td></tr>
+      <tr><td>0 元下单</td><td>1 元课、9.9 元试听 / 试驾等低客单商品直接下单</td><td>低客单体验型业务</td></tr>
+      <tr><td>表单留资</td><td>短视频种草 → 点组件 → 落地页提交手机号</td><td>有内容素材、要大线索量</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">优化目标可从“优化留资获客成本”“提升有效咨询量”到“提升高意向成交”。其中「提升有效咨询量」依赖<b>千牛客服打标</b>：客服当天给咨询打上有效 / 无效标签，模型才会学到你要什么样的人。<b>不打标 = 模型永远不知道什么是好线索。</b></p>
+
+  <h3>9.3 小店成交宝：先成交，后扣费</h3>
+  <p>兼具“C 端商品打折”与“推广投流”能力的托管产品：商家只设<b>优惠价</b>与<b>投入产出比（佣金率）</b>，平台先行垫资在多营销场域投放，<b>订单完成（确认收货）后</b>按「优惠价 ÷ 投入产出比」扣费。首次使用赠约 100 元流量补贴。</p>
+  <div class="kv">
+    <div>0 动销商品</div><div>前 5 单（按 SKU）最低费率约 20%（行业有差异），5 单后可自选费率</div>
+    <div>非 0 动销</div><div>自选费率模式，平台按叶子类目平均费率给推荐</div>
+    <div>扣费时点</div><div>消费者确认收货后从店铺绑定支付宝扣费；全额退款时礼金对应服务费退还，已产生的投放费用不退</div>
+    <div>当前状态</div><div><span class="badge b-inner">内测</span> 仅少部分商家开通，以后台是否有入口为准</div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">怎么选</span>
+    这三个场景都属于“补位型”：活动运营补大促节奏，线索推广服务非货架行业，小店成交宝补零基础新品。它们都不该成为你的主力投放场景。<b>主力永远是“全站推 + 关键词 + 人群”三件套。</b>
+  </div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-no">10</span>
+    <h2>报表、归因与洞察<small>先把“账”算对，再谈优化</small></h2>
+  </div>
+
+  <p class="lead">大部分“效果变差”的争议，本质是口径争议。这一节先讲清报表结构与三种归因，再给一套诊断顺序。</p>
+
+  <h3>10.1 报表的三层结构</h3>
+  <div class="grid3">
+    <div class="card"><h4>基础报表 · 11 个维度</h4><p class="small">营销场景、计划、人群、商品、内容、创意、地域、实时、单元、关键词、权益。区域可设转化统计方式、转化周期（1/3/7/15/30 天）、时间粒度（天 / 周 / 月 / 自然月），数据可回溯 180 天。</p></div>
+    <div class="card"><h4>场景结案</h4><p class="small">关键词（关键词结案、流量金卡结案）、人群（竞争航线、推广效果、异常行为解读）、全站推（全站增长、投放解读、推广效果）、店铺直达、内容营销。</p></div>
+    <div class="card"><h4>下载管理</h4><p class="small">离线明细导出，可选全字段或自定义字段。数据文件生成后在此处取。</p></div>
+  </div>
+
+  <h3>10.2 三种归因口径：同一计划，三个 ROI</h3>
+  <table>
+    <thead><tr><th>口径</th><th>怎么算</th><th>适合回答什么问题</th><th>陷阱</th></tr></thead>
+    <tbody>
+      <tr><td>末次点击归因</td><td>成交归给最后一个被点击的广告</td><td>“这个渠道最后促成了多少单”</td><td>会低估种草类计划（人群 / 内容）</td></tr>
+      <tr><td>按转化时间归因</td><td>按下单时间回算到对应点击</td><td>“这段时间实际成交多少”</td><td>与花费不同期，日维度对不齐</td></tr>
+      <tr><td>MTA 归因</td><td>多触点按模型分配贡献</td><td>“各渠道在决策链里各占多少功劳”</td><td>加总口径与财务口径不同，不能直接对账</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout risk">
+    <span class="tag">对不上账</span>
+    报表“数据少了”最常见的四个原因：① <b>子账号权限</b>——只能看到主账号授权的场景；② <b>不同报表的排除项不一样</b>——营销场景 / 计划报表<b>不含</b>超播券、超播全站推、超新计划，人群报表还<b>不含</b>线索推广与确定性保障金，商品报表不含内容营销与线索推广，创意报表不含全站推、内容、线索、超新与保障金；③ <b>实时报表有 1～2 小时延时</b>，且部分场景数据不入实时汇总；④ 人群报表的关键词部分<b>不含</b>“搜索人群追投”数据，关键词 / 单元报表则只覆盖关键词推广与店铺直达。
+  </div>
+
+  <h3>10.3 五个洞察工具，按问题选</h3>
+  <table>
+    <thead><tr><th>工具</th><th>回答什么</th><th>典型用法</th></tr></thead>
+    <tbody>
+      <tr><td>关键词洞察（流量解析）</td><td>词的搜索趋势、人群画像、竞争流量透视</td><td>选词前先看这个词的“天花板”和“竞争强度”</td></tr>
+      <tr><td>人群洞察</td><td>DEEPLINK 人群资产结构与策略诊断</td><td>判断拉新是否真的在扩大资产，而不是在洗老客</td></tr>
+      <tr><td>货品洞察</td><td>货品生命周期与策略中心</td><td>确认商品处在哪个阶段，反查出价建议是否匹配</td></tr>
+      <tr><td>场景洞察（MTA）</td><td>消费者决策路径上的触点贡献</td><td>解释“为什么人群 ROI 低但店铺总成交在涨”</td></tr>
+      <tr><td>创意洞察</td><td>创意与行业水位的对比诊断</td><td>CTR 长期低于同类目时，先换素材而不是加价</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.4 五步诊断顺序（效果变差时照这个走）</h3>
+  <div class="steps">
+    <div class="step"><b>先看口径</b><span class="small">转化周期是否被改过？归因方式是否换了？对比的是不是同一批计划？三个问题能挡掉一半“假故障”。</span></div>
+    <div class="step"><b>再看大盘</b><span class="small">同期类目大盘流量是否下滑（大促后、季节切换）？大盘掉 30%，你掉 20% 其实是跑赢。</span></div>
+    <div class="step"><b>再看计划阶段</b><span class="small">是不是刚被你自己打进效果调整期？是否刚开一键起量 / 切了出价方式？</span></div>
+    <div class="step"><b>再看商品端</b><span class="small">价格变了？库存断了？评价掉了？退款率涨了？——投放端的所有优化都救不了商品端的崩塌。</span></div>
+    <div class="step"><b>最后看投放端</b><span class="small">预算是否撞线、出价是否低于推荐、创意是否疲劳、人群是否被洗透（新客占比持续下降）。</span></div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">一条经验</span>
+    优化的顺序永远是<b>先商品、再创意、再人群、最后出价</b>。反过来做（一出问题就调价）是最贵的做法：你把成本加上去了，转化率一点没动。
+  </div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-no">11</span>
+    <h2>AI 小万与营销托管<small>两个“把决策权交出去”的选项</small></h2>
+  </div>
+
+  <h3>11.1 AI 小万：从“问答”到“托管”</h3>
+  <p>新版 AI 小万的定位是投放管家，四个能力方向：<b>多端协同</b>（绑钉钉 / 微信，手机端看数改计划）、<b>专业 Agent 矩阵</b>（覆盖投放经营全链路问题，给“确定性答案”并可一键托管）、<b>全天智能托管</b>（定时任务 / 条件任务 / 托管任务三种模式，7×24 自主执行）、<b>持续学习</b>（解析你的投放轨迹与偏好）。另有「技能库」，分官方技能与商家自己上传的自定义 Skill。</p>
+  <div class="dialectic">
+    <div class="d1"><h5>有利</h5><p>把“盯盘、改预算、查数据”这类重复劳动交出去；条件任务适合做“ROI 低于 X 就降价 / 预算撞线就加预算”这类规则化动作；新手能拿到结构化的诊断结论。</p></div>
+    <div class="d2"><h5>不利</h5><p>托管意味着你对“为什么这么改”失去解释权；模型偏好与你的毛利结构未必一致；条件任务在极端流量波动下可能做出你事后不认可的决策。</p></div>
+    <div class="d3"><h5>灰度</h5><p>合理用法是“托管执行 + 人工设边界”：把可量化的规则交给它，把价格、库存、活动节奏这类需要人来判断的变量留在自己手上。</p></div>
+  </div>
+
+  <h3>11.2 营销托管：为“确定性成交”付费</h3>
+  <p>商品营销托管针对淘系全人群，以成交确定性为目标：你设<b>优惠价 + 费率</b>，平台用「限时补贴礼金」+「全域流量」组合去达成预估订单量，<b>订单交易完结后按优惠价 × 费率扣费</b>。单个营销周期 7 天，结束后自动进入下一周期，价格与费率沿用。</p>
+  <div class="kv">
+    <div>计费方式</div><div>成交后计费（不是按点击 / 曝光），按优惠价 × 费率</div>
+    <div>优惠价的性质</div><div>向所有消费者展示，<b>计入商品最低价</b>；礼金后的券后价不计入最低价</div>
+    <div>价格优先级</div><div>大促、聚划算、好价、特卖、限时秒杀等活动价优先展示，但后台仍按你设的优惠价与费率计费</div>
+    <div>SKU 粒度</div><div>多 SKU 商品建议按 SKU 设置，否则全 SKU 生效单品的价格与费率，容易成本异常</div>
+    <div>可见变体</div><div>智能托管（自动报名大促 + 礼金分发）、新客营销托管、自定义托管（礼金优先 / 投流优先）、多档费率冷启</div>
+  </div>
+  <div class="callout risk">
+    <span class="tag">最大的坑</span>
+    “优惠价计入最低价”这一条，会直接影响你后续报名大促的价格资格。托管是把双刃剑：<b>它用价格换确定性成交</b>，短期 GMV 好看，长期可能压缩你的价格空间。设优惠价之前，先想清楚这个价格明年大促还能不能扛。
+  </div>
+</section>
+
+<!-- ===== 12 ===== -->
+<section id="s12">
+  <div class="sec-head">
+    <span class="sec-no">12</span>
+    <h2>投放节奏与预算模板<small>把前面的机制，折成一张每周能执行的表</small></h2>
+  </div>
+
+  <p class="lead">同一个账户，在不同周期该做完全不同的事。下面这张节奏表按“日销期 / 蓄水期 / 爆发期 / 复盘期”拆，预算比例是<b>结构参考</b>，不是绝对值——请按你店铺的毛利与现金流调整。</p>
+
+  <h3>12.1 四阶段的分工</h3>
+  <table>
+    <thead><tr><th>阶段</th><th>核心目标</th><th>主力场景</th><th>出价策略</th><th>不该做的事</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>日销期</td>
+        <td>稳成交、攒人群资产、测素材</td>
+        <td>全站推（控投产比）+ 关键词（稳定投产比）+ 人群（拉新）</td>
+        <td>采纳推荐 ROI；预算稳定不频繁调整</td>
+        <td>频繁改 ROI；把预算全押一个爆品</td>
+      </tr>
+      <tr>
+        <td>蓄水期<br><small class="muted">（大促前 2～3 周）</small></td>
+        <td>拉新、加购、收藏、会员招募</td>
+        <td>人群推广（拉新 / 收加）+ 内容营销（短视频种草）+ 关键词（增加收藏加购量）</td>
+        <td>放宽成本要求，优先规模；用收加目标而非成交目标</td>
+        <td>用成交 ROI 考核蓄水计划</td>
+      </tr>
+      <tr>
+        <td>爆发期</td>
+        <td>抢量、转化、冲排名</td>
+        <td>全站推（控投产比 + 一键起量 / 多目标）+ 活动运营（活动周期预算）+ 搜索卡位</td>
+        <td>适度下调目标 ROI 换量；一键起量用建议预算</td>
+        <td>临时切出价方式；爆发当天做结构大改</td>
+      </tr>
+      <tr>
+        <td>复盘期</td>
+        <td>算清账、调结构、留素材</td>
+        <td>全站增长结案、场景结案、MTA 洞察</td>
+        <td>不调价，只做归因与结构决策</td>
+        <td>用单日数据下结论</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>12.2 预算结构参考（按投放总预算 100% 分配）</h3>
+  <div class="figure">
+    <div class="bars">
+      <div class="bar-row"><span>全站推 · 商品 / 全店</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">45%</span></div>
+      <div class="bar-row"><span>关键词推广</span><span class="bar-track"><span class="bar-fill" style="width:62%;background:linear-gradient(90deg,#8fb6e0,#4f86c6)"></span></span><span class="v">28%</span></div>
+      <div class="bar-row"><span>人群推广</span><span class="bar-track"><span class="bar-fill" style="width:38%;background:linear-gradient(90deg,#a7d6c2,#4fa383)"></span></span><span class="v">17%</span></div>
+      <div class="bar-row"><span>内容 / 直播</span><span class="bar-track"><span class="bar-fill" style="width:16%;background:linear-gradient(90deg,#f3cf8e,#d8a13f)"></span></span><span class="v">7%</span></div>
+      <div class="bar-row"><span>店铺直达 / 活动 / 测试</span><span class="bar-track"><span class="bar-fill" style="width:7%;background:linear-gradient(90deg,#cfcfc9,#9aa0a6)"></span></span><span class="v">3%</span></div>
+    </div>
+    <figcaption>合计 100%，是日常期的参考切分，不是行业标准：毛利高、库存深的店可以把全站推再压 5 个点；新品期把「内容 / 直播」提到 15% 左右。蓄水期把「人群 ＋ 内容」合计提到 40% 左右、压缩全站推比例；爆发期反向操作。店铺直达只在大促或品牌节点开，不要长期挂——CPM 计费在低转化期是纯消耗。</figcaption>
+  </div>
+
+  <h3>12.3 30 天上手路径</h3>
+  <div class="steps">
+    <div class="step"><b>第 1 周：摸底盘</b><span class="small">用货品洞察确认主推品的生命周期；用流量解析确认词的搜索量天花板；算出每个主推品的保本 ROI（第 04 节计算器）；把预算结构先按参考比例摆好。</span></div>
+    <div class="step"><b>第 2 周：搭三件套</b><span class="small">全站推（按生命周期选出价方式，采纳推荐 ROI，预算给足）+ 关键词（一个稳定投产比计划跑主词、一个收加计划跑长尾）+ 人群（一个拉新计划，屏蔽已购）。<b>每个场景只开一条计划</b>，先拿到基线。</span></div>
+    <div class="step"><b>第 3 周：只加不改</b><span class="small">不要改已有计划的出价，而是用“新增”验证新假设：加一组人群包、加一条趋势明星、给跑得好的全站推计划开一键起量。让每条计划都有清晰的“为什么建它”。</span></div>
+    <div class="step"><b>第 4 周：算账砍枝</b><span class="small">按 7 天窗口看：ROI 达标且进入稳定期的留下；长期在数据积累期、消耗 &gt; 200 元仍无成交的砍掉；互斥冲突的按“哪个 GMV 贡献大”保留，被暂停的计划记得手动重启。</span></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">节奏的本质</span>
+    投放不是“每天优化一点”，而是“在一段时间内只改一个变量”。你每周改五个变量，永远无法知道哪个起了作用；你每月只改一个变量，一年能验证十二个假设——这才是投手复利。
+  </div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section id="s13">
+  <div class="sec-head">
+    <span class="sec-no">13</span>
+    <h2>两面看：每个能力的代价<small>平台披露的是上限，你要准备的是下限</small></h2>
+  </div>
+
+  <p class="lead">官方口径里的增幅都是“测试样本的平均表现”，不是你的店铺。下面把八个主力能力的<b>收益面、代价面、适用边界</b>并列出来，方便你在会上既讲得清机会，也讲得清风险。</p>
+
+  <div class="dialectic">
+    <div class="d1"><h5>全站推 · 商品</h5><ul><li>付免联动，能撬动自然流量</li><li>全域出价，省去跨场景分配</li><li>有成本保障兜底试错</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>数据不可拆分，考核口径必须换</li><li>与人 / 词场景互斥，结构调整成本高</li><li>学习期长，急性子容易把它调死</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>适合有承接力、有毛利、有库存弹性的品；不适合零销量新品与凑单品。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>全店模式</h5><ul><li>两步设置，释放人力</li><li>系统全局分配预算，抓到被忽略的品</li><li>官方口径全店 GMV +31%</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>黑盒程度最高，单品类目控制弱</li><li>开启会暂停其他商品推广，结构突变</li><li>低效品需依赖转投 / 汰换机制处理</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>品多、人少、要规模的店适用；有严格价格分层或单品策略的品牌店慎用。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>最大化拿量</h5><ul><li>放量最快，预算使用率可翻倍</li><li>唯一可直接预估 GMV 的出价方式</li><li>适合大促冲刺与新品冷启</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>成本不设上限，ROI 波动大</li><li>有最低预算门槛，小额试不了</li><li>容易在低转化期烧穿预算</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>用在“必须拿到量”的窗口；日常期应切回控投产比，否则等于放弃毛利管理。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>净成交出价</h5><ul><li>降低秒退对成本结构的冲击（官方 -17.8%）</li><li>ROI 交付更贴近“真金白银”</li><li>在投计划可直接切换</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>切换后最高可设 ROI 会被历史退款率限制，短期可能掉量</li><li>进入效果调整期，需要重新学习</li><li>只看净成交，会低估拉新类计划的价值</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>退款率 &gt; 10% 或有明显凑单行为的类目（服饰、美妆、食品）应优先切；低频高客单可先观察。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>关键词推广</h5><ul><li>意图最明确，可控性最高</li><li>词级数据可归因、可优化</li><li>无点击不扣费，风险低</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>流量受词的搜索量限制，天花板明确</li><li>大词 CPC 竞争激烈，边际效率递减</li><li>难以为店铺造新需求</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>成交收割与防守必备；增长遇到瓶颈时要把预算挪向人群与内容，而不是持续加价买同一个词。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>人群推广</h5><ul><li>唯一能系统性扩大人群资产的场景</li><li>拉新范围 / 频次 / 类目可精细控制</li><li>对店铺长期复购有累积价值</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>直接 ROI 天然低于搜索，容易被误杀</li><li>归因滞后，效果要跨天看</li><li>人群会被“洗透”，需持续换包</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>用新客 ROI 与渗透率考核；大促前必须投，日常期保持小额常投以免资产萎缩。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>营销托管</h5><ul><li>成交确定性高，成交后才计费</li><li>一键托管，适合无人手的小店</li><li>有 7 天破 0、订单不达赔付等保障</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>优惠价计入最低价，压缩长期价格空间</li><li>费率是硬成本，毛利薄的品会被吃穿</li><li>多 SKU 未分层设置易成本异常</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>适合上新破零与清库存；不适合作为长期价格锚点，也不适合价格体系严格的品牌主推款。</p></div>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1"><h5>AI 小万 / 托管</h5><ul><li>释放盯盘人力，规则化动作不漏执行</li><li>7×24 运行，跨端可管</li><li>新手能拿到结构化诊断</li></ul></div>
+    <div class="d2"><h5>代价</h5><ul><li>决策解释权转移，出问题难归因</li><li>模型的“最优”未必等于你的“最赚”</li><li>极端流量下可能做出反直觉动作</li></ul></div>
+    <div class="d3"><h5>边界</h5><p>把可量化的规则交给它，把价格、库存、活动节奏留给人。设边界比设目标更重要。</p></div>
+  </div>
+
+  <h3>13.1 五条最容易被忽略的风险</h3>
+  <ol class="clean">
+    <li><b>互斥静默停机</b>：新建一条计划，悄悄暂停了另一条。每周固定检查一次“在投计划数”与“被暂停原因”。</li>
+    <li><b>口径漂移</b>：换了归因方式或转化周期，历史对比全部失效。任何口径变更都要在周报里标注。</li>
+    <li><b>预算互抢</b>：账户预算共享，一个场景放量会挤占另一个。看“场景消耗结构”而不是只看单计划 ROI。</li>
+    <li><b>价格踩线</b>：营销托管优惠价计入最低价，直接影响后续大促报名资格。</li>
+    <li><b>毛利幻觉</b>：用“总成交 ROI”衡量“净成交出价”计划，或在退款率高的类目用总成交口径算利润。</li>
+  </ol>
+</section>
+
+<!-- ===== 14 ===== -->
+<section id="s14">
+  <div class="sec-head">
+    <span class="sec-no">14</span>
+    <h2>上线前核对清单<small>打印出来，逐项打钩</small></h2>
+  </div>
+
+  <table>
+    <thead><tr><th>环节</th><th>要核对的事</th><th>核不过会怎样</th></tr></thead>
+    <tbody>
+      <tr><td>商品</td><td>主推品处于哪个生命周期？库存能否支撑 3～5 倍日销？评价与详情页是否完整？</td><td>出价方式选错，或增长变退款</td></tr>
+      <tr><td>毛利</td><td>保本 ROI 算过了吗？系统推荐 ROI 在保本线之上还是之下？</td><td>越投越亏，或计划不跑量</td></tr>
+      <tr><td>互斥</td><td>这个品现在有几条计划在投？建新计划会暂停谁？被暂停的要不要手动恢复？</td><td>无声掉量，且找不到原因</td></tr>
+      <tr><td>预算</td><td>全店模式是否建议“不限预算”？日预算是否高于最低门槛？是否会被其他场景抢完？</td><td>AI 无学习空间，计划长期在积累期</td></tr>
+      <tr><td>出价</td><td>是否采纳了推荐 ROI？是否只开了一个叠加项（一键起量 / 多目标）？</td><td>无法判断哪个变量起效</td></tr>
+      <tr><td>创意</td><td>人群场景是否备齐 1:1（800×800）与 3:4（750×1000）？全站推创意是否 ≥ 12 个素材？</td><td>核心资源位拿不到量</td></tr>
+      <tr><td>口径</td><td>考核用的是末次点击还是 MTA？转化周期是几天？是否与上周一致？</td><td>结论完全反向</td></tr>
+      <tr><td>权限</td><td>数据看不到，是子账号没授权，还是汇总口径本来就不含？</td><td>误判为“数据丢了”</td></tr>
+      <tr><td>保障</td><td>成本保障需要：ROI ≤ 推荐、稳定投放期、当日无暂停、未开最大化拿量、30 天内且只用一次。</td><td>亏损无人兜底</td></tr>
+      <tr><td>观察窗</td><td>是否给足了 7 天？是否只看单日就准备关停？</td><td>把好计划调死</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout good">
+    <span class="tag">最后一句话</span>
+    万相台无界把“操作”变简单了，但它没有把“判断”变简单。工具越智能，越需要你清楚自己的保本线、自己的货品阶段、自己的观察窗口——这三件事平台永远不会替你想。
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h5>资料来源</h5><p>阿里妈妈《万相台无界版》官方产品手册（静态快照，含 2026 年功能更新条目），含关键词推广、人群推广、货品全站推广、店铺直达、内容营销、活动运营、线索推广、小店成交宝、通用模块、AI 小万、营销托管等板块原文。</p></div>
+      <div><h5>时效说明</h5><p>平台功能迭代频繁，准入分数、最低预算、费率、活动政策均可能变化。文中标注「内测」「历史」的能力，落地前请到商家后台核对当前可用性；类目准入以官方类目查询页为准。</p></div>
+      <div><h5>使用边界</h5><p>本教程为方法论与参数整理，不构成效果承诺或投资建议。所有增幅数字均为官方披露的测试样本口径，个体投放结果受店铺基础、类目竞争、预算与季节影响，建议小预算验证后再放量。</p></div>
+    </div>
+    <p class="small">整理于 2026 年 12 月 · 单一 HTML 文件，无外部依赖（仅字体走 CDN，加载失败自动回退系统字体）。</p>
+  </footer>
+</section>
+
+</main><main id="view-dmp" hidden>
+
+<div class="hero">
+  <div class="hero-k">ALIMAMA · DMP / CROWD ASSETS</div>
+  <h1>达摩盘：从<em>标签</em>到<em>人群包</em><br>再到<em>一条能投的计划</em></h1>
+  <p class="hero-sub">万相台回答“钱花在哪个场景”，达摩盘回答“这笔钱花在谁身上”。这份教程按数据的真实流向组织：数据从哪来 → 标签怎么选 → 人群怎么圈 → 资产怎么看 → 怎么推给投放 → 投放后怎么复盘。每一节都尽量落到后台能点的一步，而不是停在概念。</p>
+  <div class="hero-meta">
+    <span class="chip">6 类标签体系</span>
+    <span class="chip">交 / 并 / 差 三种运算</span>
+    <span class="chip">AIPL 四层资产</span>
+    <span class="chip">推送万相台建计划</span>
+    <span class="chip">1 个人群体检工具</span>
+  </div>
+  <div class="hero-facts">
+    <div class="fact"><b>4</b><span>人群资产层级<br>A / I / P / L</span></div>
+    <div class="fact"><b>7</b><span>圈人步骤<br>从目标到推送</span></div>
+    <div class="fact"><b>3</b><span>集合运算<br>交集 / 并集 / 差集</span></div>
+    <div class="fact"><b>7–15</b><span>天行为窗口<br>意向最强的区间</span></div>
+  </div>
+</div>
+
+<section id="d0">
+  <div class="sec-head">
+    <span class="sec-no">00</span>
+    <h2>怎么用这份人群教程<small>先弄清楚你在哪一层，再决定读哪几节</small></h2>
+  </div>
+
+  <p class="lead">达摩盘最容易踩的坑不是“不会点”，而是<b>把它当成报表看</b>。它本质是一个圈人工具加一个人群资产账本：它告诉你“这批人有多少、是谁、值不值得投”，但不告诉你“投了能不能赚钱”——后者要在万相台的计划数据里验证。</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>刚接手，没建过人群包</h4>
+      <p class="small">读 01 → 02 → 03 → 07。先认清达摩盘和生意参谋的分工，再按七步圈出第一个“店铺加购未购”包，小预算推到万相台跑 3 天。</p>
+    </div>
+    <div class="card">
+      <h4>已经在投人群推广</h4>
+      <p class="small">读 03 → 04 → 06 → 07 → 08。重点在规模门槛、人群隔离和包管理——大多数“投了没效果”，问题出在包太小、包不更新、两个计划抢同一批人。</p>
+    </div>
+    <div class="card">
+      <h4>操盘 / 管预算</h4>
+      <p class="small">读 05 → 06 → 12。你需要的是资产结构和预算配比：哪一层该投多少、什么阶段该停、哪些指标是平台话术。</p>
+    </div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">阅读约定</span>
+    达摩盘的界面和标签库平均半年动一次，本教程只写<b>结构稳定</b>的部分：标签分类逻辑、集合运算、资产层级、推送路径。凡涉及具体人数门槛、层级权限、模型指标，一律以后台当时的页面为准。文中出现的数值均标注为<b>经验区间</b>，不是官方承诺。
+  </div>
+
+  <h3>这份教程的三个不写</h3>
+  <ul class="clean">
+    <li><b>不写“人群包越大越好”</b>。规模大意味着精准度稀释，同一个包里可能混着完全不同的购买动机，模型学不出稳定特征。</li>
+    <li><b>不写“圈完就能爆”</b>。人群只是定向，成交还取决于价格、主图、详情、评价和竞争环境，人群包解决不了转化率问题。</li>
+    <li><b>不写“标签随便叠”</b>。每叠一个标签，覆盖人数呈乘数级下降，叠到第四五个标签时，很多人群包已经小到跑不动了。</li>
+  </ul>
+</section>
+
+<section id="d1">
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <h2>达摩盘是什么、不是什么<small>先分清三个工具的边界，后面所有操作才不会错位</small></h2>
+  </div>
+
+  <p class="lead">达摩盘是阿里妈妈体系里的数据管理平台（DMP）。它用 Uni-ID 把淘内搜索、浏览、收藏、加购、成交，以及内容场（短视频、直播）、广告曝光点击等行为串到同一个人身上，再把这些行为切成可组合的标签，让你圈出一批人、看清楚这批人、然后把人群包推送到投放后台。</p>
+
+  <h3>1.1 三个工具的分工</h3>
+  <table>
+    <thead><tr><th>工具</th><th>回答什么问题</th><th>数据粒度</th><th>典型动作</th></tr></thead>
+    <tbody>
+      <tr><td>生意参谋</td><td>生意现在怎么样：流量、转化、成交、竞品、大盘</td><td>店铺 / 商品 / 关键词 / 时间</td><td>看趋势、找问题、定目标</td></tr>
+      <tr><td>达摩盘</td><td>这些人是 who：有多少、什么特征、处在资产哪一层</td><td>人群 / 标签 / 资产层级</td><td>圈人、看画像、推送到投放</td></tr>
+      <tr><td>万相台无界</td><td>这笔钱买哪个场景的流量、出多少价</td><td>计划 / 创意 / 资源位</td><td>建计划、出价、调预算、看 ROI</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">顺序不能倒：<b>达摩盘决定“投谁”，万相台决定“投哪”，生意参谋验证“投得值不值”</b>。跳过达摩盘直接建计划，等于让系统替你猜人群；只看达摩盘不看投放数据，等于拿人群规模当业绩。</p>
+
+  <h3>1.2 它确实不是这三样东西</h3>
+  <div class="grid3">
+    <div class="card">
+      <h4>不是报表系统</h4>
+      <p class="small">达摩盘里有覆盖人数、TGI、资产规模，但没有“这个人群包昨天带来多少成交”。成交数据在投放报表里，两个口径不要混着看。</p>
+    </div>
+    <div class="card">
+      <h4>不是流量采买入口</h4>
+      <p class="small">它不直接卖流量。人群包必须推送到万相台（或品牌广告产品）里建计划，才可能产生曝光。</p>
+    </div>
+    <div class="card">
+      <h4>不是万能的“精准”</h4>
+      <p class="small">标签来自行为推断，同一个人可能这次买给孩子、下次买给父母。精准是概率意义上的，不是确定意义上的。</p>
+    </div>
+  </div>
+
+  <h3>1.3 数据从哪里来</h3>
+  <table>
+    <thead><tr><th>数据来源</th><th>具体内容</th><th>能支撑什么标签</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td>淘内行为</td><td>搜索、浏览、收藏、加购、成交、评价、咨询</td><td>类目偏好、店铺行为、购买力</td><td>最核心、最稳定的一层</td></tr>
+      <tr><td>内容场行为</td><td>短视频完播、直播观看与互动、内容点击</td><td>内容兴趣、种草人群</td><td>适合打“兴趣但未购”的池子</td></tr>
+      <tr><td>广告行为</td><td>曝光、点击、转化、频次</td><td>广告触达人群、频次控制</td><td>用来做二次触达与排除</td></tr>
+      <tr><td>品牌一方数据</td><td>数据银行、CRM、会员、线下门店数据上传</td><td>品牌会员、高价值客、复购预测</td><td>需要资质与数据合规审核</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="tag">先说清边界</span>
+    达摩盘的人群规模是<b>估算值</b>，和实际可投放人数会有差距（受频控、去重、活跃度影响）。看到“覆盖 12 万人”，不等于这 12 万人都会被你买到。做预算时按覆盖人数的 <b>30%–60%</b> 作为可触达上限估算，比按满额算更接近真实（经验区间）。
+  </div>
+</section>
+
+<section id="d2">
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <h2>标签体系全景<small>六类标签、一张选择表，和四条不写在后台里的原则</small></h2>
+  </div>
+
+  <p class="lead">达摩盘的标签很多，但真正决定效果的只有一件事：<b>你选的标签，和“会不会买”这件事有没有因果关系</b>。属性标签描述“他是谁”，行为标签描述“他正在想什么”，后者对成交的预测力通常强得多。</p>
+
+  <h3>2.1 六类标签</h3>
+  <table>
+    <thead><tr><th>类别</th><th>常见标签</th><th>预测力</th><th>该怎么用</th><th>常见误用</th></tr></thead>
+    <tbody>
+      <tr><td>人口属性</td><td>性别、年龄、城市等级、婚育状态、职业</td><td>弱—中</td><td>做基础限定或收窄，不单独成包</td><td>只按“25–35 岁女性”圈一个大包，等于没圈</td></tr>
+      <tr><td>消费能力</td><td>消费层级、购买力、价格敏感度、类目客单价带</td><td>中</td><td>匹配定价带，过滤明显不匹配的人</td><td>把“高消费力”当成“会买高价”，忽略品类差异</td></tr>
+      <tr><td>类目行为</td><td>类目浏览/搜索/收藏/加购/购买、跨类目偏好</td><td>强</td><td>拉新的主力标签</td><td>类目选得太宽（如“保健食品”），池子杂</td></tr>
+      <tr><td>店铺行为</td><td>店铺/单品浏览、收藏、加购、成交、复购、咨询、加购未购</td><td>最强</td><td>收割与复购的核心</td><td>用 90 天前的加购做收割，意向早已凉</td></tr>
+      <tr><td>内容与广告行为</td><td>短视频观看、直播互动、广告曝光点击、互动未购</td><td>中—强</td><td>种草层、二次触达、频次控制</td><td>把“看过直播”直接等同于“想买”</td></tr>
+      <tr><td>生命周期 / 行业标签</td><td>新客/老客、流失预警、复购周期、大促人群、行业定制人群</td><td>强（视行业）</td><td>分层运营、节点营销</td><td>行业标签更新慢，大促前要重新拉一次</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 选标签的四条原则</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>① 先行为，后属性</h4>
+      <p class="small">先用“最近 30 天浏览过纳豆激酶类目”锁定意图，再用年龄、消费力收窄。反过来做，就是拿一个巨大的泛人群去撞运气。</p>
+    </div>
+    <div class="card">
+      <h4>② 时间窗越近越好</h4>
+      <p class="small">7 天内的加购，意向强度大约是 30 天前的数倍。行为标签的时间窗不是“可选参数”，它直接决定这批人还热不热。</p>
+    </div>
+    <div class="card">
+      <h4>③ 组合不超 3–5 个</h4>
+      <p class="small">每加一个交集条件，覆盖人数就大幅下降。超过五个标签的包，通常只剩几千人，系统学不动，跑两天就花不出去。</p>
+    </div>
+    <div class="card">
+      <h4>④ 标签是筛子，不是画像</h4>
+      <p class="small">标签的作用是从大盘里筛出一批人，不是给你写用户画像报告。想看人群长什么样，用 09 节的洞察工具。</p>
+    </div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">一个反直觉的点</span>
+    达摩盘里最贵的不是“精准”，是<b>“规模够大且足够精准”</b>。找一群人少但极准的，投两天就耗尽；找一群人多的，投一周发现 ROI 一塌糊涂。真正可用的包，通常落在“类目行为 30 天 ＋ 一到两个收窄条件”这个区间里。
+  </div>
+</section>
+
+<section id="d3">
+  <div class="sec-head">
+    <span class="sec-no">03</span>
+    <h2>圈人七步与集合运算<small>从一句目标，变成后台里一个能推送的人群包</small></h2>
+  </div>
+
+  <p class="lead">圈人不是“点标签”，而是一条有顺序的流水线：先定这批人要干什么，再定基准池，再叠行为，再做排除，最后看规模决定要不要放宽或收窄。<b>顺序错了，后面全是返工。</b></p>
+
+  <div class="steps">
+    <div class="step"><b>第一步：定人群角色，而不是定标签</b><span class="small">先写一句话——“我要一批最近看过同类品但没在我店买过的人，用来做拉新”。角色决定后面选什么标签，标签不能反推角色。</span></div>
+    <div class="step"><b>第二步：定基准池</b><span class="small">三选一：类目池（最大）、竞品池（最准，需竞品可识别）、店铺池（最小但最热）。新手建议先用类目池跑通流程。</span></div>
+    <div class="step"><b>第三步：叠行为标签 + 时间窗</b><span class="small">拉新用 30 天，收割用 7–15 天，复购按品类周期（保健品常见 60–120 天）。时间窗写进包名，后面才不会混。</span></div>
+    <div class="step"><b>第四步：做排除</b><span class="small">排除已购买、排除近 7 天已高频触达、排除明显不匹配人群。不排除，等于拿钱买已经成交过的人。</span></div>
+    <div class="step"><b>第五步：看规模与浓度</b><span class="small">低于 5,000 人基本跑不动（经验值），先放宽一个条件；超过百万级，精准度会被稀释，加一个收窄条件。</span></div>
+    <div class="step"><b>第六步：命名并保存</b><span class="small">按 08 节的命名规范写清楚：用途 + 基准 + 关键标签 + 时间窗 + 建包日期。三个月后你会感谢自己。</span></div>
+    <div class="step"><b>第七步：推送到万相台并建计划</b><span class="small">推送后在“人群推广 → 自定义推广”里选到它，按 07 节的方式配出价与预算，跑满 3 天再判断。</span></div>
+  </div>
+
+  <h3>3.1 三种集合运算，三种不同的风险</h3>
+  <table>
+    <thead><tr><th>运算</th><th>含义</th><th>典型用法</th><th>风险</th></tr></thead>
+    <tbody>
+      <tr><td>交集（且）</td><td>同时满足所有条件</td><td>“看过类目” 且 “近 30 天加购过” 且 “女性 35+”</td><td>条件一多人数断崖式下跌，最常见的是圈出 800 人</td></tr>
+      <tr><td>并集（或）</td><td>满足任一条件即可</td><td>“竞品 A 加购” 或 “竞品 B 加购”</td><td>同一个人可能被重复计入，规模虚高；也可能混入不同意向的人群</td></tr>
+      <tr><td>差集（非）</td><td>满足前者但排除后者</td><td>“本店意向人群” 减去 “已购买人群”</td><td>排除过度，把池子削到跑不动；或排除了本该复购的老客</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 三个可以直接抄的配方</h3>
+  <table>
+    <thead><tr><th>用途</th><th>圈选结构</th><th>预期规模</th><th>配套动作</th></tr></thead>
+    <tbody>
+      <tr><td>拉新 · 品类意向</td><td>近 30 天浏览/搜索主推成分类目 ＋ 未在本店购买（差集）＋ 消费层级中高</td><td>5 万–30 万</td><td>推人群推广，出价选“扩大新客规模”，预算小步试</td></tr>
+      <tr><td>收割 · 店铺高意向</td><td>近 15 天本店加购未购 ∪ 近 15 天收藏未购 － 近 7 天已成交</td><td>1 千–1 万（小类目会更少）</td><td>推人群推广自定义，出价选“稳定投产比”，盯 ROI 不看规模</td></tr>
+      <tr><td>复购 · 周期到期</td><td>近 120 天本店购买 － 近 30 天复购 ＋ 客单价 ≥ 你的主力价位</td><td>数百–数千</td><td>配合专属优惠，先小预算验证，再放大</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">表中的“成分/类目”只是示例结构，你实际投放时要把主推成分（纳豆激酶、辅酶 Q10、鱼油等）替换成后台能选到的真实类目与词包。配方是骨架，不是模板。</p>
+
+  <div class="callout risk">
+    <span class="tag">最常见的失败姿势</span>
+    把七个标签全部取交集，圈出一个 600 人的“完美人群”，推到万相台设 200 元/天，第一天花 18 元、第二天花 9 元，然后得出“达摩盘没用”的结论。<b>不是人群没用，是池子太小，系统连学习样本都凑不齐。</b>
+  </div>
+</section>
+
+<section id="d4">
+  <div class="sec-head">
+    <span class="sec-no">04</span>
+    <h2>规模、时间窗与人群衰减<small>三个数值决定你的包能不能跑起来，也决定它几天后失效</small></h2>
+  </div>
+
+  <p class="lead">人群包不是一张静态名单，而是一批“还热着的行为”。<b>它有两个变量在同时恶化：人会流失，意向会降温。</b>不理解衰减，就会把“前几天能跑、后几天跑不动”误判成计划出了问题。</p>
+
+  <h3>4.1 规模门槛：不同用途的参考区间</h3>
+  <table>
+    <thead><tr><th>用途</th><th>建议规模（经验区间）</th><th>低于下限会怎样</th><th>超过上限会怎样</th></tr></thead>
+    <tbody>
+      <tr><td>单品拉新</td><td>≥ 5 万</td><td>日预算 100–200 元也花不完，模型学不动</td><td>人群过泛，点击率与转化率双低</td></tr>
+      <tr><td>大促蓄水</td><td>≥ 30 万，越大越好</td><td>蓄水不足，爆发期没有可收割的池子</td><td>需要靠创意分层，否则重复曝光浪费严重</td></tr>
+      <tr><td>店铺收割</td><td>2 千–2 万</td><td>一天就投穿，第二天频次飙升</td><td>说明你把拉新人群混进了收割包</td></tr>
+      <tr><td>复购召回</td><td>500–5 千</td><td>正常，老客本来就少，靠高客单撑 ROI</td><td>大概率是老客定义写宽了（把浏览也算成购买）</td></tr>
+      <tr><td>竞品拦截</td><td>1 万–10 万</td><td>竞品池本身小，属于正常限制</td><td>竞品识别不准，混入大量无关人群</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">这些都是经验区间，会随类目大小、客单价、竞争激烈程度浮动。真正的判断标准只有一条：<b>按你计划的日预算，能不能在 3 天内花掉 70% 以上，同时保持点击率不塌</b>。</p>
+
+  <h3>4.2 时间窗：意向强度与覆盖人数的取舍</h3>
+  <div class="bars">
+    <div class="bar-row"><div>7 天内行为</div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><div class="v">意向最强 · 人最少</div></div>
+    <div class="bar-row"><div>15 天内行为</div><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><div class="v">平衡点</div></div>
+    <div class="bar-row"><div>30 天内行为</div><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><div class="v">拉新主力</div></div>
+    <div class="bar-row"><div>90 天内行为</div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><div class="v">规模大 · 意向淡</div></div>
+    <div class="bar-row"><div>180 天内行为</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="v">只适合蓄水</div></div>
+  </div>
+  <p class="t-note">条形长度代表覆盖规模（示意），不是精确比例。同一个标签换时间窗，人数可能差三到五倍，而转化率可能差更多——<b>拉新看 30 天，收割看 7–15 天，这是最稳的一组默认值</b>。</p>
+
+  <h3>4.3 衰减：包为什么会“自己变差”</h3>
+  <p>行为人群的意向强度不是线性下降，而是前三天最热、第七天明显回落、第三十天基本回到大盘水平（经验观察，不同类目差异很大）。这意味着两件事：</p>
+  <ul class="clean">
+    <li><b>建包当天不投，等于浪费。</b>很多人周五建包、下周一才建计划，热的那批人已经凉了一半。</li>
+    <li><b>包要定期刷新，不是一次建好永久用。</b>建议行为包每周更新一次；大促前 3 天再刷一次；资产类人群（AIPL）按月更新即可。</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="tag">别把衰减当故障</span>
+    一个包跑到第七天，CPC 上涨、转化下滑，绝大多数时候不是计划坏了，是<b>人群被投穿了</b>。这时候正确动作是“补充新包”或“放宽时间窗”，不是继续加预算、也不是马上关停。
+  </div>
+</section>
+
+<section id="d5">
+  <div class="sec-head">
+    <span class="sec-no">05</span>
+    <h2>人群资产：AIPL / FAST / GROW<small>把“投过的人”变成一本可以盘账的资产表</small></h2>
+  </div>
+
+  <p class="lead">人群资产的价值不在于数字好看，而在于它回答一个很实际的问题：<b>我这一年花钱买来的注意力，沉淀下来多少，又漏掉了多少。</b>AIPL 是最稳的一层，FAST 与 GROW 属于品牌版能力，看不看得到取决于你的账户权限。</p>
+
+  <h3>5.1 AIPL 四层</h3>
+  <div class="flow">
+    <div><span class="bg-n">A</span><div class="k2">AWARENESS</div><b>认知</b><p>看过广告或内容、有曝光无深度行为。规模最大，价值最低。</p></div>
+    <div><span class="bg-n">I</span><div class="k2">INTEREST</div><b>兴趣</b><p>浏览、搜索、收藏、加购、进店。有明确意向但未成交。</p></div>
+    <div><span class="bg-n">P</span><div class="k2">PURCHASE</div><b>购买</b><p>已成交。首次购买人群，是复购运营的起点。</p></div>
+    <div><span class="bg-n">L</span><div class="k2">LOYALTY</div><b>忠诚</b><p>复购、高频次、高客单。人数最少，贡献最大。</p></div>
+  </div>
+
+  <table>
+    <thead><tr><th>层级</th><th>看什么</th><th>正常该涨还是该跌</th><th>对应动作</th></tr></thead>
+    <tbody>
+      <tr><td>A 认知</td><td>总量、增速</td><td>投放期应涨，停投后缓慢流失</td><td>内容种草、品牌曝光，别指望它直接成交</td></tr>
+      <tr><td>I 兴趣</td><td>总量、A→I 流转率</td><td>大促前快速涨</td><td>加购成本、收藏成本是核心指标</td></tr>
+      <tr><td>P 购买</td><td>新客数、I→P 转化率</td><td>稳定增长</td><td>收割计划、首购转化</td></tr>
+      <tr><td>L 忠诚</td><td>复购率、客单价、L 层占比</td><td>缓慢增长，短期波动小</td><td>复购包、专属权益、老客召回</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">平台现行的品牌资产口径已升级为 <b>DEEPLINK</b>（认知 → 兴趣 → 购买 → 忠诚 → 传播 五层），AIPL 是它的四层简化版，多出来的「传播」层衡量的是老客带新客的能力。后台显示哪个口径就按哪个看，<b>不要拿两种口径的历史数据直接对比</b>——万相台教程 07 节里的“品牌人群运营”用的就是 DEEPLINK。</p>
+
+  <div class="callout good">
+    <span class="tag">真正该盯的两个数</span>
+    一是 <b>A→I 的流转率</b>：广告点了、内容看了，但没人进店收藏加购，说明创意或货品不匹配；二是 <b>I→P 的流转率</b>：加购一堆但不成单，问题通常在价格、详情、评价、运费或信任背书。<b>资产总量只是结果，流转率才是病灶。</b>
+  </div>
+
+  <h3>5.2 FAST 与 GROW：能用就用，别被指标绑架</h3>
+  <table>
+    <thead><tr><th>模型</th><th>它想衡量什么</th><th>大致四维</th><th>适用对象</th></tr></thead>
+    <tbody>
+      <tr><td>FAST</td><td>品牌人群资产的<b>健康度</b></td><td>可运营人群总量、关系加深效率、高价值人群、品牌在天猫域的综合表现</td><td>有品牌预算、做长期资产沉淀的商家</td></tr>
+      <tr><td>GROW</td><td>品类增长的<b>来源结构</b></td><td>品类新客获取、老客留存、跨品类渗透、人群宽度拓展</td><td>要判断增长该从哪来（拉新还是复购）</td></tr>
+    </tbody>
+  </table>
+  <p class="t-note">这两个模型的具体指标名称、口径与可见范围随账户版本变化，不同行业给的权重也不同。它们适合做<b>季度复盘的方向判断</b>，不适合做周度考核——指标本身有滞后，且受平台算法调整影响。</p>
+
+  <div class="callout note">
+    <span class="tag">一个诚实的提醒</span>
+    资产规模是“结果指标”，它天然会随着投放花钱而上涨。所以<b>“资产涨了”不能证明运营做得好，“资产在涨但流转率在跌”反而说明你在买无效注意力</b>。看资产，永远要配着流转率一起看。
+  </div>
+</section>
+
+<section id="d6">
+  <div class="sec-head">
+    <span class="sec-no">06</span>
+    <h2>六类人群角色与分层打法<small>一个包对应一个角色，一个角色对应一种出价与一套考核指标</small></h2>
+  </div>
+
+  <p class="lead">最忌讳的做法是“一个包通吃所有计划”。同一个包放在拉新计划里，考核新客成本；放在收割计划里，考核 ROI——两个目标的出价逻辑完全相反，最后一定两头不讨好。<b>先把人群分成角色，再给角色配计划和指标。</b></p>
+
+  <h3>6.1 六类角色总表</h3>
+  <table>
+    <thead><tr><th>角色</th><th>圈选结构</th><th>规模</th><th>投放场景</th><th>出价方式</th><th>考核指标</th><th>预算占比</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>① 品类新客</td><td>类目浏览/搜索 30 天 － 本店已购</td><td>大</td><td>人群推广 · 高效拉新</td><td>扩大新客规模</td><td>新客成本、收藏加购成本</td><td>拉新预算 40%</td>
+      </tr>
+      <tr>
+        <td>② 竞品拦截</td><td>竞品浏览/加购人群 － 本店已购</td><td>中</td><td>人群推广 · 自定义</td><td>稳定投产比</td><td>点击率、转化率、首单 ROI</td><td>拉新预算 30%</td>
+      </tr>
+      <tr>
+        <td>③ 内容种草</td><td>短视频完播、直播互动 － 已购</td><td>中</td><td>人群推广 / 内容营销</td><td>最大化拿量</td><td>进店率、加购率</td><td>拉新预算 20%</td>
+      </tr>
+      <tr>
+        <td>④ 高意向收割</td><td>店铺加购未购 ∪ 收藏未购（7–15 天）</td><td>小</td><td>人群推广 · 自定义 / 关键词人群溢价</td><td>稳定投产比</td><td>ROI、加购转成交率</td><td>收割预算 70%</td>
+      </tr>
+      <tr>
+        <td>⑤ 复购到期</td><td>历史购买 － 近期复购 ＋ 客单达标</td><td>小</td><td>人群推广 · 常客转化</td><td>稳定投产比</td><td>复购率、复购客单</td><td>复购预算 100%</td>
+      </tr>
+      <tr>
+        <td>⑥ 流失召回</td><td>历史高价值 － 近 90 天无行为</td><td>小</td><td>人群推广 · 自定义</td><td>控成本（CPA）</td><td>召回率、召回成本</td><td>机动 10%</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="t-note">预算占比是“同一个模块内部的分配”，不是全店预算。拉新模块与收割模块之间怎么切，回到万相台教程第 12 节的四阶段模板。</p>
+
+  <h3>6.2 四个阶段，四套人群重点</h3>
+  <div class="dialectic">
+    <div class="d1">
+      <h5>新品冷启（0–14 天）</h5>
+      <ul>
+        <li>只做 ① 品类新客，别碰收割</li>
+        <li>包取 30 天窗口，规模宁大勿小</li>
+        <li>目标是攒够 100 个加购</li>
+      </ul>
+    </div>
+    <div class="d3">
+      <h5>成长期（15–45 天）</h5>
+      <ul>
+        <li>① 继续放量，加 ② 竞品拦截</li>
+        <li>④ 高意向单独开一条，控 ROI</li>
+        <li>开始记录各包的首单成本</li>
+      </ul>
+    </div>
+    <div class="d2">
+      <h5>稳定期 / 大促</h5>
+      <ul>
+        <li>④ 收割放量，⑤ 复购同步开</li>
+        <li>③ 内容种草做蓄水</li>
+        <li>⑥ 召回在返场期用</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">顺序错了会怎样</span>
+    新品上来就开 ④ 高意向收割：库里根本没有加购过的人，系统只能去猜，结果把预算烧在泛人群上，还拉高了整店的点击成本。<b>收割包的前提是“有人可收”，没有蓄水就没有收割。</b>
+  </div>
+</section>
+
+<section id="d7">
+  <div class="sec-head">
+    <span class="sec-no">07</span>
+    <h2>与万相台的三种接法<small>人群包建好只是半成品，接错了等于白圈</small></h2>
+  </div>
+
+  <p class="lead">达摩盘里的人群包，必须进到投放后台才有价值。目前有三条主要的接入路径，控制力从强到弱依次是：人群推广自定义 ＞ 关键词人群溢价 ＞ 货品全站推广的人群设置。</p>
+
+  <h3>7.1 三条路径的差别</h3>
+  <table>
+    <thead><tr><th>接入方式</th><th>怎么进</th><th>你能控什么</th><th>适合什么包</th><th>局限</th></tr></thead>
+    <tbody>
+      <tr><td>人群推广 · 自定义推广</td><td>新建计划时选择达摩盘人群包</td><td>人群、创意、出价目标、预算全可控</td><td>收割、竞品、复购、召回</td><td>操作最重，需要一个个建计划</td></tr>
+      <tr><td>关键词推广 · 人群溢价</td><td>计划内设置人群溢价，把包加进去</td><td>溢价系数（通常 10%–30%）</td><td>高意向包、会员包</td><td>只影响搜索流量的竞价强度，不改变谁能看到</td></tr>
+      <tr><td>货品全站推广 · 人群设置</td><td>计划内做人群优选或屏蔽</td><td>优先/屏蔽某类人群</td><td>屏蔽已购、优先高价值</td><td>可选项随后台版本变化，颗粒度比前两者粗</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 人群隔离：最容易忽略的一步</h3>
+  <p>同时开五个计划，如果人群有重叠，系统会在同一个位置对同一个人反复竞价——你花了两份钱，买了同一次曝光。这不是平台的问题，是人群没做隔离。</p>
+  <table>
+    <thead><tr><th>规则</th><th>具体做法</th><th>不做的后果</th></tr></thead>
+    <tbody>
+      <tr><td>拉新包屏蔽老客</td><td>拉新计划里排除“本店已购”</td><td>新客成本虚低，实际在给老客重复曝光</td></tr>
+      <tr><td>收割包只投行为人群</td><td>只放加购/收藏/浏览未购，不放泛兴趣</td><td>收割计划变成第二轮拉新，ROI 直接垮</td></tr>
+      <tr><td>复购包排除近 30 天已购</td><td>差集去掉刚买过的人</td><td>刚买完就再推，转化率低还伤体验</td></tr>
+      <tr><td>同一个人群不进两个计划</td><td>建包时就分成不同时间窗或不同标签</td><td>内部竞价，CPC 被自己抬高</td></tr>
+      <tr><td>大促前统一查重叠</td><td>用人群对比看两个包的重合比例，超 30% 就合并或隔离</td><td>预算重复消耗，报表还看不出问题</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tool">
+    <div class="tool-hd"><span class="ico">检</span><h4>人群包体检：跑满 3 天后，这个包该留还是该停</h4></div>
+    <p class="tool-sub">填入人群包对应的计划数据（可从万相台计划报表直接抄）。输出的频次与渗透率，是判断“投穿了没有”的两个关键数。</p>
+    <div class="tool-body">
+      <div class="field"><label>人群包覆盖人数</label><input id="ck1" type="number" value="50000" min="0"></div>
+      <div class="field"><label>3 天曝光量</label><input id="ck2" type="number" value="180000" min="0"></div>
+      <div class="field"><label>3 天点击量</label><input id="ck3" type="number" value="3600" min="0"></div>
+      <div class="field"><label>3 天成交笔数</label><input id="ck4" type="number" value="36" min="0"></div>
+      <div class="field"><label>3 天花费（元）</label><input id="ck5" type="number" value="1200" min="0"></div>
+      <div class="field"><label>客单价（元）</label><input id="ck6" type="number" value="299" min="0"></div>
+    </div>
+    <div class="tool-actions">
+      <button class="btn" id="ckBtn">体检</button>
+      <button class="btn ghost" id="ckReset">重置</button>
+    </div>
+    <div class="out" id="ckOut"></div>
+  </div>
+</section>
+
+<section id="d8">
+  <div class="sec-head">
+    <span class="sec-no">08</span>
+    <h2>人群包管理规范<small>建十个包只需要一小时，管好它们要一套规矩</small></h2>
+  </div>
+
+  <p class="lead">人群包会越建越多。三个月后打开列表，看到一堆“人群包 1、人群包 2、人群包（副本）”，没人记得里面是什么、谁在投、投过什么结果——这才是达摩盘最常见的死法。<b>管理规范不是洁癖，是为了让效果可追溯。</b></p>
+
+  <h3>8.1 命名：六段式</h3>
+  <div class="kv">
+    <div>结构</div><div><span class="mono">用途_基准_关键标签_时间窗_建包日期_负责人</span></div>
+    <div>示例一</div><div><span class="mono">收割_本店加购未购_15d_20261215_GTG</span></div>
+    <div>示例二</div><div><span class="mono">拉新_纳豆类目_浏览未购_30d_20261215_GTG</span></div>
+    <div>示例三</div><div><span class="mono">复购_历史购买_120d未复购_20261215_GTG</span></div>
+  </div>
+  <p class="t-note">命名里最重要的两段是<b>用途</b>和<b>时间窗</b>。用途决定它该进哪个计划，时间窗决定它什么时候该被淘汰。</p>
+
+  <h3>8.2 更新频率</h3>
+  <table>
+    <thead><tr><th>包类型</th><th>更新频率</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>行为包（加购/收藏/浏览）</td><td>每周一次</td><td>行为衰减快，一周不刷就混入大量已凉人群</td></tr>
+      <tr><td>竞品包</td><td>每两周一次</td><td>竞品人群结构变化相对慢，但竞品在大促期会剧烈变化</td></tr>
+      <tr><td>资产包（AIPL）</td><td>每月一次</td><td>资产口径本身按周期统计，日更没有意义</td></tr>
+      <tr><td>大促包</td><td>蓄水期每 3 天，爆发期每天</td><td>节奏快，人群流转剧烈</td></tr>
+      <tr><td>会员/一方数据包</td><td>跟随 CRM 同步</td><td>取决于你的数据上传频率</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.3 生命周期：五个阶段，一个退役标准</h3>
+  <div class="steps">
+    <div class="step"><b>新建</b><span class="small">按 03 节七步圈好，记下规模与建包日期，先别急着推。</span></div>
+    <div class="step"><b>小预算测试（3–7 天）</b><span class="small">日预算控制在平时的 20%–30%，只看两个数：能不能花完、点击率是否低于账户均值。</span></div>
+    <div class="step"><b>放量</b><span class="small">测试通过后逐步加预算，每次加幅不超过 30%，加完观察 48 小时再动。</span></div>
+    <div class="step"><b>稳定</b><span class="small">进入日常投放，按周记录 ROI 与转化成本，形成这个包的历史基线。</span></div>
+    <div class="step"><b>退役或重建</b><span class="small">连续两周 ROI 低于基线 70%，或转化成本高于账户均值 1.5 倍，就该退役；退役不等于放弃，换时间窗重建一次往往能救回来。</span></div>
+  </div>
+
+  <div class="callout note">
+    <span class="tag">重叠度检查</span>
+    两个包的重合比例超过 <b>30%</b> 时（经验阈值），只有两种处理方式：合并成一个包投一条计划，或者用差集把重叠部分剥离出去。<b>让两个包各自独立、互不干扰，比多建一个包更有价值。</b>
+  </div>
+</section>
+
+<section id="d9">
+  <div class="sec-head">
+    <span class="sec-no">09</span>
+    <h2>洞察工具与 TGI 读法<small>四个工具解决四个不同的问题，别拿一个当万能用</small></h2>
+  </div>
+
+  <p class="lead">达摩盘的洞察部分最容易被误用：明明是要找“哪里能放量”，却跑去看“用户喜欢什么颜色”。<b>工具本身没有错，用错场景才产生无效结论。</b></p>
+
+  <h3>9.1 四个工具，四个问题</h3>
+  <table>
+    <thead><tr><th>工具</th><th>回答的问题</th><th>正确用法</th><th>误用</th></tr></thead>
+    <tbody>
+      <tr><td>人群画像</td><td>这批人是谁：性别、年龄、城市、消费力、类目偏好</td><td>用来对齐创意、模特、价格带、投放时段</td><td>拿画像当圈人依据，越圈越窄</td></tr>
+      <tr><td>竞品人群对比</td><td>我和竞品的人群差在哪</td><td>找差异化标签，决定主打哪个卖点</td><td>只看重合度高低，不看差异标签是什么</td></tr>
+      <tr><td>资产流转（AIPL）</td><td>人在哪一层漏掉了</td><td>定位卡点：A→I 看创意，I→P 看转化</td><td>把流转率当成 KPI 硬压，忽视样本量</td></tr>
+      <tr><td>TGI 浓度</td><td>某特征在这批人里是否显著偏高</td><td>判断人群纯度、找高潜细分</td><td>把 TGI 高等同于人数多、等同于会买</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.2 TGI 怎么读才不跑偏</h3>
+  <div class="kv">
+    <div>TGI 定义</div><div>目标人群中某特征的占比 ÷ 大盘中该特征的占比 × 100</div>
+    <div>TGI = 100</div><div>与大盘一致，没有特殊性</div>
+    <div>TGI &gt; 120</div><div>显著偏高，可作为人群标签或创意方向（经验阈值）</div>
+    <div>TGI &lt; 80</div><div>显著偏低，通常意味着该特征不是这批人的驱动因素</div>
+    <div>常见陷阱</div><div>样本很小时 TGI 波动极大；<b>TGI 是浓度，不是人数</b>——浓度高但基数小，绝对量可能微不足道</div>
+  </div>
+
+  <div class="callout warn">
+    <span class="tag">一个真实的误判</span>
+    “这批人里 40–45 岁女性 TGI 达到 180，太精准了”——但整批只有 3,000 人，按浓度推算不过 700 人。<b>浓度决定“像不像”，规模决定“够不够投”</b>，两个都要看。
+  </div>
+</section>
+
+<section id="d10">
+  <div class="sec-head">
+    <span class="sec-no">10</span>
+    <h2>六个坑与保健品合规<small>前五个是效率问题，最后一个是生死问题</small></h2>
+  </div>
+
+  <h3>10.1 六个高频坑</h3>
+  <table>
+    <thead><tr><th>#</th><th>坑</th><th>表现</th><th>正确做法</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>只看人数不看质量</td><td>包很大，点击率不到 1%，成交寥寥</td><td>同时看规模与 TGI、看历史转化，不追大</td></tr>
+      <tr><td>2</td><td>包建完不更新</td><td>前三天能跑，第七天开始花不出去</td><td>行为包周更，大促前重刷</td></tr>
+      <tr><td>3</td><td>一个包投所有计划</td><td>同一批人在拉新和收割计划里各被买一次</td><td>按角色分包，做人群隔离</td></tr>
+      <tr><td>4</td><td>不做排除</td><td>新客成本虚低，其实是老客在重复曝光</td><td>拉新包一律排除本店已购</td></tr>
+      <tr><td>5</td><td>把达摩盘当报表</td><td>在达摩盘里找“这个包赚了多少”，找不到就放弃</td><td>效果回万相台报表看，达摩盘只负责圈人</td></tr>
+      <tr><td>6</td><td>过度细分</td><td>建了 20 个包，每个几百人，全部跑不动</td><td>控制包数量，单包先过规模门槛</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.2 保健品类的合规红线</h3>
+  <div class="callout risk">
+    <span class="tag">红线</span>
+    <b>不能用人身健康状态、疾病、症状类标签做定向</b>（如“高血压人群”“失眠人群”“三高人群”），这类标签即使后台存在，也不得用于普通食品/保健食品的商业推广定向。人群定向的表述与创意中的功效宣称要分开看：定向合法不代表创意可以宣称疗效。
+  </div>
+  <ul class="clean">
+    <li><b>定向层：</b>只能用类目行为、消费能力、内容兴趣等商业行为标签；不得以疾病、症状、用药、诊疗为条件圈人。</li>
+    <li><b>创意层：</b>不得出现治疗、治愈、替代药物、有效率、专家推荐等表述；不得暗示“吃了就能解决某个病症”。</li>
+    <li><b>人群层：</b>避免向未成年人相关人群定向；孕产妇、慢病人群等敏感群体不做专门定向包。</li>
+    <li><b>数据层：</b>一方数据上传（CRM/会员）需完成授权与合规审核，不得上传含健康诊断信息的字段。</li>
+  </ul>
+  <p class="t-note">以上是通用合规方向，具体执行以你所在类目的最新审核规则与平台政策为准。保健食品还涉及“蓝帽子”标识、广告审查批准文号等资质要求，投放前需逐一核对。</p>
+</section>
+
+<section id="d11">
+  <div class="sec-head">
+    <span class="sec-no">11</span>
+    <h2>30 天上手路径<small>四周时间，从零建到能判断“该留还是该停”</small></h2>
+  </div>
+
+  <h3>11.1 四周节奏</h3>
+  <table>
+    <thead><tr><th>周次</th><th>目标</th><th>具体动作</th><th>产出</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>第 1 周</td><td>把家底盘清</td>
+        <td>看 AIPL 四层规模与流转率；导出近 30 天店铺行为人数；建 3 个基准包（品类新客 / 店铺加购未购 / 历史购买）</td>
+        <td>3 个命名规范的包 + 一张资产现状表</td>
+      </tr>
+      <tr>
+        <td>第 2 周</td><td>跑通链路</td>
+        <td>把“店铺加购未购”推到万相台，自定义推广，稳定投产比，日预算 80–150 元，跑满 3 天不动</td>
+        <td>第一组真实数据：点击率、CPC、加购成本、ROI</td>
+      </tr>
+      <tr>
+        <td>第 3 周</td><td>做对比</td>
+        <td>再加一条“品类新客”计划，扩大新客规模，同样跑 3 天；两条计划做人群隔离</td>
+        <td>拉新与收割两条线的成本对比</td>
+      </tr>
+      <tr>
+        <td>第 4 周</td><td>决定留与停</td>
+        <td>用 07 节体检工具算频次与渗透率；淘汰差的，放量好的；建复购包备用</td>
+        <td>一份人群包淘汰名单 + 下月预算分配</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>11.2 上线前清单</h3>
+  <table>
+    <thead><tr><th>□</th><th>检查项</th><th>不通过怎么办</th></tr></thead>
+    <tbody>
+      <tr><td>□</td><td>人群包规模是否达到用途门槛（拉新 ≥5 万，收割 ≥2 千）</td><td>放宽时间窗或去掉一个收窄标签</td></tr>
+      <tr><td>□</td><td>是否做了排除（已购 / 近 7 天高频触达）</td><td>补差集后重新保存</td></tr>
+      <tr><td>□</td><td>包名是否含用途、时间窗、日期</td><td>按 08 节规范重命名</td></tr>
+      <tr><td>□</td><td>是否与在投人群重叠超过 30%</td><td>合并或做差集剥离</td></tr>
+      <tr><td>□</td><td>出价方式是否与角色匹配（拉新不控 ROI，收割必控 ROI）</td><td>改出价目标，别用一套打天下</td></tr>
+      <tr><td>□</td><td>预算能否在 3 天内花掉 70%</td><td>花不完先查规模，再查出价</td></tr>
+      <tr><td>□</td><td>定向条件里是否含健康/疾病类敏感标签</td><td>立即删除，重新圈</td></tr>
+      <tr><td>□</td><td>是否记录了建包日期与负责人</td><td>补记，方便四周后复盘</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="d12">
+  <div class="sec-head">
+    <span class="sec-no">12</span>
+    <h2>两面看：收益与代价<small>达摩盘不是免费的红利，它把成本换了个地方收</small></h2>
+  </div>
+
+  <div class="dialectic">
+    <div class="d1">
+      <h5>它确实带来的</h5>
+      <ul>
+        <li>把“投谁”从系统黑箱变成可追溯的选择</li>
+        <li>人群资产可复用，不用每次从零猜</li>
+        <li>能把拉新、收割、复购拆开单独算账</li>
+        <li>排除与隔离做得好，能实打实省预算</li>
+      </ul>
+    </div>
+    <div class="d2">
+      <h5>它也在收的代价</h5>
+      <ul>
+        <li>学习成本高，标签逻辑不懂就会圈出没用的包</li>
+        <li>人群有衰减，维护成本是持续的，不是一次性的</li>
+        <li>规模与精准天然对冲，两头都想要往往两头不占</li>
+        <li>标签口径不透明，你无法验证“这批人为什么被选中”</li>
+      </ul>
+    </div>
+    <div class="d3">
+      <h5>中间路线</h5>
+      <ul>
+        <li>只维护 3–5 个核心包，其余交给系统智能圈人</li>
+        <li>拉新用系统（规模优先），收割用手动（精度优先）</li>
+        <li>把达摩盘当“排除工具”用，收益往往比当“筛选工具”更稳</li>
+        <li>每季度清一次包，比每月新建十个更有价值</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <span class="tag">一句话</span>
+    万相台把“投放”变简单了，达摩盘把“选择”变复杂了。这套组合的真实价值不在“更精准”，而在于<b>你终于能说清楚钱花在了哪一群人身上，以及这群人有没有留下来</b>。说不清这两件事，工具再强也只是换个地方烧钱。
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h5>本部分定位</h5><p>达摩盘（阿里妈妈 DMP）的人群方法论整理：标签分类、集合运算、资产模型、推送路径与管理规范。侧重“怎么做决策”，不逐条复述后台菜单。</p></div>
+      <div><h5>时效说明</h5><p>达摩盘标签库、资产模型指标、可推送目标与账户权限随版本调整。文中数值均为经验区间，落地前请以后台实时页面与类目规则为准。</p></div>
+      <div><h5>使用边界</h5><p>不构成效果承诺。人群定向只解决“投给谁”，成交仍取决于价格、详情、评价、竞争与季节。保健品相关定向与创意须符合广告法与平台类目规则。</p></div>
+    </div>
+    <p class="small">整理于 2026 年 12 月 · 与「万相台 AI 无界 · 全场景投放教程」同一文件，顶部可切换。</p>
+  </footer>
+</section>
+
+</main></div></div>
+<div class="credit"><span>外部资料　·　电商腿毛哥排版整理</span><button id="explain">资料说明</button></div></div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="note"><button aria-label="关闭" autofocus>×</button><h2>资料说明</h2><p>原文件《万相台 AI 无界 · 全场景投放教程（2026 版）》收于 2026 年 12 月 21 日。两个入口均可离线切换手册，正文、表格和四个工具沿用原件。使用时请核对平台当前规则。</p><p>外部收集资料，原作者及转载范围待核。电商腿毛哥负责网页排版和导航。</p></dialog>
+<script>const $=s=>document.querySelector(s),all=(s,root=document)=>Array.from(root.querySelectorAll(s))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const narrow=matchMedia('(max-width:980px)'), q=$('#q'),hits=$('#hits'),dir=$('#directory')
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/\s+/g,'')
+function make(tag,cls,text){const el=document.createElement(tag);el.className=cls;if(text!=null)el.textContent=text;return el}
+function openMenu(focus){
+ document.body.classList.add('drawer');$('#shade').hidden=false
+ if(focus)q.focus();else {const active=dir.querySelector('.active,.on');if(active)active.scrollIntoView({block:'nearest'})}
+}
+function closeMenu(){document.body.classList.remove('drawer');$('#shade').hidden=true}
+$('#jumpMenu').onclick=()=>openMenu(false);$('#mobileFind').onclick=()=>openMenu(true)
+$('#shade').onclick=closeMenu;narrow.addEventListener('change',closeMenu)
+$('#about').onclick=$('#explain').onclick=()=>$('#note').showModal()
+$('#note button').onclick=()=>$('#note').close()
+$('#up').onclick=()=>window.scrollTo(0,0)
+window.addEventListener('scroll',()=>$('#up').hidden=scrollY<550,{passive:true})
+function jump(el){
+ closeMenu()
+ const top=parseFloat(getComputedStyle(document.body).getPropertyValue('--offset'))
+ window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-top)
+}
+function mark(el,key){
+ if(!CSS.highlights)return
+ CSS.highlights.delete('query')
+ if(!key)return
+ const ranges=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+ for(let t=w.nextNode();t;t=w.nextNode()){
+  const v=t.data.toLowerCase(),k=key.toLowerCase()
+  for(let i=v.indexOf(k);i>=0;i=v.indexOf(k,i+k.length)){
+   let r=new Range();r.setStart(t,i);r.setEnd(t,i+k.length);ranges.push(r)
+  }
+ }
+ if(ranges.length)CSS.highlights.set('query',new Highlight(...ranges))
+}
+function clearHits(){q.value='';hits.hidden=true;dir.hidden=false;mark(dir,'')}
+function searchWith(getItems){
+ const update=()=>{
+  const word=q.value.trim(),term=norm(word)
+  if(!term){clearHits();return}
+  const list=getItems(term)
+  hits.innerHTML='<div class="sideLabel">找到 '+list.length+' 项<button>清空</button></div>'
+  hits.querySelector('button').onclick=clearHits;hits.hidden=false;dir.hidden=true;hits.scrollTop=0
+  if(!list.length)hits.append(make('p','','没有匹配内容，试试其他关键词。'))
+  list.forEach(a=>{
+   const b=make('button','result',a.t);b.prepend(make('small','',a.desc))
+   b.onclick=()=>{closeMenu();a.go(word)}
+   hits.append(b)
+  })
+  mark(hits,word)
+ }
+ q.oninput=update
+ $('#finder').onsubmit=e=>{e.preventDefault();update();hits.querySelector('button.result')?.click()}
+}
+window.addEventListener('keydown',e=>{
+ if($('dialog[open]'))return
+ if(e.key==='Escape'){if(!hits.hidden)clearHits();else closeMenu()}
+ if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.matches('input,select,textarea')){e.preventDefault();if(narrow.matches)openMenu(true);q.focus()}
+});
+
+/* ========== 工具一：保本 ROI ========== */
+(function(){
+  var m1 = document.getElementById('m1'), m2 = document.getElementById('m2'), m3 = document.getElementById('m3');
+  var out = document.getElementById('roiOut');
+  function fmt(n){ return (Math.round(n*100)/100).toFixed(2); }
+  function calc(){
+    var gm = parseFloat(m1.value)/100;
+    var rf = parseFloat(m2.value)/100;
+    var tr = parseFloat(m3.value)/100;
+    if(!isFinite(gm) || gm <= 0){ out.innerHTML = '<span class="verdict v-stop">毛利率需大于 0</span>'; return; }
+    if(!isFinite(rf) || rf < 0 || rf >= 1){ out.innerHTML = '<span class="verdict v-stop">退款率需在 0～100% 之间</span>'; return; }
+    if(!isFinite(tr)){ tr = 0; }
+
+    var beGross = 1/gm;                       // 总成交口径保本
+    var beNetRaw = (1-rf)/gm;                 // 净成交口径保本（在此之上才不亏）
+    var denom = gm/(1-rf) - tr;               // 目标净利率下的净 ROI 分母
+    var targetNet = denom > 0 ? 1/denom : Infinity;
+
+    var verdict, cls;
+    if(!isFinite(targetNet)){
+      verdict = '目标净利率过高：毛利扣退款后撑不起该利润要求'; cls = 'v-stop';
+    }else if(targetNet > 8){
+      verdict = '利润要求可行，但需要的 ROI 偏高，通常意味着要先修转化或提价'; cls = 'v-warn';
+    }else{
+      verdict = '参数合理，可直接作为计划目标 ROI 的参考下限'; cls = 'v-ok';
+    }
+
+    out.innerHTML =
+      '<span class="verdict '+cls+'">'+verdict+'</span>'+
+      '<div><span class="big">'+(isFinite(targetNet)?fmt(targetNet):'—')+'</span> <span class="muted small">目标净 ROI（达到目标净利率所需）</span></div>'+
+      '<div class="kv2">'+
+        '<span>净成交口径保本</span><span><b>'+fmt(beNetRaw)+'</b> 　低于此线即亏损</span>'+
+        '<span>总成交口径保本</span><span><b>'+fmt(beGross)+'</b> 　不扣退款时的粗算</span>'+
+        '<span>每 100 元花费</span><span>需带回净成交 <b>'+(isFinite(targetNet)?fmt(targetNet*100):'超出可达区间')+'</b> 元</span>'+
+        '<span>换算成总成交</span><span><b>'+(isFinite(targetNet)?fmt(targetNet*100/(1-rf)):'—')+'</b> 元（按退款率 '+m2.value+'% 折算）</span>'+
+      '</div>';
+  }
+  document.getElementById('roiBtn').addEventListener('click', calc);
+  document.getElementById('roiReset').addEventListener('click', function(){ m1.value=35; m2.value=12; m3.value=5; calc(); });
+  [m1,m2,m3].forEach(function(el){ el.addEventListener('input', calc); });
+  calc();
+})();
+
+/* ========== 工具二：阶段与保障 ========== */
+(function(){
+  var p1=document.getElementById('p1'), p2=document.getElementById('p2'), p3=document.getElementById('p3'),
+      p4=document.getElementById('p4'), p5=document.getElementById('p5');
+  var out = document.getElementById('stOut');
+  function run(){
+    var n = parseInt(p1.value,10)||0;
+    var cost = parseFloat(p2.value)||0;
+    var op = p3.value;
+    var acted = op !== 'none';
+    var pauseBlock = (op === 'pause');
+    var roiHigh = parseInt(p4.value,10);
+    var ratio = parseFloat(p5.value);
+
+    var stage, cls, why;
+    if(acted){
+      stage='效果调整期'; cls='v-warn';
+      why='今天有触发动作（暂停 / 删除 / 切换出价方式或目标 / 一键起量），计划被打回调整期；24 小时无新操作后会重新判定。';
+    }else if(n>=20 && cost>=200){
+      stage='稳定投放期'; cls='v-ok';
+      why='近 7 天净成交 '+n+' 笔 ≥ 20，消耗 '+cost+' 元 ≥ 200 元，且无触发动作。';
+    }else{
+      stage='数据积累期'; cls='v-warn';
+      why='未同时满足「净成交 ≥ 20 笔」与「消耗 ≥ 200 元」，计划仍在积累数据。';
+    }
+
+    var checks = [];
+    checks.push(['出价 ≤ 系统推荐值', roiHigh===0, roiHigh===0?'满足':'不满足：设到推荐值之上即失去保障']);
+    checks.push(['当天处于稳定投放期', stage==='稳定投放期', stage==='稳定投放期'?'满足':'当天不在稳定期']);
+    checks.push(['当天无暂停 / 删除，未改最大化', !pauseBlock, pauseBlock?'不满足：当天有暂停、删除或改为最大化拿量':'满足']);
+    checks.push(['实际 ROI < 目标 × 70%', isFinite(ratio) && ratio < 0.7, (ratio<0.7)?'触发赔付条件':'未触发（'+ (isFinite(ratio)?ratio.toFixed(2):'—') +' ≥ 0.70）']);
+
+    var okAll = checks.every(function(c){ return c[1]; });
+    checks.push(['结论', okAll, okAll?'满足全部条件，可获赔付（30 天内仅一次）':'尚不满足全部条件']);
+
+    out.innerHTML =
+      '<span class="verdict '+cls+'">当前阶段：'+stage+'</span>'+
+      '<div class="small muted" style="margin-bottom:10px">'+why+'</div>'+
+      '<div class="kv2">'+ checks.map(function(c){
+        return '<span>'+c[0]+'</span><span style="color:'+(c[1]?'#0e7a5b':'#bd3025')+'">'+c[2]+'</span>';
+      }).join('') + '</div>';
+  }
+  document.getElementById('stBtn').addEventListener('click', run);
+  [p1,p2,p3,p4,p5].forEach(function(el){ el.addEventListener('change', run); });
+  run();
+})();
+
+/* ========== 工具三：互斥 ========== */
+(function(){
+  var x1=document.getElementById('x1'), x2=document.getElementById('x2');
+  var out = document.getElementById('xOut');
+  var label = {
+    none:'没有在投计划', kw:'关键词推广', crowd:'人群推广', item:'全站推 · 商品推广',
+    shop:'全店智能', group:'全店分组', pkg:'全站推套餐包'
+  };
+  var full = { item:'全站推 · 商品推广', shop:'全店智能', group:'全店分组', pkg:'全站推套餐包' };
+  function isFull(v){ return full[v] ? true : false; }
+
+  function run(){
+    var s = x1.value, a = x2.value;
+    var html = '';
+    if(s === 'none'){
+      html = '<span class="verdict v-ok">无互斥</span><div class="small muted">该商品当前无在投计划，可自由选择场景（注意套餐包仍建议优先规划，避免后续被人词计划占用）。</div>';
+      out.innerHTML = html; return;
+    }
+    if(s === 'pkg'){
+      if(a === 'kw' || a === 'crowd'){
+        html = '<span class="verdict v-stop">硬拦截 · 无法添加</span><div class="small muted">商品正在全站推套餐包投放（含待支付、等待追加），人 / 词场景无法添加该商品。系统会提示等待套餐投放结束。套餐包的互斥优先级最高。</div>';
+        out.innerHTML = html; return;
+      }
+      html = (a === 'pkg')
+        ? '<span class="verdict v-warn">重复投放</span><div class="small muted">同一商品在全站推范围内只能有一条计划，套餐包也不例外。要追加投放请等当前套餐结束或直接追加套餐预算，不要另建一条。</div>'
+        : '<span class="verdict v-warn">场景内互斥</span><div class="small muted">同一商品在全站推范围内仅一条计划在投。继续新建「'+label[a]+'」会暂停套餐包计划，且套餐包属于长周期预算，中断成本较高，建议优先等套餐结束。</div>';
+      out.innerHTML = html; return;
+    }
+    if(a === 'pkg'){
+      if(s === 'kw' || s === 'crowd'){
+        html = '<span class="verdict v-stop">双向硬拦截 · 需先暂停</span><div class="small muted">商品已在「'+label[s]+'」有投放计划，创建套餐包前必须先暂停该计划，否则无法创建。注意：暂停后请自行确认原计划的预算与数据留存。</div>';
+        out.innerHTML = html; return;
+      }
+      html = '<span class="verdict v-warn">场景内互斥</span><div class="small muted">商品已在「'+label[s]+'」投放，同商品仅一条全站推计划。建套餐包会暂停原计划，且套餐包按长周期锁预算，切换前请评估历史数据损失。</div>';
+      out.innerHTML = html; return;
+    }
+    if(isFull(s) && isFull(a)){
+      html = '<span class="verdict v-warn">全站推场景内互斥</span><div class="small muted">同一商品只能有一条全站推计划处于投放中。继续新建「'+label[a]+'」会暂停「'+label[s]+'」，且<b>被暂停的计划不会自动恢复</b>，需手动重启。</div>';
+      out.innerHTML = html; return;
+    }
+    if(isFull(s) && (a === 'kw' || a === 'crowd')){
+      html = '<span class="verdict v-stop">跨场景互斥</span><div class="small muted">商品在「'+label[s]+'」投放中，新建「'+label[a]+'」会触发跨场景互斥并暂停全站推计划。全站推交付的是商品整体 GMV，中途打断会丢失学习结果，建议先评估哪边 GMV 贡献更大。</div>';
+      out.innerHTML = html; return;
+    }
+    if((s === 'kw' || s === 'crowd') && isFull(a)){
+      html = '<span class="verdict v-stop">跨场景互斥</span><div class="small muted">商品在「'+label[s]+'」在投，新建「'+label[a]+'」会暂停原计划。若确定要转全站推，建议先记录原计划 7 天数据，再切换，避免后续无法对比。</div>';
+      out.innerHTML = html; return;
+    }
+    if(s === a){
+      html = '<span class="verdict v-ok">同场景内不互斥</span><div class="small muted">「'+label[s]+'」场景内可以建多条计划，只受计划数上限约束，不存在“一个商品只能一条”的限制——那条规则只属于全站推。</div>';
+      out.innerHTML = html; return;
+    }
+    /* 关键词 ↔ 人群 */
+    html = '<span class="verdict v-ok">不互斥</span><div class="small muted">关键词推广与人群推广之间不互斥，可同时投放。注意两者归因为末次触点，成交不会重复计算，报表加总时不要简单相加。</div>';
+    out.innerHTML = html;
+  }
+  document.getElementById('xBtn').addEventListener('click', run);
+  [x1,x2].forEach(function(el){ el.addEventListener('change', run); });
+  run();
+})();
+/* ========== 达摩盘：人群包体检 ========== */
+(function(){
+  var out = document.getElementById('ckOut');
+  if(!out) return;
+  var ids = ['ck1','ck2','ck3','ck4','ck5','ck6'];
+  var el = {};
+  ids.forEach(function(id){ el[id] = document.getElementById(id); });
+  var DEF = {ck1:50000, ck2:180000, ck3:3600, ck4:36, ck5:1200, ck6:299};
+  function num(id){ var v = parseFloat(el[id].value); return isFinite(v) ? v : 0; }
+  function fmt(n,d){ if(!isFinite(n)) return '—'; var p = Math.pow(10,d); return (Math.round(n*p)/p).toFixed(d); }
+  function run(){
+    var size = num('ck1'), imp = num('ck2'), clk = num('ck3'),
+        ord = num('ck4'), cost = num('ck5'), aov = num('ck6');
+    if(size <= 0 || imp <= 0){
+      out.innerHTML = '<span class="verdict v-stop">覆盖人数与曝光量需大于 0</span>';
+      return;
+    }
+    var ctr  = imp > 0 ? clk/imp*100 : 0;
+    var cvr  = clk > 0 ? ord/clk*100 : 0;
+    var cpc  = clk > 0 ? cost/clk : 0;
+    var cpm  = imp > 0 ? cost/imp*1000 : 0;
+    var cpa  = ord > 0 ? cost/ord : 0;
+    var gmv  = ord * aov;
+    var roi  = cost > 0 ? gmv/cost : 0;
+    var freq = size > 0 ? imp/size : 0;
+
+    var verdict, cls;
+    if(freq > 8){ verdict = '频次过高 · 人群可能已投穿'; cls = 'v-stop'; }
+    else if(roi >= 3 && ctr >= 0.8){ verdict = '表现优秀 · 可放量'; cls = 'v-ok'; }
+    else if(roi >= 1.5){ verdict = '可维持 · 暂不放量'; cls = 'v-warn'; }
+    else { verdict = '投产偏低 · 建议换包或停投'; cls = 'v-stop'; }
+
+    var flags = [];
+    if(size < 5000) flags.push('覆盖规模不足 5,000 人，系统学习样本可能不够，先放宽一个条件。');
+    if(ctr < 0.8) flags.push('点击率低于 0.8%，先查创意与人群匹配，而不是先加价。');
+    if(freq > 8) flags.push('平均曝光频次偏高（估算值），同一批人被反复触达，建议降压或补新包。');
+    if(cvr < 1 && clk > 0) flags.push('点击转化率低于 1%，问题多在价格、详情页或信任背书。');
+    if(roi < 1.5) flags.push('投产低于 1.5，加预算解决不了转化，先换包或改出价目标。');
+    if(roi >= 3 && freq <= 8) flags.push('投产达标且频次健康，可按每次 30% 幅度逐步放量，加完观察 48 小时。');
+
+    out.innerHTML =
+      '<span class="verdict '+cls+'">'+verdict+'</span>'+
+      '<div><span class="big">'+fmt(roi,2)+'</span> <span class="muted small">ROI（成交额 ÷ 花费）</span></div>'+
+      '<div class="kv2">'+
+        '<span>点击率 CTR</span><span>'+fmt(ctr,2)+'%</span>'+
+        '<span>点击转化率 CVR</span><span>'+fmt(cvr,2)+'%</span>'+
+        '<span>平均点击成本</span><span>'+fmt(cpc,2)+' 元</span>'+
+        '<span>千次曝光成本</span><span>'+fmt(cpm,2)+' 元</span>'+
+        '<span>单笔成交成本</span><span>'+(cpa>0?fmt(cpa,0)+' 元':'—')+'</span>'+
+        '<span>平均曝光频次（估算）</span><span>'+fmt(freq,1)+' 次/人</span>'+
+        '<span>3 天成交额</span><span>'+fmt(gmv,0)+' 元</span>'+
+      '</div>'+
+      (flags.length ? '<ul class="clean" style="margin-top:10px">'+ flags.map(function(f){ return '<li class="small">'+f+'</li>'; }).join('') +'</ul>' : '');
+  }
+  document.getElementById('ckBtn').addEventListener('click', run);
+  document.getElementById('ckReset').addEventListener('click', function(){
+    ids.forEach(function(id){ el[id].value = DEF[id]; });
+    run();
+  });
+  ids.forEach(function(id){ el[id].addEventListener('input', run); });
+  run();
+})();
+
+const entry="dmp";
+
+const books={
+ wxt:{title:'万相台 AI 无界 · 投放教程',sub:'天猫 / 淘宝商家全场景实操手册',toc:$('#toc'),code:'s',tools:['保本 ROI','阶段与保障','互斥自查']},
+ dmp:{title:'达摩盘 · 人群资产教程',sub:'标签 / 圈人 / 资产 / 推送投放',toc:$('#toc-dmp'),code:'d',tools:['人群包体检']}
+}
+let mode,active,book
+const docs=[]
+for(const [m,o] of Object.entries(books)){
+ o.el=$('#view-'+m);o.sections=all('section',o.el);o.links=all('a',o.toc)
+ o.sections.forEach((sec,i)=>{
+  docs.push({m,sec,i,title:o.links[i].lastElementChild.textContent,t:norm(sec.textContent)})
+  o.links[i].onclick=e=>{e.preventDefault();clearHits();visit(sec.id)}
+ })
+ all('.tool',o.el).forEach((el,i)=>el.id=o.code+'tool'+i)
+ all('table',o.el).forEach(t=>{
+  const a=make('div','tableClip');a.tabIndex=0;t.before(a);a.append(t)
+ })
+}
+function select(m){
+ if(mode===m)return
+ mode=m;book=books[m];active=-1
+ document.title=book.title+' · 运营之旅'
+ for(const [k,o] of Object.entries(books)){o.el.hidden=o.toc.hidden=k!==m}
+ $('#kicker').textContent=book.el.querySelector('.hero-k').textContent
+ $('#bookName').textContent=book.title
+ $('#bookSub').textContent=book.sub+'　·　快照 2026.12'
+ all('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+ $('#fast').replaceChildren()
+ book.tools.forEach((t,i)=>{
+  const b=make('button','',t);b.onclick=()=>{clearHits();visit(book.code+'tool'+i)}
+  $('#fast').append(b)
+ })
+ dir.scrollTop=0
+}
+function track(){
+ let i=book.sections.findLastIndex(e=>e.getBoundingClientRect().top<=105)
+ if(i<0)i=0
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=book.links.length-1
+ if(i===active)return
+ active=i;book.links.forEach((l,k)=>{l.classList.toggle('on',k===i);if(k===i)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})
+ const link=book.links[i];$('#now').textContent=link.lastElementChild.textContent
+ if(!narrow.matches&&!dir.hidden){
+  const r=link.getBoundingClientRect(),p=dir.getBoundingClientRect()
+  if(r.bottom>p.bottom||r.top<p.top)dir.scrollTop+=r.top-p.top-80
+ }
+}
+function visit(id,push=true){
+ const m=id==='dmp'||/^d(?:tool)?\d+$/.test(id)?'dmp':id==='wxt'||/^s(?:tool)?\d+$/.test(id)?'wxt':entry
+ const el=document.getElementById(id)
+ select(m);closeMenu()
+ if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id)
+ if(el&&book.el.contains(el))jump(el);else scrollTo(0,0)
+ track()
+}
+all('#modes button').forEach(b=>b.onclick=()=>{clearHits();visit(b.dataset.mode)})
+window.addEventListener('scroll',track,{passive:true})
+window.addEventListener('popstate',()=>{clearHits();visit(location.hash.slice(1),false)})
+searchWith(term=>docs.filter(d=>d.t.includes(term)||norm(d.title).includes(term)).sort((a,b)=>(Number(norm(b.title).includes(term))-Number(norm(a.title).includes(term)))*2+Number(b.m===mode)-Number(a.m===mode)).map(d=>({
+ t:d.title,desc:(d.m==='dmp'?'达摩盘':'万相台')+' · '+String(d.i).padStart(2,'0'),
+ go:word=>{visit(d.sec.id);mark(d.sec,word)
+ const target=all('h2,h3,h4,p,td,li,.tool-hd',d.sec).find(el=>norm(el.textContent).includes(term))
+ if(target&&!target.matches('h2')&&target.getBoundingClientRect().top>innerHeight*.72)jump(target.closest('.tool,table')||target)
+ }
+})))
+visit(location.hash.slice(1)||entry,false)</script></body></html>

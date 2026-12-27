@@ -1,5 +1,5 @@
 (()=>{
-const {items,names,search,unpacked}=/*INDEX*/
+const {items,names,search,unpacked,web}=/*INDEX*/
 const $=s=>document.querySelector(s), field=$('#search')
 const icons={
  book:'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
@@ -28,9 +28,10 @@ function show(){
  $('#shelf').innerHTML=selected.map(item=>{
   const file=encodeURIComponent(item.filename)
   const chapter=[[/年度复盘/,'tool-8'],[/流量结构/,'tool-3'],[/转化漏斗/,'tool-4'],[/动作前五问/,'tool-1'],[/有访客/,'ask-3'],[/点击率低/,'ask-4'],[/有销量/,'ask-5'],[/主推款/,'ask-6'],[/复盘后/,'ask-7'],[/销售额|营业额|下滑|下降/,'ask-1'],[/利润/,'tool-2'],[/复盘|sop/,'tool-7'],[/转化/,'ask-3'],[/流量/,'ask-2'],[/主图|点击率/,'read-4.3'],[/详情页/,'read-4.4'],[/sku/,'tool-5'],[/爆款/,'read-05']].find(([key])=>key.test(query))
-  const route=item.id==='handbook'&&chapter?'#'+chapter[1]:item.id==='soutui'&&row>=0?'#item-'+row:item.id==='doubao'&&has?'&q='+encodeURIComponent(query):''
-  const filename=local?item.filename.slice(0,-5)+'.zip':item.filename
-  const downloadURL=(local?'单页下载/':'')+encodeURIComponent(filename)
+  const route=item.id==='handbook'&&chapter?'#'+chapter[1]:item.id==='soutui'&&row>=0?'#item-'+row:item.id==='guesslike'&&query?'&industry='+encodeURIComponent(query):item.id==='doubao'&&has?'&q='+encodeURIComponent(query):''
+  const packed=local||web
+  const filename=packed?item.filename.slice(0,-5)+'.zip':item.filename
+  const downloadURL=item.download||(packed?'单页下载/':'')+encodeURIComponent(filename)
   const url=file+'?library=1'+route
   return `<article class="listing" data-id="${item.id}">
    <a class="read" href="${url}">
@@ -39,7 +40,7 @@ function show(){
    </a>
    <span class="meta">${esc(item.detail)}</span>
    <div class="operations"><a class="open" href="${url}" aria-label="查看${esc(item.name)}">在线查看 <span>↗</span></a>
-    ${unpacked?`<span class="cached">独立 HTML · ${esc(item.size)}</span>`:`<a class="single" download="${esc(filename)}" href="${downloadURL}" aria-label="下载${esc(item.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>${local?'单页 ZIP':'下载 HTML'} <small>${esc(local?item.packedSize:item.size)}</small></a>`}
+    ${unpacked?`<span class="cached">独立 HTML · ${esc(item.size)}</span>`:`<a class="single" download="${esc(filename)}" href="${downloadURL}" aria-label="下载${esc(item.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>${packed?'单页 ZIP':'下载 HTML'} <small>${esc(packed?item.packedSize:item.size)}</small></a>`}
    </div></article>`
  }).join('')||'<div class="nothing">没有找到匹配的资料。<button id="reset">查看全部</button></div>'
  if(location.protocol==='file:')for(const el of document.querySelectorAll('.open'))el.firstChild.textContent='打开查看 '

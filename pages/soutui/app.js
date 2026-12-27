@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const {sources,groups,rows,shots,views,docs,extra,total}=/*DATA*/;
+const {sources,groups,rows,shots,views,docs,extra,total,web}=/*DATA*/;
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const root=$('#lookup');
 const paths={photo:'M3 5h4l2-2h6l2 2h4v15H3z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M18.5 8h.01',go:'M6 18 18 6M7 6h11v11',chev:'m9 6 6 6-6 6',search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5l5 5',copy:'M9 9h11v12H9z M15 6V3H4v12h2',tick:'m5 12 4 4L19 6',x:'m6 6 12 12m0-12L6 18',book:'M12 6c-3-2-6-2-9-2v15c3 0 6 0 9 2 3-2 6-2 9-2V4c-3 0-6 0-9 2v15',menu:'M4 6h16M4 12h16M4 18h16',print:'M7 7V3h10v4M7 17H3V8h18v9h-4m-10-4h10v8H7z'};
@@ -38,7 +38,7 @@ function showTree(){
    return ranks.every(Boolean)?ranks.reduce((a,b)=>a+b):0;
   };
   matches=rows.filter(rank).sort((a,b)=>rank(b)-rank(a));
-  const routes=[['basic','通用标准',basic.map(s=>s.textContent).join('')+' 白底图 促销 打标 价格 优惠券 牛皮癣 过曝 赠品 权益 标价'],['plus','多品与视频','视频 多品 组品 挂品 封面 多件 口播 挂链 同款换色'],['publish','发布与复盘','千牛 上传 规格 数量 尺寸 比例 7日 30日 生意参谋 素材管理 编辑 重复 诊断 上限 流量 转化 发布要求 复盘'],['docs','官方文档',Object.values(sources).map(s=>s.title).join(' ')]].filter(([,t,v])=>words.every(w=>norm(t+v).includes(w)));
+  const routes=[['basic','通用标准',basic.map(s=>s.textContent).join('')+' 白底图 促销 打标 价格 优惠券 牛皮癣 过曝 赠品 权益 标价'],['plus','多品与视频','视频 多品 组品 挂品 封面 多件 口播 挂链 同款换色'],['publish','发布与复盘','千牛 种草素材 素材中心 催审 申诉 导入失败 待优化 素材测试 更多筛选 素材补充 猜你喜欢 上传 规格 数量 尺寸 比例 7日 30日 生意参谋 素材管理 编辑 重复 诊断 上限 流量 转化 发布要求 复盘'],['docs','官方文档',Object.values(sources).map(s=>s.title).join(' ')]].filter(([,t,v])=>words.every(w=>norm(t+v).includes(w)));
   const extra=routes.map(([id,t])=>`<button data-tab="${id}" class="match"><small>相关资料</small><strong>${t} →</strong></button>`).join('');
   tree.innerHTML=`<div class="results" aria-live="polite">${matches.length} 个类目${matches.length?' · 回车查看首项':''}</div>`+(matches.length?
   matches.map(x=>`<button data-id="${x.id}" class="match${current===x?' selected':''}"><small>${groups[x.group].name}</small><strong>${x.title}</strong></button>`).join('')+extra:
@@ -52,6 +52,7 @@ function showTree(){
 }
 const cache=new Map()
 function photo(h){
+ if(web)return 'media/soutui/'+h+'.webp'
  if(!cache.has(h)){
   const s=document.getElementById('p-'+h)
   if(!s)throw new Error('没有找到内嵌图片 '+h)
@@ -67,7 +68,7 @@ root.append(viewer)
 function loadImage(img){
  const h=img.dataset.h
  if(!h||!img.isConnected)return
- if(!document.getElementById('p-'+h)&&document.readyState==='loading'){
+ if(!web&&!document.getElementById('p-'+h)&&document.readyState==='loading'){
   img.setAttribute('aria-busy','true')
   document.addEventListener('DOMContentLoaded',()=>loadImage(img),{once:true})
   return
@@ -184,8 +185,8 @@ function publishing(){
  ['06','单条素材怎么看','在搜推素材里按商品或素材筛选，查看单日、7 日、30 日的曝光、浏览、点击率和转化。图文和视频分开看，推荐和搜索也分开看。智能诊断会把昨日表现和近 7 日均值等数据放到一起。'],
  ['07','同一商品的图怎么比','生意参谋 → 流量 → 推荐分析 → 商品素材。找到同一款商品，比较千牛基础素材、搜推素材、光合等不同来源的表现。先对齐日期和场域，再看哪张图带来浏览和成交。']
  ]
- info.innerHTML=`<div class="sectiontitle"><h2>发布与复盘</h2><p>按 2026 年版发布指南整理。活动规则和可用功能以你的千牛页面为准。</p></div>
- <section class="refbox steps">${blocks.map(([i,t,v])=>`<div><span>${i}</span><section><h3>${t}</h3><p>${v}</p></section></div>`).join('')}<div class="links">${src('发布','核对发布指南')}</div></section>`
+ info.innerHTML=`<div class="sectiontitle"><h2>发布与复盘</h2><p>按 2026 年版搜推指南整理，千牛操作另列白皮书日期。活动规则和可用功能以你的千牛页面为准。</p></div>
+ /*HELP*/<section class="refbox steps">${blocks.map(([i,t,v])=>`<div><span>${i}</span><section><h3>${t}</h3><p>${v}</p></section></div>`).join('')}<div class="links">${src('发布','核对发布指南')}</div></section>`
  infoTiles(48,'官方示意图 · 上传规范与展示场景')
 }
 function videoTips(){
@@ -237,7 +238,7 @@ function infoPage(){
  [['多品','一篇挂多件商品','至少关联两件商品，用一个用途、风格或场景把商品串起来。','封面展示多件时，后面的组图要能找到这些商品。封面只有一件时，每张图也要和对应链接一致。','同款换色、重复挂同一件、图里找不到所挂商品，都是文档列出的反例。','比如做早餐搭配，把面粉和烤模分别拍清楚，每张子图都指向相应商品。'],['视频','封面和视频都要过关','封面按所属行业的图文要求看。视频本身也达到精选要求，整体才有机会评为精选。','尽早让商品出镜，用真实的使用过程、多个角度或实际测试解释商品。','别让剧情盖过商品。检查画面卡顿、字幕截断、口播夸大和重复镜头。','拍咖啡冲泡，封面先让人认出产品。视频里从拆袋拍到注水，再展示萃取过程。']].map(([k,h,a,b,c,d])=>`<section class="refbox"><div class="spread"><h3>${h}</h3>${src(k,'官方原文')}</div><ul>${[a,b,c].map(v=>`<li>${v}</li>`).join('')}</ul><p>举个例子　${d}</p></section>`).join('');videoTips();return;
  }
  if(selectedTab==='docs'){
- info.innerHTML=`<div class="sectiontitle"><h2>官方文档目录</h2><p>来自阿里巴巴「猜你喜欢-商家通用」知识库。核对了 27 页，${total?'按原文件去重收录 '+total.toLocaleString('zh-CN')+' 张图，包括图文案例、封面和补充图。':'此版收录文字要点。'}另列操作、视频和课程入口，点击标题可联网看原文。</p></div>`+
+ info.innerHTML=`<div class="sectiontitle"><h2>官方文档目录</h2><p>来自阿里巴巴「猜你喜欢-商家通用」知识库。核对了 27 页，${total?'按原文件去重收录 '+total.toLocaleString('zh-CN')+' 张图，包括图文案例、封面和补充图。':'此版收录文字要点。'}另列操作、视频和课程入口，点击标题可联网看原文。</p></div>/*HELP*/`+
  [['通用与发布',['通用','发布','多品','视频']],['行业图文标准',groups.slice(0,13).map(g=>g.name)],['专项标准与案例',docs.slice(4).filter(k=>!groups.some(g=>g.name===k))],['发布操作与数据',extra.发布导航],['分行业视频与课程',extra.视频导航]].map(([name,list])=>`<section class="refbox"><h3>${name}</h3><div class="docgrid">${renderLinks(list)}</div></section>`).join('');return;
  }
 }
