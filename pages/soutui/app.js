@@ -194,6 +194,14 @@ function videoTips(){
  infoTiles(47,'官方视频封面示例')
  infoTiles(46,'多品图文 · 官方封面与组图')
 }
+function originalLinks(x){
+ const main=x.refs[0]
+ const extra=x.refs.find(k=>['食品案例','运动案例','美妆','家清','母婴','童装','内衣'].includes(k))
+ const links=[src(main,main==='通用'?'官方通用标准':'官方行业标准')]
+ if(extra)links.push(src(extra,extra==='内衣'?'内衣细则':'官方案例'))
+ else if(main!=='通用')links.push(src('通用','通用标准与案例'))
+ return '<div class="guideSource">'+links.join('')+'</div>'
+}
 function showDetail(){
  const x=current,g=groups[x.group];
  $('#picked').innerHTML=`<span class="crumb"><span>${g.index===13?'通用案例 · ':''}${g.name}</span>${ico('chev',14)}<b>${x.title}</b></span>${ico('chev',14)}`;
@@ -201,12 +209,12 @@ function showDetail(){
  let todo=checks.get(x.id)||new Set();checks.set(x.id,todo);
  const hints=['主角和链接一致','场景或参数有用','颜色和效果真实','无价格与遮挡'];
  detail.innerHTML=`<div class="sheet"><div class="hero">
- <div class="intro"><h2>${x.tip}</h2></div></div>
+ <div class="intro"><h2>${x.tip}</h2>${total?"":originalLinks(x)}</div></div>
  <section id="gallery" aria-label="官方图例对照"></section>
  <div class="compare">${col(true,'选图要点',x.yes)}${col(false,'常见反例',x.no)}</div>
  <div class="brief"><div class="spread"><h3>给美工的拍摄建议</h3><button id="copy">${ico('copy',16)}复制给美工</button></div><p>${x.example}</p><div class="hint">个人示例，按实际商品调整</div></div>
  <div class="review"><div class="spread"><h3>发布前自查 <small id="cnt"></small></h3><button id="reset">重置</button></div><div class="ticks">${hints.map((t,i)=>`<label><input type="checkbox" data-tick="${i}" ${todo.has(i)?'checked':''}>${t}</label>`).join('')}</div></div>
- </div><div class="refbox"><h3>${ico('book')} 对照原文</h3><div class="links">${renderLinks([...new Set([...x.refs,'通用'])])}</div><p>上方为文档要点与拍摄建议。商品词用于定位行业，未必有同名单独标准。左右两栏按原文分类，各自去重，含正面参考、推荐拍法和问题示例。图片来自同类目或同行业，可能是不同商品。临时活动要求请核对原文。</p></div>`;
+ </div><div class="refbox"><h3>${ico('book')} 对照原文</h3><div class="links">${renderLinks([...new Set([...x.refs,'通用'])])}</div><p>上方为文档要点与拍摄建议。商品词用于定位行业，未必有同名单独标准。${total?'左右两栏按原文分类，各自去重，含正面参考、推荐拍法和问题示例。图片来自同类目或同行业，可能是不同商品。':'查看精选图与非精选图，请打开对应官方文档。'}临时活动要求请核对原文。</p></div>`;
  if(total)drawGallery();else $('#gallery').hidden=true;updateCount();
 }
 function updateCount(){$('#cnt').textContent=checks.get(current.id).size+' / 4'}

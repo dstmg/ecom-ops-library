@@ -114,3 +114,6 @@ body.sideopen{overflow:hidden}.workspace{display:block}
 }
 @media(max-width:360px){.ticks{display:flex;flex-direction:column}#lookup .tabbar small,#lookup #choose span{display:none}#lookup #choose{justify-content:space-between}}
 @media print{#sidebar,.tabbar,#choose,#copy,#reset,.credit{display:none!important}.workspace{display:block}#lookup .wrap{width:100%}.sheet{break-inside:auto}.half,.brief,.review,.refbox,.hero{break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#lookup .guideSource{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin:10px 14px 0 0}
+#lookup .guideSource a{display:inline-flex;align-items:center;gap:3px;color:var(--blue-dark);font-size:14px;line-height:1.85;text-decoration:none}
+#lookup .guideSource a:hover{text-decoration:underline}

@@ -80,6 +80,11 @@ def preview(browser, base, w, screens, verify_all=False):
             page.evaluate("n=>location.hash='item-'+n",row['id'])
             page.wait_for_function("s=>document.querySelector('.crumb b').textContent===s",arg=row['title'])
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),row['title']
+            if not has_pictures:
+                links=page.locator('.guideSource a')
+                assert links.count()>=1
+                assert links.first.get_attribute('href').startswith('https://alidocs.dingtalk.com/')
+                assert '左右两栏' not in page.locator('.refbox').inner_text()
             if has_pictures:
                 counts=page.evaluate("""()=>[...document.querySelectorAll('.lane')].map((el,i)=>{
                     const expected=parseInt(document.querySelectorAll('.lanehead span')[i].textContent)
