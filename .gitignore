@@ -10,6 +10,7 @@ dist/
 *.webp
 *.jpg
 *.png
+!assets/cover.png
 *.jsonl
 *.zip
 !docs/运营之旅电商资料库.zip
