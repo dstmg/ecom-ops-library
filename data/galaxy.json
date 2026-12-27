@@ -1,0 +1,34 @@
+[
+  {
+    "file": "white.png",
+    "source": "https://img.alicdn.com/imgextra/i4/O1CN01BBSkMt1EP8pKgmYS5_!!6000000000343-2-tps-1270-8407.png",
+    "sha256": "28ac3323ebd6165b17d6ab2873823a84d697557be0dd62c17dd3f9d0b27feb85",
+    "name": "白底图",
+    "spec": "800 × 800 px · PNG / JPG · 72 dpi · 小于 3M",
+    "note": "用纯白底（#FFFFFF），保留商品完整轮廓。按商品形状看四周、上下、左右或对角顶边的示例。组合装和特殊行业请翻到原图末尾看例外。"
+  },
+  {
+    "file": "transparent.png",
+    "source": "https://img.alicdn.com/imgextra/i1/O1CN01gK1ayN21ayEJPmBUi_!!6000000007002-2-tps-1270-5455.png",
+    "sha256": "a7c60dcd9c38a8794e9494ef610c91751cbb39430a3a60c85e9d44215606fdf9",
+    "name": "透明图",
+    "spec": "800 × 800 px · PNG · 72 dpi · 小于 3M",
+    "note": "背景要透明。圆形和方形商品尽量撑满画面，竖长商品看上下顶边，横长商品看左右顶边。下图用椅子、篮球、手机和鞋子对照。"
+  },
+  {
+    "file": "scene.png",
+    "source": "https://img.alicdn.com/imgextra/i1/O1CN01LHiF0k1lbr8rigcQX_!!6000000004838-2-tps-1270-3994.png",
+    "sha256": "12b948ff2bcdc0b04470c033865cafff833e79795b3d6fbdf5c138268289f14d",
+    "name": "场景图",
+    "spec": "800 × 800 px · JPG / PNG · 72 dpi",
+    "note": "用干净的氛围背景，主体清楚居中，构图饱满。避开白底、拼图、合成图、偏色和过度曝光，不加文字、标志或水印。"
+  },
+  {
+    "file": "portrait.png",
+    "source": "https://img.alicdn.com/imgextra/i1/O1CN01VPJ7NW1YyfrsyTjvq_!!6000000003128-2-tps-1270-4677.png",
+    "sha256": "dee543a346cea3efcd8a9270e670f1cdf031323778a53e85101ad6e4e0b5f367",
+    "name": "场景长图",
+    "spec": "800 × 1200 px · JPG · 小于 3M",
+    "note": "主要用于男装、女装、运动装、童装和孕妇装。使用实拍场景或模特图，避免衣架、局部摆拍、拉伸变形、拼接、白边、暗角和文字水印。"
+  }
+]

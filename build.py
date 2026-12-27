@@ -18,7 +18,7 @@ TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 DATA = ROOT / 'data'
 MEDIA = ROOT / 'docs' / 'media'
-RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.2/'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.3/'
 
 
 def read(path):
@@ -137,7 +137,15 @@ def write_guide(path, nav, data, extras, images):
     if not data.get('web'):
         # A single downloaded guide may have no sibling HTML files.
         check_data['html'] = render_page(checker, '', [])
-    data = dict(data, checker=check_data)
+    galaxy = json.loads(read('data/galaxy.json'))
+    for item in galaxy:
+        original = MEDIA / 'galaxy' / item['file']
+        raw = original.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != item['sha256']:
+            raise ValueError('银河素材规范原图校验失败 ' + item['file'])
+        item['url'] = ('media/galaxy/' + original.name if data.get('web') else
+                       'data:image/png;base64,' + base64.b64encode(raw).decode())
+    data = dict(data, checker=check_data, galaxy=galaxy)
     app = read(DOC/'app.js').replace('/*DIRECTORY*/', read(DOC/'directory.js')).replace('/*DATA*/', encode(data))
     app = app.replace('/*HELP*/', help_panel())
     header, tail = template.rsplit('</body>', 1)
@@ -310,10 +318,12 @@ def build(out, extras=None, images=None, web=False):
     (out/'index.html').write_bytes(cover(entries,size,guide,questions,extras).encode())
     if web:
         (site/'index.html').write_bytes(cover(web_entries,size,guide,questions,None,True).encode())
-    for item in entries:
-        if item['id'] not in ('soutui','guesslike'):
+    for item in [*entries, dict(id='galaxy', name='基础素材规范', filename=guide_name())]:
+        if item['id'] not in ('soutui','guesslike','galaxy'):
             continue
         url = '../' + quote(item['filename']) + '?library=1'
+        if item['id'] == 'galaxy':
+            url += '#galaxy'
         title = html.escape(item['name'])
         page = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'

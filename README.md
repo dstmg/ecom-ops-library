@@ -2,7 +2,9 @@
 
 # <img alt="" src="assets/icon.svg" width="34"> 电商运营资料库
 
-**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.2/ecom-ops-library.zip)
+**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.3/ecom-ops-library.zip)
+
+[基础素材规范](https://dstmg.github.io/ecom-ops-library/galaxy/)收录银河素材中心的白底图、透明图、场景图、场景长图。四份官方 PNG 原图和案例完整保留，支持按原尺寸查看。离线使用请下载搜推单页或合集。银河上传规格与搜推图文发布要求分别查阅。
 
 搜「猫爬架」可以查到两份手册。搜推页左栏看精选图，右栏看非精选图。猜你喜欢页并排看优质、B 级和 C 级，保留原表每组的说明。两套标注各有出处，不能直接换算为商品审核结果。
 
@@ -12,8 +14,8 @@
 
 | 单页下载 | 能查什么 | 内容 |
 | --- | --- | --- |
-| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.2/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,796 张文档图 |
-| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.2/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
+| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.3/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,796 张文档图 |
+| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.3/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
 | [电商运营实战手册](https://dstmg.github.io/ecom-ops-library/单页下载/电商运营实战手册.zip) | 从执行者到操盘手。按章节学习，查经营问题，填写复盘表。 | 10 章 · 8 个实战工具 |
 | [豆包运营 · 买家问询](https://dstmg.github.io/ecom-ops-library/单页下载/豆包运营买家问询.zip) | 按三级类目查买家问句和商品属性，保留来源标签。 | 2,425 个类目 · 142,647 条保留问句 |
 | [万相台 AI 无界投放手册](https://dstmg.github.io/ecom-ops-library/单页下载/万相台%20AI%20无界投放手册.zip) | 按推广场景查出价、预算和归因，试算保本 ROI。 | 15 章 · 3 个工具 |

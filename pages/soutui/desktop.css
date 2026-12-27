@@ -60,3 +60,21 @@
 .check-entry{margin-top:12px;font-size:13px;line-height:1.8;color:#536276}
 .check-entry a{font-weight:600;color:#1255ac;text-decoration:underline}
 @media(max-width:600px){.guide-pair{gap:6px;font-size:13px}.guide-pair div{padding:6px}.guide-pair b{display:block}}
+
+#info .galaxy{max-width:1080px;margin:auto;padding:0 0 32px;color:#24364b;line-height:1.8}
+.galaxy-picks,.galaxy-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+#lookup #info .galaxy button,.galaxy-actions a{padding:7px 13px;border:1px solid #cbdce9;background:white;border-radius:8px;color:#145389;cursor:pointer;font:inherit;font-size:14px;text-decoration:none}
+#lookup #info .galaxy button[aria-pressed=true]{background:#1757a2;color:white;border-color:#1757a2}
+.galaxy h3{font-size:18px;line-height:1.6;margin:14px 0 6px}
+.galaxy-credit{color:#536579;font-size:13px}
+.galaxy-image{overflow-x:auto;max-width:100%;border:1px solid #e0e7ef;margin-top:10px}
+.galaxy-image img{display:block;width:100%;height:auto}
+.galaxy-image.actual img{width:1270px;max-width:none}
+@media(max-width:550px){.galaxy-picks{display:grid;grid-template-columns:1fr 1fr}.galaxy-actions{gap:5px}#lookup #info .galaxy .galaxy-actions button,.galaxy-actions a{padding:6px;font-size:13px}}
+
+@media(max-width:700px){
+ #lookup .tabbar nav.reader-tabs{gap:18px;overflow-x:auto;justify-content:flex-start;max-width:100%}
+ #lookup .tabbar nav.reader-tabs button{flex:none}
+ #lookup #info .galaxy-actions{display:grid;grid-template-columns:1fr 1fr}
+ #lookup #info .galaxy-actions a{grid-column:1/-1;text-align:center}
+}

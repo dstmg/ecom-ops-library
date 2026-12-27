@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const {sources,groups,rows,shots,views,docs,extra,total,web,checker}=/*DATA*/;
+const {sources,groups,rows,shots,views,docs,extra,total,web,checker,galaxy}=/*DATA*/;
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const root=$('#lookup');
 const paths={photo:'M3 5h4l2-2h6l2 2h4v15H3z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M18.5 8h.01',go:'M6 18 18 6M7 6h11v11',chev:'m9 6 6 6-6 6',search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5l5 5',copy:'M9 9h11v12H9z M15 6V3H4v12h2',tick:'m5 12 4 4L19 6',x:'m6 6 12 12m0-12L6 18',book:'M12 6c-3-2-6-2-9-2v15c3 0 6 0 9 2 3-2 6-2 9-2V4c-3 0-6 0-9 2v15',menu:'M4 6h16M4 12h16M4 18h16',print:'M7 7V3h10v4M7 17H3V8h18v9h-4m-10-4h10v8H7z'};
@@ -10,7 +10,7 @@ const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const src=(k,label)=>`<a href="${sources[k].url}" target="_blank" rel="noopener noreferrer">${label||sources[k].title}${ico('go',15)}</a>`;
 const def=rows[16];
 let current=def,opened=new Set([def.group]),matches=[],selectedTab='find',timer;
-const checks=new Map(),tabs={find:'查类目',basic:'通用标准',plus:'多品与视频',publish:'发布与复盘',docs:'官方文档'};
+const checks=new Map(),tabs={find:'查类目',galaxy:'基础素材规范',basic:'通用标准',plus:'多品与视频',publish:'发布与复盘',docs:'官方文档'};
 const groupItems=g=>rows.filter(x=>x.group===g.index);
 const renderLinks=keys=>keys.map(k=>src(k)).join('');
 root.innerHTML=`<header class="reader-top"><div class="reader-heading"><div><div class="reader-kicker">IMAGE GUIDE / TAOBAO</div><h1>淘宝搜推 · 精选图速查</h1><p>${total?'按类目对照官方案例，查选图要求和作图建议。':'按类目查选图要求、作图建议和发布规则。'}</p></div><span class="reader-tag">整理于 2026.12.27</span></div><div class="tabbar"><nav class="reader-tabs" aria-label="搜推指南">${Object.entries(tabs).map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('')}</nav></div></header><div id="shell"><div class="lookup-bar"><div class="selector"><div class="inputbox">${ico('search',19)}<input autocomplete="off" id="search" type="text" aria-label="搜索商品、类目或要求" placeholder="搜商品或要求，如面粉、平铺"><button id="clear" hidden aria-label="清空搜索">${ico('x',17)}</button><button id="choose" aria-expanded="false" aria-controls="sidebar">全部类目 ${ico('chev',15)}</button></div>
@@ -38,7 +38,7 @@ function showTree(){
    return ranks.every(Boolean)?ranks.reduce((a,b)=>a+b):0;
   };
   matches=rows.filter(rank).sort((a,b)=>rank(b)-rank(a));
-  const routes=[['basic','通用标准',basic.map(s=>s.textContent).join('')+' 白底图 促销 打标 价格 优惠券 牛皮癣 过曝 赠品 权益 标价'],['plus','多品与视频','视频 多品 组品 挂品 封面 多件 口播 挂链 同款换色'],['publish','发布与复盘','千牛 种草素材 素材中心 催审 申诉 导入失败 待优化 素材测试 更多筛选 素材补充 猜你喜欢 上传 规格 数量 尺寸 比例 7日 30日 生意参谋 素材管理 编辑 重复 诊断 上限 流量 转化 发布要求 复盘'],['docs','官方文档',Object.values(sources).map(s=>s.title).join(' ')]].filter(([,t,v])=>words.every(w=>norm(t+v).includes(w)));
+  const routes=[['galaxy','基础素材规范','银河素材中心 上传规范 白底图 透明图 场景图 场景长图'],['basic','通用标准',basic.map(s=>s.textContent).join('')+' 白底图 促销 打标 价格 优惠券 牛皮癣 过曝 赠品 权益 标价'],['plus','多品与视频','视频 多品 组品 挂品 封面 多件 口播 挂链 同款换色'],['publish','发布与复盘','千牛 种草素材 素材中心 催审 申诉 导入失败 待优化 素材测试 更多筛选 素材补充 猜你喜欢 上传 规格 数量 尺寸 比例 7日 30日 生意参谋 素材管理 编辑 重复 诊断 上限 流量 转化 发布要求 复盘'],['docs','官方文档',Object.values(sources).map(s=>s.title).join(' ')]].filter(([,t,v])=>words.every(w=>norm(t+v).includes(w)));
   const extra=routes.map(([id,t])=>`<button data-tab="${id}" class="match"><small>相关资料</small><strong>${t} →</strong></button>`).join('');
   tree.innerHTML=`<div class="results" aria-live="polite">${matches.length} 个类目${matches.length?' · 回车查看首项':''}</div>`+(matches.length?
   matches.map(x=>`<button data-id="${x.id}" class="match${current===x?' selected':''}"><small>${groups[x.group].name}</small><strong>${x.title}</strong></button>`).join('')+extra:
@@ -234,7 +234,32 @@ async function copyIt(){
  tell('已复制选图要点、作图建议和原文链接');
 }
 
+const galaxySource='https://v-blank.sale.taobao.com/yinhe/material/rules.htm';
+let galaxyIndex=0;
+function galaxyPage(){
+ const x=galaxy[galaxyIndex];
+ info.innerHTML=`<section class="galaxy">
+ <div class="sectiontitle"><h2>银河素材中心 · 基础素材规范</h2><p>这里查单张素材的上传要求。搜推图文的张数和比例请看「发布与复盘」。</p></div>
+ <div class="galaxy-picks">${galaxy.map((g,i)=>`<button data-galaxy="${i}" aria-pressed="${i===galaxyIndex}">${g.name}</button>`).join('')}</div>
+ <h3>${x.spec}</h3><p>${x.note}</p>
+ <div class="galaxy-actions"><button id="galaxyCopy">复制作图要求</button><button id="galaxyZoom" aria-pressed="false">原尺寸查看</button><a href="${galaxySource}" target="_blank" rel="noopener">淘宝原文 ↗</a></div>
+ <p class="galaxy-credit">下方为淘宝官方原图，含正反例。图文权利归原权利人。原文可能需要登录。</p>
+ <div class="galaxy-image" tabindex="0"><img alt="${x.name}设计规范与官方案例"></div>
+ </section>`;
+ $('.galaxy-image img').src=x.url;
+ $('#galaxyZoom').onclick=e=>{
+  const zoom=$('.galaxy-image').classList.toggle('actual');
+  e.currentTarget.textContent=zoom?'适应宽度':'原尺寸查看';
+  e.currentTarget.setAttribute('aria-pressed',String(zoom));
+ };
+ $('#galaxyCopy').onclick=async()=>{
+  const text=['银河素材中心 · '+x.name,x.spec,x.note,galaxySource].join('\n');
+  try{await navigator.clipboard.writeText(text);tell('已复制作图要求与淘宝原文链接')}
+  catch{window.prompt('请选中复制作图要求',text)}
+ };
+}
 function infoPage(){
+ if(selectedTab==='galaxy'){galaxyPage();return}
  if(selectedTab==='basic'){
  info.innerHTML=`<div class="sectiontitle"><h2>通用标准</h2><p>搜推素材是主图以外补充的图文或视频。找具体例外时，回到「查类目」看对应行业。</p></div>`;info.append(...basic);infoTiles(45,'通用示例与四项标准对照');return;
  }
@@ -263,6 +288,8 @@ function paint(tab,scroll=true){
 }
 function route(){
  const val=location.hash.slice(1);
+ if(/^galaxy-[0-3]$/.test(val)){galaxyIndex=Number(val.slice(-1));paint('galaxy');return}
+ if(val==='galaxy')galaxyIndex=0;
  if(/^item-\d+$/.test(val)&&rows[+val.slice(5)]){
    current=rows[+val.slice(5)];opened.add(current.group);
    if(input.value&&!matches.includes(current))input.value='';
@@ -278,6 +305,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.open&&!docu
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if(d.galaxy!==undefined){go('galaxy-'+d.galaxy);return}
+ if(d.tab==='galaxy'&&tree.contains(b)){
+  const i=galaxy.findIndex(x=>input.value.includes(x.name));input.value='';go('galaxy-'+Math.max(i,0));return
+ }
  if(d.tab){if(tree.contains(b))input.value='';go(d.tab==='find'?'item-'+current.id:d.tab);return}
  if(d.word){search(d.word);return}
  if(d.id!==undefined){choose(rows[+d.id]);return}
