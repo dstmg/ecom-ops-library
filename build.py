@@ -239,6 +239,18 @@ def build(out, extras=None, images=None):
             raise ValueError('ZIP 校验失败')
     size = file_size((out/ARCHIVE).stat().st_size)
     (out/'index.html').write_bytes(cover(entries,size,guide,questions,extras).encode())
+    # Stable, copyable web entry for the guide. Offline archives remain flat.
+    guide_item = next((i for i in entries if i['id']=='soutui'),None)
+    if guide_item:
+        shortcut = out/'soutui'
+        shortcut.mkdir(exist_ok=True)
+        url = '../'+quote(guide_item['filename'])+'?library=1'
+        page = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<meta http-equiv="refresh" content="0;url={url}">'
+                '<title>淘宝搜推精选图速查</title>'
+                f'<a href="{url}">打开淘宝搜推精选图速查</a></html>\n')
+        (shortcut/'index.html').write_bytes(page.encode())
     print('合集',size,out)
 
 
