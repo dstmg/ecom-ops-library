@@ -16,3 +16,8 @@ dist/
 !docs/运营之旅电商资料库.zip
 
 !docs/单页下载/*.zip
+
+!docs/media/**/*.webp
+!docs/media/**/*.jpg
+!docs/media/**/*.jpeg
+!docs/media/**/*.png
