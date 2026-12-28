@@ -18,7 +18,7 @@ TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 DATA = ROOT / 'data'
 MEDIA = ROOT / 'docs' / 'media'
-RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.5/'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.6/'
 
 
 def read(path):
@@ -269,6 +269,22 @@ def cover(records, archive_info, guide, questions, extras, web=False):
     return common(page,'home','',script(js)+extra,style('assets/base.css','assets/reader.css','assets/nav.css','assets/index.css'))
 
 
+def ranking(nav, web=False):
+    page = read('pages/ranking.html')
+    if web:
+        page = page.replace('img-src data:', "img-src 'self' data:", 1)
+    else:
+        def embed(match):
+            raw = (ROOT / 'docs' / match[0]).read_bytes()
+            return 'data:image/webp;base64,' + base64.b64encode(raw).decode()
+        page = re.sub(r'media/ranking/[0-9a-f]{20}\.webp', embed, page)
+    # Allow precisely the extra inline scripts used for library navigation.
+    hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(js.encode()).digest()).decode() + "'"
+              for js in re.findall(r'<script>(.*?)</script>', nav, re.S)]
+    page = page.replace('script-src ', 'script-src ' + ' '.join(hashes) + ' ', 1)
+    return page.replace('<body>', '<body>' + style('assets/nav.css') + nav, 1)
+
+
 def build(out, extras=None, images=None, web=False):
     out = out.resolve()
     if out in (ROOT, ROOT/"docs") or (web and extras) or (extras and (out.is_relative_to(ROOT) or not images)):
@@ -292,6 +308,8 @@ def build(out, extras=None, images=None, web=False):
             if '<html' not in source.lower() or '</body>' not in source.lower():
                 raise ValueError('请提供完整 HTML')
             file.write_bytes(source.replace('<!--LIBRARY_NAV-->',nav,1).encode())
+        elif item['id'] == 'ranking':
+            file.write_bytes(ranking(nav).encode())
         elif item['id'] == 'soutui':
             item['detail'] += ' · '+f"{guide['total']:,} 张文档图"
             write_guide(file,nav,guide,extras,images)
@@ -310,11 +328,13 @@ def build(out, extras=None, images=None, web=False):
             key = item['id']
             if key == 'soutui':
                 write_guide(dest, nav, dict(guide,web=True), None, images)
+            elif key == 'ranking':
+                dest.write_bytes(ranking(nav, True).encode())
             elif key in ('guesslike','type'):
                 dest.write_bytes(render_page(item,nav,questions,web=True).encode())
             else:
                 dest.write_bytes(file.read_bytes())
-            if key in ('soutui','guesslike'):
+            if key in ('soutui','guesslike','ranking'):
                 item['download'] = RELEASE + key + '.zip'
             else:
                 (site/'单页下载'/single.name).write_bytes(single.read_bytes())
@@ -336,7 +356,7 @@ def build(out, extras=None, images=None, web=False):
     if web:
         (site/'index.html').write_bytes(cover(web_entries,size,guide,questions,None,True).encode())
     for item in [*entries, dict(id='galaxy', name='基础素材规范', filename=guide_name())]:
-        if item['id'] not in ('soutui','guesslike','galaxy','type'):
+        if item['id'] not in ('soutui','guesslike','galaxy','type','ranking'):
             continue
         url = '../' + quote(item['filename']) + '?library=1'
         if item['id'] == 'galaxy':
