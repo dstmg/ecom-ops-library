@@ -18,7 +18,7 @@ TYPES = ('handbook', 'soutui', 'doubao', 'check', 'type')
 
 DATA = ROOT / 'data'
 MEDIA = ROOT / 'docs' / 'media'
-RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.4/'
+RELEASE = 'https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.5/'
 
 
 def read(path):

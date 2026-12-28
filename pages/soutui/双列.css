@@ -75,3 +75,10 @@ body:has(.viewer[open]){overflow:hidden}
 #lookup .contextCard p{padding:6px 0 0}
 #lookup .gline strong{font-weight:600}
 @media(max-width:620px){.contextTitle,.contextCard{padding:8px;font-size:12px}.laneend{padding:12px 1px!important}.contextCard{margin-top:6px}}
+.grain,.dress-note{font-size:14px;line-height:1.65;margin:12px 0}
+.grain{display:flex;gap:10px 16px;align-items:baseline;flex-wrap:wrap}
+.grain button,.grain summary{cursor:pointer;color:#354fd4;font-weight:600}
+.grain button{background:#eef2ff;border:1px solid #ccd6ff;border-radius:8px;padding:6px 10px;font:inherit}
+.grain button[aria-pressed=true]{background:#354fd4;color:white}
+.grain details{flex:1 1 240px}
+.grain p{margin:8px 0}

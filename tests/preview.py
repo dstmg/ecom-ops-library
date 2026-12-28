@@ -78,7 +78,7 @@ def preview(browser, base, w, screens, verify_all=False):
         hosted=(base/'media'/'soutui').is_dir()
         has_pictures=hosted or page.locator('script[id^="p-"]').count()>0
         if hosted:
-            assert len(list((base/'media'/'soutui').glob('*.webp')))==2796
+            assert len(list((base/'media'/'soutui').glob('*.webp')))==2823
         for row in rows:
             page.evaluate("n=>location.hash='item-'+n",row['id'])
             page.wait_for_function("s=>document.querySelector('.crumb b').textContent===s",arg=row['title'])
@@ -101,7 +101,7 @@ def preview(browser, base, w, screens, verify_all=False):
         page.locator(f'nav [data-tab="{tab}"]').click()
         page.locator(f'nav [data-tab="{tab}"][aria-pressed=true]').wait_for()
         if tab=='basic':assert page.locator('.manual').count()==4
-        if tab=='docs':assert page.locator('.docgrid a').count()==47
+        if tab=='docs':assert page.locator('.docgrid a').count()==65
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),tab
     page.locator('#libnav summary').click()
     assert page.locator('#libnav details a').count()==count-1

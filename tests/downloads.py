@@ -95,7 +95,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
             page.locator('#search').press('Enter')
             page.locator('#picked').get_by_text('女装').wait_for()
             if page.locator('.lane').count():
-                assert page.locator('script[id^="p-"]').count()==2796
+                assert page.locator('script[id^="p-"]').count()==2823
                 page.locator('.lane').nth(1).locator('.openimg').first.click()
                 page.locator('.fullimg img').evaluate('e=>e.decode()')
                 page.keyboard.press('Escape')

@@ -2,7 +2,7 @@
 
 # <img alt="" src="assets/icon.svg" width="34"> 电商运营资料库
 
-**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[搜索主图规范](https://dstmg.github.io/ecom-ops-library/type/)　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.4/ecom-ops-library.zip)
+**[搜推素材](https://dstmg.github.io/ecom-ops-library/soutui/)**　·　**[猜你喜欢](https://dstmg.github.io/ecom-ops-library/guesslike/)**　·　[搜索主图规范](https://dstmg.github.io/ecom-ops-library/type/)　·　[全部 9 份资料](https://dstmg.github.io/ecom-ops-library/)　·　[下载离线合集 ZIP](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.5/ecom-ops-library.zip)
 
 [基础素材规范](https://dstmg.github.io/ecom-ops-library/galaxy/)收录银河素材中心的白底图、透明图、场景图、场景长图。四份官方 PNG 原图和案例完整保留，支持按原尺寸查看。离线使用请下载搜推单页或合集。银河上传规格与搜推图文发布要求分别查阅。
 
@@ -14,15 +14,15 @@
 
 | 单页下载 | 能查什么 | 内容 |
 | --- | --- | --- |
-| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.4/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,796 张文档图 |
-| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.4/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
+| [淘宝搜推精选图速查](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.5/soutui.zip) | 按类目对照精选图和非精选图，查发布额度、组图要求和复盘方法。 | 45 项查询 · 2,823 张文档图 |
+| [猜你喜欢 · 行业素材对照](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.5/guesslike.zip) | 按行业对照优质、B 级、C 级原图，查种草素材入口和状态。 | 17 个行业名称 · 145 张原图 |
 | [电商运营实战手册](https://dstmg.github.io/ecom-ops-library/单页下载/电商运营实战手册.zip) | 从执行者到操盘手。按章节学习，查经营问题，填写复盘表。 | 10 章 · 8 个实战工具 |
 | [豆包运营 · 买家问询](https://dstmg.github.io/ecom-ops-library/单页下载/豆包运营买家问询.zip) | 按三级类目查买家问句和商品属性，保留来源标签。 | 2,425 个类目 · 142,647 条保留问句 |
 | [万相台 AI 无界投放手册](https://dstmg.github.io/ecom-ops-library/单页下载/万相台%20AI%20无界投放手册.zip) | 按推广场景查出价、预算和归因，试算保本 ROI。 | 15 章 · 3 个工具 |
 | [达摩盘人群运营手册](https://dstmg.github.io/ecom-ops-library/单页下载/达摩盘人群运营手册.zip) | 查人群标签、圈选步骤、推送路径和人群包体检。 | 13 章 · 1 个工具 |
 | [数据驱动决策：市场分析到落地执行的闭环策略](https://dstmg.github.io/ecom-ops-library/单页下载/数据驱动决策·市场分析到落地执行的闭环策略.zip) | 按分支查市场分析、竞品定位、蓝海选品和作业。公开版略去后台等截图。 | 5 个分支 · 609 个节点 · 5 张示意图 |
 | [搜推图片规格检查](https://dstmg.github.io/ecom-ops-library/单页下载/搜推图片规格检查.zip) | 检查一组图片的比例、像素和文件大小，图片留在本机。 | 每组 3 至 9 张 |
-| [淘宝搜索主图规范指南](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.4/search-guide.zip) | 看优质图和反例、换算营销字号、找后台修改入口。保留原文件名「主图营销字号换算.html」。 | 7 张案例图 · 4 张操作图 |
+| [淘宝搜索主图规范指南](https://github.com/dstmg/ecom-ops-library/releases/download/v1.0.5/search-guide.zip) | 看优质图和反例、换算营销字号、找后台修改入口。保留原文件名「主图营销字号换算.html」。 | 7 张案例图 · 4 张操作图 |
 
 单页 ZIP 解压后，直接打开里面的 HTML。整套离线阅读请解压合集后打开 `index.html`。在线版按需加载图片，离线版已内嵌图片。原文链接需要联网。完整源码下载后也可从 docs/index.html 浏览，请保留同级 media 目录。
 
@@ -54,6 +54,12 @@ python -X utf8 tests/downloads.py dist
 python -X utf8 tests/handbook.py docs
 python -X utf8 tests/about.py docs dist
 ```
+
+## 2026-12-28 搜推资料复查
+
+- 在「食品生鲜 → 粮油调味、速食、干货与烘焙」点「只看 12 月粮油速食图例」，对照 19 张正例和 8 张反例。[淘宝原文](https://alidocs.dingtalk.com/i/nodes/MNDoBb60VLYDGNPyt5Gz2mapJlemrZQ3)中 28 个图片位置含一张重复图。视频保留在线入口，离线版提供拍法摘要。
+- 服饰时尚、淘宝大穿搭、天猫大穿搭的说明更新了劣质 AI 生成问题。看实物一致性和画面是否合理，不据此推断所有 AI 图的审核结果。
+- 「官方文档」共 28 份核心文档和 37 个相关入口，含 14 份行业小课堂 PDF 和 3 份专项视频规范直达链接。关联资料需联网，部分可能要求登录。图数按原文件去重，不含未收录的后台操作截图。
 
 ## 来源与范围
 
